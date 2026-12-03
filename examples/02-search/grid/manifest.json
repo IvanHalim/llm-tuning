@@ -1,0 +1,65 @@
+{
+  "config": {
+    "base_checkpoint": null,
+    "corpus_path": null,
+    "eta": 3,
+    "grid_points": 3,
+    "max_steps": 30,
+    "method": "grid",
+    "min_steps": 10,
+    "model": {
+      "block_size": 64,
+      "dropout": 0.1,
+      "heads": 4,
+      "layers": 2,
+      "vocab_size": 259,
+      "width": 48
+    },
+    "seed": 17,
+    "space": {
+      "learning_rate": {
+        "high": 0.01,
+        "kind": "float",
+        "log": true,
+        "low": 0.0003
+      },
+      "weight_decay": {
+        "high": 0.1,
+        "kind": "float",
+        "log": true,
+        "low": 0.0001
+      }
+    },
+    "task": "language",
+    "training": {
+      "batch_size": 8,
+      "seed": 42
+    },
+    "trials": 6
+  },
+  "corpus_digest": "0994f87268794edc20c4bfa9c1a09480fe0de16981e640d37da5f2350e541bdf",
+  "description": "Original synthetic device reports. Shared grammar; held-out name/device/state combinations. Not a natural-language benchmark.",
+  "environment": {
+    "cuda_available": false,
+    "packages": {
+      "llm-tuning": "0.2.0",
+      "numpy": "2.5.5",
+      "optuna": "5.1.0",
+      "peft": "0.22.0",
+      "scipy": "1.18.1",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.25.1"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.12.16",
+    "torch_threads": 1
+  },
+  "implementation_digest": "d2d6707191c66d084b778dc507eee10d1d322a5737d21956b7979c20ae5f5fa7",
+  "signature": "737983d687c94b351e64d5177941828808c7e2f4a237cc8abec142133380137a",
+  "splits": {
+    "test": 72,
+    "train": 432,
+    "validation": 72
+  }
+}

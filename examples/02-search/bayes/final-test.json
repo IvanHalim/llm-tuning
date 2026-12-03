@@ -1,0 +1,31 @@
+{
+  "mean_test_nll": 2.2706721480174727,
+  "note": "Variation across training seeds on one fixed test split; not dataset uncertainty.",
+  "pbt_checkpoint_only": false,
+  "requested_seeds": [
+    101,
+    202,
+    303
+  ],
+  "runs": [
+    {
+      "nll": 2.3757931223223285,
+      "perplexity": 10.75954343694091,
+      "seed": 101,
+      "target_tokens": 12400
+    },
+    {
+      "nll": 2.230128469159526,
+      "perplexity": 9.301060902209814,
+      "seed": 202,
+      "target_tokens": 12400
+    },
+    {
+      "nll": 2.2060948525705646,
+      "perplexity": 9.080187594350692,
+      "seed": 303,
+      "target_tokens": 12400
+    }
+  ],
+  "sample_sd_test_nll": 0.09182710988966095
+}

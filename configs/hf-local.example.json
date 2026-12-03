@@ -1,0 +1,16 @@
+{
+  "model_path": "/absolute/path/to/local-pretrained-model",
+  "mode": "lora",
+  "method": "bayes",
+  "trials": 6,
+  "steps": 40,
+  "batch_size": 2,
+  "block_size": 64,
+  "ranks": [
+    2,
+    4,
+    8
+  ],
+  "target_modules": "all-linear",
+  "device": "cpu"
+}

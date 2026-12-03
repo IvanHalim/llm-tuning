@@ -1,0 +1,57 @@
+{
+  "python": "3.12.16",
+  "notebooks": [
+    {
+      "notebook": "01_bayesian_optimization.ipynb",
+      "seconds": 7.542449107000266,
+      "code_cells": 9,
+      "status": "passed",
+      "engine": "inprocess"
+    },
+    {
+      "notebook": "02_training_and_search.ipynb",
+      "seconds": 31.078462429999945,
+      "code_cells": 7,
+      "status": "passed",
+      "engine": "inprocess"
+    },
+    {
+      "notebook": "03_finetuning_and_lora.ipynb",
+      "seconds": 17.65005021299976,
+      "code_cells": 8,
+      "status": "passed",
+      "engine": "inprocess"
+    },
+    {
+      "notebook": "04_decoding_and_performance.ipynb",
+      "seconds": 9.552261595000346,
+      "code_cells": 7,
+      "status": "passed",
+      "engine": "inprocess"
+    },
+    {
+      "notebook": "05_optimizers_from_scratch.ipynb",
+      "seconds": 5.986775841000053,
+      "code_cells": 17,
+      "status": "passed",
+      "engine": "inprocess"
+    },
+    {
+      "notebook": "06_tpe_from_scratch.ipynb",
+      "seconds": 10.454923849999886,
+      "code_cells": 18,
+      "status": "passed",
+      "engine": "inprocess"
+    },
+    {
+      "notebook": "07_resource_allocation.ipynb",
+      "seconds": 6.240420571999948,
+      "code_cells": 11,
+      "status": "passed",
+      "engine": "inprocess"
+    }
+  ],
+  "release": "0.2.0",
+  "validated_date": "2026-12-04",
+  "note": "Fresh Python process and in-memory IPython kernel per notebook."
+}

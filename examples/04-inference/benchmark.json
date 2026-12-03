@@ -1,0 +1,86 @@
+{
+  "environment": {
+    "cuda_available": false,
+    "packages": {
+      "llm-tuning": "0.2.0",
+      "numpy": "2.5.5",
+      "optuna": "5.1.0",
+      "peft": "0.22.0",
+      "scipy": "1.18.1",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.25.1"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.12.16",
+    "torch_threads": 1
+  },
+  "measurements": [
+    {
+      "batch_size": 1,
+      "cuda_peak_allocated_bytes": null,
+      "device": "cpu",
+      "implementation": "eager, full-context recomputation; no KV cache",
+      "median_seconds": 0.0059850229999938165,
+      "new_tokens_per_sequence": 16,
+      "p95_seconds": 0.006505179400028283,
+      "repeats": 5,
+      "tokens_per_second": 2673.3397682876957
+    },
+    {
+      "batch_size": 1,
+      "cuda_peak_allocated_bytes": null,
+      "device": "cpu",
+      "implementation": "eager, full-context recomputation; no KV cache",
+      "median_seconds": 0.011555752999811375,
+      "new_tokens_per_sequence": 32,
+      "p95_seconds": 0.012379495000004681,
+      "repeats": 5,
+      "tokens_per_second": 2769.1834535163857
+    },
+    {
+      "batch_size": 4,
+      "cuda_peak_allocated_bytes": null,
+      "device": "cpu",
+      "implementation": "eager, full-context recomputation; no KV cache",
+      "median_seconds": 0.00951384700010749,
+      "new_tokens_per_sequence": 16,
+      "p95_seconds": 0.010797370600175781,
+      "repeats": 5,
+      "tokens_per_second": 6727.036917797492
+    },
+    {
+      "batch_size": 4,
+      "cuda_peak_allocated_bytes": null,
+      "device": "cpu",
+      "implementation": "eager, full-context recomputation; no KV cache",
+      "median_seconds": 0.021510843000214663,
+      "new_tokens_per_sequence": 32,
+      "p95_seconds": 0.022133946800113335,
+      "repeats": 5,
+      "tokens_per_second": 5950.487389021558
+    },
+    {
+      "batch_size": 8,
+      "cuda_peak_allocated_bytes": null,
+      "device": "cpu",
+      "implementation": "eager, full-context recomputation; no KV cache",
+      "median_seconds": 0.012901118000172573,
+      "new_tokens_per_sequence": 16,
+      "p95_seconds": 0.013492805599798884,
+      "repeats": 5,
+      "tokens_per_second": 9921.620746224304
+    },
+    {
+      "batch_size": 8,
+      "cuda_peak_allocated_bytes": null,
+      "device": "cpu",
+      "implementation": "eager, full-context recomputation; no KV cache",
+      "median_seconds": 0.03777732000025935,
+      "new_tokens_per_sequence": 32,
+      "p95_seconds": 0.039435058399885745,
+      "repeats": 5,
+      "tokens_per_second": 6776.552704062715
+    }
+  ]
+}

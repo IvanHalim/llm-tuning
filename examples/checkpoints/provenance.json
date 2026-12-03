@@ -1,0 +1,30 @@
+{
+  "base": {
+    "notebook": "03_finetuning_and_lora.ipynb",
+    "steps": 120,
+    "task": "language"
+  },
+  "full": {
+    "notebook": "03_finetuning_and_lora.ipynb",
+    "steps": 60,
+    "task": "instructions",
+    "selected_trial": "bayes-0005",
+    "params": {
+      "learning_rate": 0.007198158031881712
+    },
+    "validation_nll": 0.049594506962608746,
+    "trainable_parameters": 84576
+  },
+  "lora": {
+    "notebook": "03_finetuning_and_lora.ipynb",
+    "steps": 60,
+    "task": "instructions",
+    "selected_trial": "bayes-0005",
+    "params": {
+      "learning_rate": 0.016044470935100728,
+      "lora_rank": 8
+    },
+    "validation_nll": 0.9914124175792433,
+    "trainable_parameters": 4608
+  }
+}

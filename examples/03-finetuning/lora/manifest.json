@@ -1,0 +1,69 @@
+{
+  "config": {
+    "base_checkpoint": "/workspace/scratch/ba52b2390c49/validation-v02/03-finetuning/base.pt",
+    "corpus_path": null,
+    "eta": 3,
+    "grid_points": 3,
+    "max_steps": 60,
+    "method": "bayes",
+    "min_steps": 10,
+    "model": {
+      "block_size": 64,
+      "dropout": 0.1,
+      "heads": 4,
+      "layers": 2,
+      "vocab_size": 259,
+      "width": 48
+    },
+    "seed": 17,
+    "space": {
+      "learning_rate": {
+        "high": 0.02,
+        "kind": "float",
+        "log": true,
+        "low": 0.0005
+      },
+      "lora_rank": {
+        "choices": [
+          2,
+          4,
+          8
+        ],
+        "kind": "categorical"
+      }
+    },
+    "task": "instructions",
+    "training": {
+      "batch_size": 8,
+      "lora_alpha": 8.0,
+      "mode": "lora",
+      "seed": 42
+    },
+    "trials": 6
+  },
+  "corpus_digest": "0a97e8176f0e0f57302c864806bd813f43ec88c3014b563bf99b8f7b5d07992c",
+  "description": "Original synthetic status-to-action task. Response-only loss. Shared templates; held-out combinations, not held-out task rules.",
+  "environment": {
+    "cuda_available": false,
+    "packages": {
+      "llm-tuning": "0.2.0",
+      "numpy": "2.5.5",
+      "optuna": "5.1.0",
+      "peft": "0.22.0",
+      "scipy": "1.18.1",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.25.1"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.12.16",
+    "torch_threads": 1
+  },
+  "implementation_digest": "d2d6707191c66d084b778dc507eee10d1d322a5737d21956b7979c20ae5f5fa7",
+  "signature": "944f22b8e00ca78b9cff62f6c15d9128ebcc186f937bf46765cecdcc1c88c2a3",
+  "splits": {
+    "test": 72,
+    "train": 432,
+    "validation": 72
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "best": {
+    "added_input_slots": 10240,
+    "added_steps": 20,
+    "added_target_tokens": 9234,
+    "added_train_seconds": 0.23526555500120594,
+    "budget": 30,
+    "evaluation_and_run_seconds": 0.30922916700001224,
+    "identity": "f193a1fa21126800cb8ac7f4ec5554cdddb1a64b8f4b44bd5444eb9e38991044",
+    "input_slots": 15360,
+    "params": {
+      "learning_rate": 0.005808549501492114,
+      "weight_decay": 0.00030403198396572516
+    },
+    "status": "completed",
+    "step": 30,
+    "target_tokens": 13850,
+    "total": 84576,
+    "train_seconds": 0.3504757160017107,
+    "trainable": 84576,
+    "trial_id": "hb1-0000",
+    "validation_nll": 2.3693480103012816,
+    "validation_perplexity": 10.690419967724882,
+    "validation_tokens": 12368
+  },
+  "checkpoint": "trials/hb1-0000/checkpoint.pt",
+  "evaluations": 6,
+  "input_slots": 56320,
+  "method": "hyperband",
+  "optimizer_updates": 110,
+  "selection": "lowest validation NLL among full-budget states; test untouched",
+  "signature": "0ffdc23d23b3fef579dd169575d568938aa6794e0ed6eb7554f8fb8068dbd734",
+  "target_tokens": 50782,
+  "train_seconds": 1.4688731690011991,
+  "trials": 5
+}

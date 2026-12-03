@@ -1,0 +1,33 @@
+{
+  "method": "random",
+  "trials": 8,
+  "max_steps": 60,
+  "min_steps": 10,
+  "eta": 3,
+  "seed": 17,
+  "model": {
+    "width": 48,
+    "heads": 4,
+    "layers": 2,
+    "block_size": 64,
+    "dropout": 0.1
+  },
+  "training": {
+    "batch_size": 8,
+    "seed": 42
+  },
+  "space": {
+    "learning_rate": {
+      "kind": "float",
+      "low": 0.0003,
+      "high": 0.01,
+      "log": true
+    },
+    "weight_decay": {
+      "kind": "float",
+      "low": 0.0001,
+      "high": 0.1,
+      "log": true
+    }
+  }
+}

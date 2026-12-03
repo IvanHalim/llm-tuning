@@ -1,0 +1,2315 @@
+{
+  "description": "Original synthetic status-to-action task. Response-only loss. Shared templates; held-out combinations, not held-out task rules.",
+  "splits": {
+    "train": [
+      {
+        "prompt": "Unit lake, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit delta, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit cedar, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit umber, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit fern, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit olive, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit sage, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit glen, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit amber, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit maple, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit reed, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit pine, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit iris, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit quartz, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit pine, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit yew, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit jade, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit lake, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit amber, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit kiwi, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit umber, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit nova, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit cedar, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit olive, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit iris, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit cedar, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit vale, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit fern, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit fern, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit hazel, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit olive, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit vale, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit olive, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit yew, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit fern, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit delta, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit glen, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit fern, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit sage, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit yew, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit hazel, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit umber, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit ember, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit maple, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit glen, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit umber, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit maple, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit teal, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit sage, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit sage, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit jade, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit delta, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit kiwi, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit vale, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit amber, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit olive, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit quartz, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit vale, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit cedar, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit sage, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit maple, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit willow, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit quartz, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit lake, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit glen, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit pine, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit delta, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit iris, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit quartz, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit quartz, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit kiwi, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit pine, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit jade, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit teal, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit pine, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit hazel, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit ember, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit lake, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit lake, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit pine, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit glen, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit birch, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit ember, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit willow, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit teal, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit lake, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit vale, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit fern, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit willow, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit amber, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit hazel, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit umber, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit hazel, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit glen, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit pine, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit hazel, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit nova, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit teal, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit pine, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit willow, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit kiwi, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit nova, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit birch, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit vale, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit ember, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit willow, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit willow, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit reed, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit kiwi, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit vale, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit kiwi, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit cedar, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit yew, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit sage, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit maple, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit yew, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit pine, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit delta, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit jade, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit iris, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit ember, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit maple, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit delta, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit maple, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit yew, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit umber, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit yew, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit glen, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit willow, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit amber, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit delta, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit maple, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit lake, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit pine, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit birch, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit birch, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit reed, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit ember, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit nova, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit umber, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit umber, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit lake, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit cedar, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit jade, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit umber, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit glen, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit iris, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit yew, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit birch, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit iris, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit hazel, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit sage, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit fern, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit glen, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit yew, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit lake, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit reed, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit yew, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit umber, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit kiwi, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit pine, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit kiwi, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit yew, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit ember, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit sage, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit teal, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit vale, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit birch, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit quartz, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit ember, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit vale, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit umber, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit pine, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit olive, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit sage, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit glen, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit lake, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit willow, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit umber, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit kiwi, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit sage, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit amber, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit yew, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit lake, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit vale, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit jade, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit vale, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit jade, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit quartz, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit nova, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit hazel, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit yew, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit amber, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit cedar, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit maple, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit delta, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit yew, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit maple, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit olive, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit iris, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit teal, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit vale, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit yew, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit umber, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit sage, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit vale, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit iris, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit jade, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit lake, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit glen, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit sage, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit amber, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit vale, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit kiwi, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit iris, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit iris, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit umber, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit kiwi, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit pine, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit fern, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit hazel, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit hazel, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit cedar, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit yew, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit umber, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit pine, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit quartz, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit glen, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit cedar, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit olive, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit maple, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit pine, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit yew, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit kiwi, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit delta, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit lake, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit lake, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit nova, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit willow, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit maple, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit maple, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit hazel, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit lake, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit pine, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit jade, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit maple, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit hazel, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit vale, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit amber, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit nova, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit quartz, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit ember, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit nova, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit maple, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit jade, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit willow, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit glen, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit cedar, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit sage, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit teal, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit willow, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit glen, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit lake, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit delta, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit hazel, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit ember, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit yew, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit glen, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit teal, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit nova, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit reed, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit pine, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit cedar, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit maple, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit iris, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit iris, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit amber, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit willow, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit umber, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit teal, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit birch, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit birch, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit umber, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit willow, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit kiwi, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit maple, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit glen, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit ember, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit yew, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit jade, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit fern, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit iris, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit willow, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit quartz, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit teal, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit cedar, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit iris, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit pine, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit lake, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit amber, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit hazel, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit olive, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit vale, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit willow, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit yew, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit cedar, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit teal, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit hazel, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit delta, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit willow, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit pine, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit birch, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit fern, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit iris, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit vale, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit glen, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit cedar, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit quartz, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit vale, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit jade, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit birch, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit pine, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit birch, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit jade, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit iris, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit teal, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit jade, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit quartz, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit amber, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit olive, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit hazel, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit umber, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit birch, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit ember, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit hazel, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit vale, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit teal, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit ember, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit fern, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit pine, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit sage, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit vale, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit cedar, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit reed, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit delta, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit hazel, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit olive, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit kiwi, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit umber, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit umber, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit teal, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit lake, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      }
+    ],
+    "validation": [
+      {
+        "prompt": "Unit willow, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit reed, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit delta, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit jade, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit pine, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit kiwi, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit kiwi, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit nova, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit kiwi, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit kiwi, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit umber, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit jade, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit hazel, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit reed, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit willow, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit kiwi, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit hazel, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit reed, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit sage, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit teal, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit amber, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit willow, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit quartz, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit jade, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit vale, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit olive, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit amber, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit maple, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit fern, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit maple, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit kiwi, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit willow, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit iris, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit jade, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit sage, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit reed, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit olive, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit iris, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit maple, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit maple, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit iris, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit hazel, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit iris, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit hazel, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit yew, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit nova, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit vale, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit willow, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit jade, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit reed, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit iris, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit glen, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit kiwi, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit birch, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit vale, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit willow, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit fern, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit willow, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit delta, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit jade, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      }
+    ],
+    "test": [
+      {
+        "prompt": "Unit birch, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit reed, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit glen, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit nova, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit lake, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit glen, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit hazel, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit glen, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit nova, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, router, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit hazel, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit amber, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit yew, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit fern, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit lake, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit kiwi, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit lake, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit kiwi, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit kiwi, display, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit reed, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, camera, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit fern, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit yew, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit maple, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit jade, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit willow, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit teal, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit olive, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit umber, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit olive, sensor, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit nova, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit delta, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit amber, router, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit quartz, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit glen, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit iris, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit iris, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit glen, router, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit nova, server, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit lake, printer, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit maple, server, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit glen, server, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit pine, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit quartz, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit yew, printer, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit maple, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit ember, camera, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit jade, camera, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit ember, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit umber, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit reed, printer, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit vale, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit birch, display, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit ember, printer, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit cedar, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit quartz, sensor, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit jade, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit lake, display, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit delta, display, status slow.\nAction:",
+        "response": " inspect logs."
+      },
+      {
+        "prompt": "Unit iris, sensor, status offline.\nAction:",
+        "response": " check cable."
+      },
+      {
+        "prompt": "Unit birch, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit umber, camera, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit lake, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit jade, server, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit fern, router, status hot.\nAction:",
+        "response": " inspect fan."
+      },
+      {
+        "prompt": "Unit pine, sensor, status normal.\nAction:",
+        "response": " keep running."
+      },
+      {
+        "prompt": "Unit nova, display, status offline.\nAction:",
+        "response": " check cable."
+      }
+    ]
+  }
+}

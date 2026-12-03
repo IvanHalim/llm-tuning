@@ -1,0 +1,36 @@
+{
+  "best": {
+    "added_input_slots": 15360,
+    "added_steps": 30,
+    "added_target_tokens": 13850,
+    "added_train_seconds": 0.36161722500037285,
+    "budget": 30,
+    "evaluation_and_run_seconds": 0.433504818000074,
+    "identity": "0cffa7a3d694c2e6789dfeedf3d91292263791df77d45114fbab4093e81894d4",
+    "input_slots": 15360,
+    "params": {
+      "learning_rate": 0.005808549501492114,
+      "weight_decay": 0.00030403198396572516
+    },
+    "status": "completed",
+    "step": 30,
+    "target_tokens": 13850,
+    "total": 84576,
+    "train_seconds": 0.36161722500037285,
+    "trainable": 84576,
+    "trial_id": "random-0000",
+    "validation_nll": 2.3693480103012816,
+    "validation_perplexity": 10.690419967724882,
+    "validation_tokens": 12368
+  },
+  "checkpoint": "trials/random-0000/checkpoint.pt",
+  "evaluations": 6,
+  "input_slots": 92160,
+  "method": "random",
+  "optimizer_updates": 180,
+  "selection": "lowest validation NLL among full-budget states; test untouched",
+  "signature": "345992e0db23b15062731d78e83e2405c3c4c9c2fa19f80c2bd446bc7bab9651",
+  "target_tokens": 83100,
+  "train_seconds": 2.2866034320018116,
+  "trials": 6
+}

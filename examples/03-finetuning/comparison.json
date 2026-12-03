@@ -1,0 +1,76 @@
+{
+  "base_response_validation_nll": 2.888137788262986,
+  "studies": {
+    "full": {
+      "best": {
+        "added_input_slots": 30720,
+        "added_steps": 60,
+        "added_target_tokens": 6956,
+        "added_train_seconds": 0.8098697760019604,
+        "budget": 60,
+        "evaluation_and_run_seconds": 0.8771533099998123,
+        "identity": "0cad94b38e2522a9182b55f7f2633837af9a55eac806972e778215d7adc543dc",
+        "input_slots": 30720,
+        "params": {
+          "learning_rate": 0.007198158031881712
+        },
+        "status": "completed",
+        "step": 60,
+        "target_tokens": 6956,
+        "total": 84576,
+        "train_seconds": 0.8098697760019604,
+        "trainable": 84576,
+        "trial_id": "bayes-0005",
+        "validation_nll": 0.049594506962608746,
+        "validation_perplexity": 1.0508448996817688,
+        "validation_tokens": 1048
+      },
+      "checkpoint": "trials/bayes-0005/checkpoint.pt",
+      "evaluations": 6,
+      "input_slots": 184320,
+      "method": "bayes",
+      "optimizer_updates": 360,
+      "selection": "lowest validation NLL among full-budget states; test untouched",
+      "signature": "0e37367b628eff205d1639746fc9de230ab63ea04f8c198e901d6f7528aac7ce",
+      "target_tokens": 41736,
+      "train_seconds": 4.708078988002853,
+      "trials": 6
+    },
+    "lora": {
+      "best": {
+        "added_input_slots": 30720,
+        "added_steps": 60,
+        "added_target_tokens": 6956,
+        "added_train_seconds": 0.6880789859997094,
+        "budget": 60,
+        "evaluation_and_run_seconds": 0.7391126730003634,
+        "identity": "75f4569d99519494a198efe3a5cbbd2478ace4aff6be41cf789c48f7bd26a980",
+        "input_slots": 30720,
+        "params": {
+          "learning_rate": 0.016044470935100728,
+          "lora_rank": 8
+        },
+        "status": "completed",
+        "step": 60,
+        "target_tokens": 6956,
+        "total": 89184,
+        "train_seconds": 0.6880789859997094,
+        "trainable": 4608,
+        "trial_id": "bayes-0005",
+        "validation_nll": 0.9914124175792433,
+        "validation_perplexity": 2.6950383048954896,
+        "validation_tokens": 1048
+      },
+      "checkpoint": "trials/bayes-0005/checkpoint.pt",
+      "evaluations": 6,
+      "input_slots": 184320,
+      "method": "bayes",
+      "optimizer_updates": 360,
+      "selection": "lowest validation NLL among full-budget states; test untouched",
+      "signature": "944f22b8e00ca78b9cff62f6c15d9128ebcc186f937bf46765cecdcc1c88c2a3",
+      "target_tokens": 41736,
+      "train_seconds": 4.264291962003426,
+      "trials": 6
+    }
+  }
+}

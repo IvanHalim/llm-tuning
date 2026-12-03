@@ -1,0 +1,20 @@
+[
+  {
+    "donor": 0,
+    "new_params": {
+      "learning_rate": 0.006970259401790537,
+      "weight_decay": 0.00024322558717258013
+    },
+    "recipient": 2,
+    "step": 10
+  },
+  {
+    "donor": 2,
+    "new_params": {
+      "learning_rate": 0.008364311282148644,
+      "weight_decay": 0.00019458046973806412
+    },
+    "recipient": 3,
+    "step": 20
+  }
+]

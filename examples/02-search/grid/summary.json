@@ -1,0 +1,36 @@
+{
+  "best": {
+    "added_input_slots": 15360,
+    "added_steps": 30,
+    "added_target_tokens": 13850,
+    "added_train_seconds": 0.4211526229987612,
+    "budget": 30,
+    "evaluation_and_run_seconds": 0.5105673550001484,
+    "identity": "8feb8e7f884c35f759970d89fd61b0852e309d5e1c9b910e606b07afa09a61a7",
+    "input_slots": 15360,
+    "params": {
+      "learning_rate": 0.01,
+      "weight_decay": 0.0031622776601683794
+    },
+    "status": "completed",
+    "step": 30,
+    "target_tokens": 13850,
+    "total": 84576,
+    "train_seconds": 0.4211526229987612,
+    "trainable": 84576,
+    "trial_id": "grid-0007",
+    "validation_nll": 2.159349942423239,
+    "validation_perplexity": 8.66550275143487,
+    "validation_tokens": 12368
+  },
+  "checkpoint": "trials/grid-0007/checkpoint.pt",
+  "evaluations": 9,
+  "input_slots": 138240,
+  "method": "grid",
+  "optimizer_updates": 270,
+  "selection": "lowest validation NLL among full-budget states; test untouched",
+  "signature": "737983d687c94b351e64d5177941828808c7e2f4a237cc8abec142133380137a",
+  "target_tokens": 124650,
+  "train_seconds": 3.497960173002866,
+  "trials": 9
+}

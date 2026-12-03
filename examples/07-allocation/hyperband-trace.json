@@ -1,0 +1,163 @@
+[
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "middle",
+    "loss": 1.5357588823428847,
+    "trial": "hb2-0000"
+  },
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "middle",
+    "loss": 1.5357588823428847,
+    "trial": "hb2-0001"
+  },
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "fast",
+    "loss": 0.7706705664732254,
+    "trial": "hb2-0002"
+  },
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "fast",
+    "loss": 0.7706705664732254,
+    "trial": "hb2-0003"
+  },
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "slow",
+    "loss": 2.3864023492142143,
+    "trial": "hb2-0004"
+  },
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "slow",
+    "loss": 2.3864023492142143,
+    "trial": "hb2-0005"
+  },
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "middle",
+    "loss": 1.5357588823428847,
+    "trial": "hb2-0006"
+  },
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "slow",
+    "loss": 2.3864023492142143,
+    "trial": "hb2-0007"
+  },
+  {
+    "added": 3,
+    "budget": 3,
+    "kind": "fast",
+    "loss": 0.7706705664732254,
+    "trial": "hb2-0008"
+  },
+  {
+    "added": 6,
+    "budget": 9,
+    "kind": "fast",
+    "loss": 0.5049575043533328,
+    "trial": "hb2-0002"
+  },
+  {
+    "added": 6,
+    "budget": 9,
+    "kind": "fast",
+    "loss": 0.5049575043533328,
+    "trial": "hb2-0003"
+  },
+  {
+    "added": 6,
+    "budget": 9,
+    "kind": "fast",
+    "loss": 0.5049575043533328,
+    "trial": "hb2-0008"
+  },
+  {
+    "added": 18,
+    "budget": 27,
+    "kind": "fast",
+    "loss": 0.5000000304599594,
+    "trial": "hb2-0002"
+  },
+  {
+    "added": 9,
+    "budget": 9,
+    "kind": "fast",
+    "loss": 0.5049575043533328,
+    "trial": "hb1-0000"
+  },
+  {
+    "added": 9,
+    "budget": 9,
+    "kind": "slow",
+    "loss": 1.467099658223044,
+    "trial": "hb1-0001"
+  },
+  {
+    "added": 9,
+    "budget": 9,
+    "kind": "slow",
+    "loss": 1.467099658223044,
+    "trial": "hb1-0002"
+  },
+  {
+    "added": 9,
+    "budget": 9,
+    "kind": "middle",
+    "loss": 0.899574136735728,
+    "trial": "hb1-0003"
+  },
+  {
+    "added": 9,
+    "budget": 9,
+    "kind": "slow",
+    "loss": 1.467099658223044,
+    "trial": "hb1-0004"
+  },
+  {
+    "added": 18,
+    "budget": 27,
+    "kind": "fast",
+    "loss": 0.5000000304599594,
+    "trial": "hb1-0000"
+  },
+  {
+    "added": 18,
+    "budget": 27,
+    "kind": "middle",
+    "loss": 0.8002468196081735,
+    "trial": "hb1-0003"
+  },
+  {
+    "added": 27,
+    "budget": 27,
+    "kind": "slow",
+    "loss": 0.366197673685593,
+    "trial": "hb0-0000"
+  },
+  {
+    "added": 27,
+    "budget": 27,
+    "kind": "slow",
+    "loss": 0.366197673685593,
+    "trial": "hb0-0001"
+  },
+  {
+    "added": 27,
+    "budget": 27,
+    "kind": "fast",
+    "loss": 0.5000000304599594,
+    "trial": "hb0-0002"
+  }
+]
