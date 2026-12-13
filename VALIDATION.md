@@ -1,75 +1,127 @@
-# Validation record — llm-tuning 0.2.0
+# Validation record · 5 December 2026
 
-Validated 4 December 2026 on Linux x86_64, Python 3.12.16, PyTorch 2.15.0+cpu, NumPy 2.5.5, SciPy 1.18.1. Exact installed versions are in `requirements-tested.txt`. These are completed checks, not a proposed test plan.
+The baseline and revised runs used macOS 13.4 arm64, CPython 3.12.16, Torch 2.6.0, NumPy 2.5.5 and SciPy 1.18.1. CLI and notebook training used one Torch CPU thread. Optuna 5.1.0, Transformers 4.57.6 and PEFT 0.22.0 were installed. All HF model operations used local files. [Exact installed versions](requirements-tested.txt)
 
-## Automated tests
+## Environment and baseline
 
-`python -m pytest -q`: **88 passed**, no skipped tests, in **5.88 seconds**. One expected PEFT warning adjusts `fan_in_fan_out` for GPT-2 Conv1D projections; full and LoRA training/save/reload tests passed. The complete output is in `examples/test-results.txt`.
+The machine's system Python was 3.9.6. The validation venv used the available CPython 3.12.16 interpreter. The first all-extras install could not resolve Matplotlib. Installing Matplotlib 3.9.4 and the declared extras succeeded. The commands below use `python` from the activated venv. On this platform the following installation reproduces the recorded versions.
 
-The new coverage includes:
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -c requirements-tested.txt -e ".[learn,dev,optuna,hf]"
+python -m pip check
+```
 
-- All six NumPy optimizer update rules against PyTorch in float64; explicit Adam bias correction and coupled-L2 versus decoupled-decay behavior.
-- ScratchAdamW parameter groups, absent versus zero gradients, closure handling, training parity, and bit-exact CPU checkpoint resume.
-- Analytic softmax/cross-entropy gradients against central finite differences and autograd.
-- Truncated Parzen density normalization and sampling agreement, empty/duplicate/boundary observations, category smoothing, and log-transform Jacobian cancellation.
-- TPE candidate selection, stable rank splitting, active-only conditional branches, validation of unsupported domains, and real TPE + ScratchAdamW study replay.
-- Syntax-tree agreement between embedded notebook definitions and the corresponding package implementation.
+For the baseline, the exact original source was extracted to a separate directory. The original scripts used the validation interpreter and the original package via `PYTHONPATH`. Paths below use the same temporary locations as the measured run.
 
-Existing coverage continues to verify token accounting, response masking, data leakage checks, causal attention, LoRA gradients/frozen weights, GP/EI mathematics, resource budgets, optimizer/RNG/minibatch resume, PBT interruption recovery, decoding filters, and CLI behavior. Optional Hugging Face/PEFT integration tests use a local tiny GPT-2 fixture and perform actual training, save/reload, and held-out scoring.
+```bash
+LAB_PY="$PWD/.venv/bin/python"
+mkdir -p /private/tmp/llmt-baseline
+git archive dd5a084a0654e17222185ca8ea146cde4db6ff3d | tar -xf - -C /private/tmp/llmt-baseline
+(
+  cd /private/tmp/llmt-baseline
+  PYTHONPATH=src HF_HUB_OFFLINE=1 "$LAB_PY" -m pytest -q
+  PYTHONPATH=/private/tmp/llmt-baseline/src IPYTHONDIR=/private/tmp/llmt-baseline-ipython MPLCONFIGDIR=/private/tmp/llmt-mpl HF_HUB_OFFLINE=1 "$LAB_PY" scripts/execute_notebooks.py --engine inprocess --output-root /private/tmp/llmt-baseline-measured
+  PYTHONPATH=src "$LAB_PY" -m llm_tuning study --config configs/cpu-tpe-scratch-adamw.json --output /private/tmp/llmt-baseline-cli
+)
+```
 
-`python -m ruff check src tests scripts`: **passed**.
+The baseline test command returned one failure and 87 passes in 24.90 s. The seven baseline notebooks passed in 79.6 s total. The original CLI returned eight completed trials, 480 updates and best validation NLL 1.41650. Per-method archived and reproduced values, the failing tolerance and the semantic overlap matrix are saved. [Baseline evidence](examples/baseline.json)
+
+## Revised tests and corpus
+
+```bash
+HF_HUB_OFFLINE=1 python -m pytest -q
+python -m ruff check src tests scripts
+python -m pip check
+python scripts/make_demo_data.py --output /private/tmp/llmt-regenerated-data
+cmp /private/tmp/llmt-regenerated-data/language.json src/llm_tuning/resources/language.json
+cmp /private/tmp/llmt-regenerated-data/instructions.json src/llm_tuning/resources/instructions.json
+```
+
+The suite passed 106 tests with no skips. Two PEFT warnings describe the GPT-2 Conv1D fan-in/fan-out adjustment. Ruff, dependency checks and both byte comparisons passed. Eighteen additional test cases cover split membership, provenance, test isolation, locking and replay, active-only CLI execution, exact EOS scoring, nucleus equality, HF policies, interrupted promotions and token/step reconciliation. The original multi-step AdamW tolerance was retained. [Test output](examples/test-results.txt)
 
 ## Notebook execution
 
-All seven notebooks ran end to end in fresh Python processes using the installed package and a fresh output directory. This host prohibits Jupyter kernel sockets, so the supplied `--engine inprocess` runner used a real in-memory IPython kernel for each notebook, with rich display and plot capture. Ordinary network-connected kernel execution was not tested here; the delivered files are standard Jupyter notebooks.
+```bash
+HF_HUB_OFFLINE=1 IPYTHONDIR=/private/tmp/llmt-ipython MPLCONFIGDIR=/private/tmp/llmt-mpl python scripts/execute_notebooks.py --engine inprocess --output-root notebook_output/release
+```
 
-| Notebook | Code cells | Embedded PNG outputs |
-| --- | ---: | ---: |
-| `01_bayesian_optimization.ipynb` | 9 | 6 |
-| `02_training_and_search.ipynb` | 7 | 2 |
-| `03_finetuning_and_lora.ipynb` | 8 | 1 |
-| `04_decoding_and_performance.ipynb` | 7 | 1 |
-| `05_optimizers_from_scratch.ipynb` | 17 | 4 |
-| `06_tpe_from_scratch.ipynb` | 18 | 6 |
-| `07_resource_allocation.ipynb` | 11 | 2 |
-| **Total** | **77** | **22** |
+The output directory was new. The runner removed prior execution counts, outputs and execution metadata. Every notebook ran in its own process and in-memory IPython kernel. The following counts come from the delivered notebook files.
 
-The recorded per-notebook execution times total **88.5 seconds**. Every code cell has an execution count and no error output remains. `examples/notebook-execution.json` records individual timings. Default notebooks perform actual training; no prerecorded result is substituted for it.
+| Notebook | Code cells | PNGs | Seconds |
+| --- | ---: | ---: | ---: |
+| 01 · Bayesian optimization | 9 | 6 | 5.16 |
+| 02 · Training and search | 9 | 3 | 62.18 |
+| 03 · Fine-tuning and LoRA | 10 | 1 | 20.29 |
+| 04 · Decoding and performance | 7 | 1 | 6.34 |
+| 05 · Optimizers | 19 | 4 | 3.71 |
+| 06 · TPE | 20 | 7 | 6.86 |
+| 07 · Resource allocation | 11 | 2 | 3.89 |
+| **Total** | **85** | **24** | **108.42** |
 
-## Observed experiments
+All code cells have sequential execution counts and no error outputs. Two notebooks emitted an optional Jupyter widget progress-display warning. The source-symbol AST checks passed. The interactive socket-based Jupyter runner and CUDA were outside this validation run. [Execution log](examples/notebook-execution.json)
 
-Notebook 02 uses a 30-update final budget, fixed seeds, and different total resource budgets by method. These observations are illustrative, not an equal-compute ranking.
+## Independent reproduction and CLI examples
 
-| Method | Best full-budget validation NLL | Total optimizer updates |
-| --- | ---: | ---: |
-| grid | 2.1593 | 270 |
-| random | 2.3693 | 180 |
-| bayes | 2.1098 | 180 |
-| tpe | 2.1655 | 180 |
-| successive-halving | 2.3693 | 100 |
-| hyperband | 2.3693 | 110 |
-| pbt | 2.2806 | 120 |
-| optuna | 2.1850 | 180 |
+```bash
+HF_HUB_OFFLINE=1 llm-tuning compare --config configs/paired-cpu.json --output runs/paired-reproduction --finalize
+python scripts/check_reproduction.py notebook_output/release/02-search/paired runs/paired-reproduction --output examples/reproduction.json
 
-Notebook 03 selects full adaptation with validation NLL **0.0496** and **84,576** trainable parameters, and LoRA adaptation with NLL **0.9914** and **4,608** trainable parameters. Both start from the same base model. These synthetic-task measurements do not establish which adaptation method is generally preferable.
+llm-tuning doctor
+llm-tuning pretrain --steps 200 --output runs/base
+llm-tuning study --config configs/finetune-conditional-tpe.json --output runs/conditional
+for method in grid random bayes tpe halving hyperband pbt optuna tpe-scratch-adamw; do
+  llm-tuning study --config "configs/cpu-${method}.json" --output "runs/cli-${method}"
+done
+for mode in full lora; do
+  llm-tuning study --config "configs/finetune-${mode}.json" --output "runs/cli-${mode}"
+done
 
-Notebook 05 records **0.0** maximum absolute float64 error in its multi-step ScratchAdamW/PyTorch update comparison. After 20 actual transformer updates, validation NLL is **4.4204602852** with ScratchAdamW and **4.4204602457** with PyTorch AdamW; small float32 arithmetic differences are expected.
+HF_HUB_OFFLINE=1 python scripts/make_hf_demo.py --output runs/hf-base
+HF_HUB_OFFLINE=1 llm-tuning hf-study --config configs/hf-demo-tpe.json --output runs/hf-tpe --finalize
+llm-tuning generate --checkpoint examples/checkpoints/base.pt --prompt "The amber sensor is " --temperature 0
+llm-tuning decode-study --checkpoint examples/checkpoints/full.pt --output runs/decoding.json
+llm-tuning benchmark --checkpoint examples/checkpoints/full.pt --output runs/throughput.json
+python scripts/export_evidence.py --notebook-output notebook_output/release
+```
 
-Notebook 06 compares random search, teaching TPE, and optional Optuna across **eight seeds and 24 objective calls per seed** on a synthetic objective. Its separate real-model study completes **six TPE + ScratchAdamW trials**, **120 updates**, with selected validation NLL **2.9551**. Notebook 07 demonstrates a slow starter being pruned, checks Hyperband continuation accounting, and completes a real **four-worker PBT run with 48 updates**. Full measured results, plots, and lineage are in `examples/`.
+The independent repeat matched all 396 configurations and 462 observations, all validation scores, 4,392 updates, 489,792 target tokens, 562,176 input slots and the final per-seed report. Times were measured independently. All listed tiny configs completed. The 200-update base reached validation NLL 0.47417. The conditional study completed both modes and used 192 updates. The HF fixture completed 32 pretraining updates and 48 LoRA search updates, then reloaded and scored the selected adapter. The shipped-checkpoint decoding sweep returned three settings and the throughput benchmark returned four. The tests also exercised separate HF search-only/finalize invocations and `llm-tuning finalize` for tiny studies. [Reproduction check](examples/reproduction.json) · [CLI summaries](examples/cli-validation.json)
 
-## Packaging and clean installation
+## Installation and delivery
 
-- An isolated build produced a source distribution and wheel.
-- A separate clean virtual environment installed the wheel with only declared core dependencies. Dependency wheels were reused from the local download cache; this check did not require optional notebook/Optuna/HF packages.
-- `pip check` passed. Imports came from that environment's `site-packages` while running outside the source checkout.
-- Packaged resources loaded all **432** training documents. New optimizer and TPE classes imported successfully.
-- The documented `cpu-tpe-scratch-adamw.json` completed through the installed CLI: **eight trials**, **480 optimizer updates**, selected validation NLL **1.4165**. See `examples/wheel-install.json` and `examples/wheel-smoke.json`.
-- The ZIP is checked for member CRCs, SHA-256 manifests, required source/data/notebook/documentation files, notebook execution outputs, and excluded caches/environments.
+The release wheel was built and installed in a new venv with no system site packages. The checked dependencies were reused from the local wheel cache. The smoke run executed from outside the source checkout.
 
-## Scope and limits
+```bash
+python -m build --wheel --no-isolation --outdir dist
+python -m venv /private/tmp/llmt-wheel-env
+/private/tmp/llmt-wheel-env/bin/python -m pip install --no-index --find-links /private/tmp/llmt-core-wheels dist/llm_tuning-0.3.0-py3-none-any.whl
+LAB_ROOT="$PWD"
+(
+  cd /private/tmp
+  /private/tmp/llmt-wheel-env/bin/python -m pip check
+  /private/tmp/llmt-wheel-env/bin/llm-tuning study --config "$LAB_ROOT/configs/cpu-tpe-scratch-adamw.json" --output /private/tmp/llmt-wheel-smoke
+)
+```
 
-CPU behavior is verified. CUDA execution, large pretrained-model quality/memory use, real-world datasets, distributed serving, and cross-platform numerical equivalence were not tested. The optional HF tests validate integration using a random local fixture, not pretrained-model quality. Bundled checkpoints are original small synthetic-data models.
+Imports came from the new venv's `site-packages`. The wheel loaded the packaged split and all 432 training records. The separate core-only CLI run matched the checkout's selected configuration, NLL 1.42328472, 222,000 target tokens and 480 optimizer updates. The three shipped tiny checkpoints are original models. HF weights, trial directories, environments and caches stay out of the source ZIP. [Wheel installation](examples/wheel-install.json) · [Wheel trial result](examples/wheel-smoke.json)
 
-The TPE implementation is an independent-marginal teaching sampler with a one-level conditional-tree Python API; it does not reproduce all Optuna behavior. ScratchAdamW uses dense real tensors and basic parameter groups, without fused kernels, AMSGrad, or AMP integration. Small synthetic experiments do not establish algorithm superiority for LLMs.
+The final packaging pass also used isolated build environments with the cached build wheels, built a source distribution and then built its wheel. The archive writer checks CRCs and every manifested SHA-256. Extracting the ZIP into a separate directory allows the same content checks independently.
 
-Notebook 02 separates validation-driven selection from final test confirmation. Sampling studies use validation examples. PBT cost totals exclude recomputation of uncommitted partial rounds after interruptions; use uninterrupted runs for timing comparisons. Historical report paths identify the original measurement structure; snapshot folders omit intermediate checkpoints and are not resumable studies.
+```bash
+PIP_NO_INDEX=1 PIP_FIND_LINKS="/private/tmp/llmt-core-wheels /private/tmp/llmt-learn-wheels" python -m build --outdir dist
+python scripts/package_project.py
+python -m zipfile -t dist/llm-tuning-lab.zip
+python -m zipfile -e dist/llm-tuning-lab.zip /private/tmp/llmt-release-extracted
+(cd /private/tmp/llmt-release-extracted/llm-tuning && shasum -a 256 -c CHECKSUMS.sha256)
+```
+
+The ZIP contained 195 files including the checksum manifest. All 194 content hashes and every ZIP CRC passed. Its member set equaled the project source and evidence file set. The only model binaries were the three selected original tiny checkpoints. A second test invocation from the extracted archive also passed all 106 tests.
+
+```bash
+LAB_PY="$PWD/.venv/bin/python"
+(cd /private/tmp/llmt-release-extracted/llm-tuning && HF_HUB_OFFLINE=1 PYTHONPATH=src "$LAB_PY" -m pytest -q)
+```
+
+GPU execution, downloaded pretrained checkpoints, natural-language benchmark quality and distributed training were not evaluated. The experiment uses fixed, public synthetic splits.

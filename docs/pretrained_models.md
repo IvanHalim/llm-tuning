@@ -1,25 +1,39 @@
-# Local pretrained causal language models
+# Local Hugging Face causal language models
 
-Install `python -m pip install -e ".[hf]"`. Supply a local Hugging Face `save_pretrained` directory containing a tokenizer, model config, and compatible causal language-model weights. Obtain model/data files separately under their licenses. This project does not choose or download a model on your behalf, execute remote model code, or redistribute third-party weights.
+## A complete offline experiment
 
-Copy `configs/hf-local.example.json`, change `model_path` to an existing directory, optionally set `corpus_path`, and run:
-
-```bash
-llm-tuning hf-study --config my-hf-config.json --output runs/hf
-```
-
-The model is reloaded from the same local base for every trial. `mode` is `full` or `lora`; `method` is `random` or `bayes`. Full mode searches learning rate. LoRA searches learning rate and rank, using `alpha = 2 * rank` and PEFT's `all-linear` targets by default. Override `target_modules` with model-appropriate names when necessary. No adapter tensors are shared between independent trials.
-
-This adapter uses a direct token-weighted causal training loop rather than Transformers Trainer. It trains on response targets for prompt/response examples and full text for plain records. Context truncation is chunk based; there is no sequence packing across documents. The declared block size must fit the model's context. The model and optimizer must fit on one CPU/GPU. FP32/default loading is used; quantization, mixed precision, offloading, tensor parallelism, and QLoRA are not implemented.
-
-Inspect `summary.json` and per-trial `metrics.json`. Each completed trial saves a reusable model or adapter plus tokenizer under `trials/<id>/model/`. LoRA output still requires the original base model. The study hashes the local base files and corpus to prevent accidental reuse after changing them. Completed trials are replayed from saved results; an interrupted HF trial restarts from its base.
-
-When selection is fixed:
+Install the HF extra alongside the core package. The following commands build a base on the bundled language training split, tune PEFT LoRA on instructions and score the selected adapter on the held-out instruction split.
 
 ```bash
-llm-tuning hf-study --config my-hf-config.json --output runs/hf --finalize
+python -m pip install -e ".[hf]"
+python scripts/make_hf_demo.py --output runs/hf-base
+llm-tuning hf-study --config configs/hf-demo-tpe.json --output runs/hf-tpe
+llm-tuning hf-study --config configs/hf-demo-tpe.json --output runs/hf-tpe --finalize
 ```
 
-This evaluates the selected saved model/adapter on the test split and writes `final-test.json`. It does not retrain multiple seeds. Add a separate externally planned multi-seed experiment if you need stronger evidence.
+The fixture has a fixed 259-symbol byte vocabulary, one 32-wide GPT-2 layer, four attention heads and a context of 64 tokens. The base learns for 32 updates with batches of four. Six LoRA trials receive eight updates each. The saved initial model, selected pretrained model and six adapter directories occupied about 0.6 MiB together on the validation machine. Allow several MiB of working disk plus the Python environment. One CPU core suffices. The tested environment and measured validation/test losses are in the release evidence. [Pretraining run](../examples/hf/pretrain/summary.json) · [Adapter trials](../examples/hf/tpe-lora/summary.json)
 
-The optional integration is tested offline using a small randomly initialized GPT-2 fixture and a local tokenizer, for both full and PEFT LoRA training, saving, reloading, and held-out scoring. That validates API/loop integration; it is **not** validation of a downloaded pretrained model's quality or GPU memory behavior. Tokenizer/model families can have different chat templates, position handling, supported module targets, and hardware needs. Start with a small compatible causal model and inspect actual labels and outputs.
+## Use an existing pretrained model
+
+Copy `configs/hf-local.example.json` and set `model_path` to a local directory containing Transformers configuration, tokenizer and compatible causal-LM weights. Optionally set `corpus_path` to your split JSON. The loader uses local files with remote code disabled. External data acquisition, licensing and formatting belong to the dataset owner. External pretraining exposure is unknown unless you establish provenance separately.
+
+`mode` is `full` or `lora`. Both tune learning rate. The LoRA mode additionally searches the configured ranks, with alpha equal to twice rank. The default PEFT target is `all-linear`. Choose appropriate module names for other model families. Tiny conditional mode search is a separate example. HF uses one declared adaptation mode per study.
+
+| Setting | Effect |
+| --- | --- |
+| `method` | `grid`, `random`, `bayes`, teaching `tpe`, optional `optuna`, `successive-halving`, or `hyperband` |
+| `seed`, `search_seed` | Weight/dropout and minibatch seed, and independent proposal seed. Omitting the search seed preserves the original shared-seed behavior |
+| `steps`, `min_steps`, `eta` | Final cumulative update horizon, first resource budget and reduction factor |
+| `trials`, `grid_points` | Number of starts for fixed-count policies. Grid enumerates the product, Hyperband determines its brackets |
+| `task`, `corpus_path` | Bundled instructions by default, bundled language for base pretraining, or explicit splits |
+| `batch_size`, `block_size`, `device` | Fixed batch, context within the pretrained model limit, and CPU or CUDA |
+
+Each trial starts from the same local base. The loop predicts shifted targets and masks prompt/padding loss. It tokenizes the prompt and response separately. Serialize separators and chat templates appropriate to your model. Validation NLL sums loss over scored tokens and divides by their count. The optional final step reloads the selected full model or adapter and reports held-out token NLL. Other tokenizers can segment the same response differently.
+
+## Resource use and recovery
+
+The base, gradient buffers, optimizer and activations must fit on one device. A full FP32 AdamW run needs roughly 16 bytes per trainable parameter for weights, gradients and two moments, plus activations, temporary tensors and runtime memory. LoRA reduces trainable-state memory and still loads the base. Disk grows with saved candidates and rungs. Quantized training, offload, distributed PBT and GPU memory measurements are outside the demonstrated HF workflow.
+
+Completed metrics are committed after their model or adapter and any continuation state have been saved. At promotion, the adapter reloads the previous rung with optimizer, Torch RNG and minibatch generator intact. Rerunning the same command replays completed metrics and repeats only uncommitted work. The current attempt and exception details appear under `trials/<id>/`. One process should write a given study directory. A different config, corpus, source version, numerical environment or base file digest requires a fresh output directory.
+
+`report.html`, `trials.csv`, `events.json`, `manifest.json` and `summary.json` can be inspected directly. Each final model or adapter is under `trials/<id>/model`. Loading a PEFT adapter also requires its original base. The single-checkpoint final score describes this selected model on this split. [Implementation](../src/llm_tuning/hf.py) · [Interruption and continuation tests](../tests/test_hf_cli.py)

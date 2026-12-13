@@ -1,0 +1,23 @@
+[
+  {
+    "added_input_slots": 8192,
+    "added_steps": 32,
+    "added_target_tokens": 7366,
+    "added_train_seconds": 0.23835349999990285,
+    "budget": 32,
+    "evaluation_and_run_seconds": 0.4284008750000794,
+    "model": "trials/random-0000/model",
+    "params": {
+      "learning_rate": 0.003084625761176544
+    },
+    "state": null,
+    "status": "completed",
+    "target_tokens": 7366,
+    "train_seconds": 0.23835349999990285,
+    "trainable": 23104,
+    "trial_id": "random-0000",
+    "validation_nll": 2.9135456702062803,
+    "validation_perplexity": 18.42200124606848,
+    "validation_tokens": 12430
+  }
+]

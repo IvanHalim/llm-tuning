@@ -68,3 +68,57 @@ def test_cli_pretrain_resume_and_generate(tmp_path,capsys):
     assert file_sha256(folder/'checkpoint.pt')==before
     main(['generate','--checkpoint',str(folder/'checkpoint.pt'),'--max-new-tokens','2'])
     assert 'continuation' in json.loads(capsys.readouterr().out)
+
+
+@pytest.mark.parametrize("method", ["grid", "tpe", "optuna", "successive-halving", "hyperband"])
+def test_hf_shared_policies_only_select_finalists(local_hf_model, corpus, tmp_path, method, monkeypatch):
+    from llm_tuning import hf
+    if method == "optuna":
+        pytest.importorskip("optuna")
+    data = tmp_path / "data.json"
+    data.write_text(json.dumps({"splits": corpus.splits}))
+    original = hf.hf_blocks
+    def training_only(records, *args):
+        assert records != corpus.splits["test"]
+        return original(records, *args)
+    monkeypatch.setattr(hf, "hf_blocks", training_only)
+    cfg = hf.HFConfig(model_path=str(local_hf_model), corpus_path=str(data), mode="full", method=method,
+                      trials=5, steps=2, min_steps=1, block_size=16, eta=2)
+    result = hf.run_hf(cfg, tmp_path / "run")
+    assert result["best"]["budget"] == 2
+    assert result["optimizer_updates"] == sum(e["added_steps"] for e in result["events"])
+    assert result["input_slots"] == result["optimizer_updates"] * cfg.batch_size * cfg.block_size
+    assert not (tmp_path / "run/final-test.json").exists()
+
+
+@pytest.mark.parametrize("mode", ["full", "lora"])
+def test_hf_interrupted_promotion_matches_uninterrupted_budget(local_hf_model, corpus, tmp_path, mode, monkeypatch):
+    from dataclasses import replace
+    from llm_tuning import hf
+    data = tmp_path / "data.json"
+    data.write_text(json.dumps({"splits": corpus.splits}))
+    cfg = hf.HFConfig(model_path=str(local_hf_model), corpus_path=str(data), mode=mode,
+                      method="successive-halving", steps=4, min_steps=2, eta=2, trials=1, block_size=16, ranks=(2,))
+    reference = hf.run_hf(replace(cfg, method="random"), tmp_path / "reference")["best"]
+    original = hf._train_rung
+    completed = []
+    def interrupt(*args, **kwargs):
+        budget = args[4]
+        if budget == 4:
+            raise KeyboardInterrupt()
+        completed.append(budget)
+        return original(*args, **kwargs)
+    out = tmp_path / "promoted"
+    monkeypatch.setattr(hf, "_train_rung", interrupt)
+    with pytest.raises(KeyboardInterrupt):
+        hf.run_hf(cfg, out)
+    assert completed == [2]
+    assert json.loads((out / "trials/sh-0000/failure.json").read_text())["status"] == "interrupted"
+    monkeypatch.setattr(hf, "_train_rung", original)
+    promoted = hf.run_hf(cfg, out)
+    best = promoted["best"]
+    assert promoted["optimizer_updates"] == 4 and best["added_steps"] == 2
+    assert best["params"] == reference["params"]
+    assert best["target_tokens"] == reference["target_tokens"]
+    assert best["validation_nll"] == reference["validation_nll"]
+    assert not (out / "trials/sh-0000/failure.json").exists()

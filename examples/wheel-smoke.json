@@ -2,11 +2,11 @@
   "best": {
     "added_input_slots": 30720,
     "added_steps": 60,
-    "added_target_tokens": 27802,
-    "added_train_seconds": 0.7473052000004827,
+    "added_target_tokens": 27750,
+    "added_train_seconds": 0.4839222959990366,
     "budget": 60,
-    "evaluation_and_run_seconds": 0.8373083910000787,
-    "identity": "a9db1fcfd70100bf97d7f8dc76694c02a72154220001cf6d1a75d23fb91202a7",
+    "evaluation_and_run_seconds": 0.5852558330002466,
+    "identity": "dfa89cc35f303a8491ef590da8dc6c0ba26aaca9c3fdf431a3cc429cdcb7f17a",
     "input_slots": 30720,
     "params": {
       "learning_rate": 0.008964542118349515,
@@ -14,14 +14,14 @@
     },
     "status": "completed",
     "step": 60,
-    "target_tokens": 27802,
+    "target_tokens": 27750,
     "total": 84576,
-    "train_seconds": 0.7473052000004827,
+    "train_seconds": 0.4839222959990366,
     "trainable": 84576,
     "trial_id": "tpe-0006",
-    "validation_nll": 1.4165444219868057,
-    "validation_perplexity": 4.122848970110663,
-    "validation_tokens": 12368
+    "validation_nll": 1.4232847206072758,
+    "validation_perplexity": 4.150732067974882,
+    "validation_tokens": 12430
   },
   "checkpoint": "trials/tpe-0006/checkpoint.pt",
   "evaluations": 8,
@@ -29,8 +29,8 @@
   "method": "tpe",
   "optimizer_updates": 480,
   "selection": "lowest validation NLL among full-budget states; test untouched",
-  "signature": "aa91925040f949b572d3d74ee1f247062ac51f4b8cc4eb875e196426542fa86a",
-  "target_tokens": 222416,
-  "train_seconds": 5.79400151299069,
+  "signature": "ce49132d40ef097535ee8be685c1153665b8cef29e7dafaa1ca12d7535d3531e",
+  "target_tokens": 222000,
+  "train_seconds": 3.8563932150022993,
   "trials": 8
 }

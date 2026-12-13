@@ -135,11 +135,14 @@ class ScratchAdamW(torch.optim.Optimizer):
                 m, v = state["exp_avg"], state["exp_avg_sq"]
                 # The penalty does not enter either moving average.
                 parameter.mul_(1 - lr * decay)
-                m.mul_(beta1).add_(grad, alpha=1 - beta1)
+                # m + (1-beta1)*(grad-m) is the first-moment recurrence.
+                m.lerp_(grad, 1 - beta1)
                 v.mul_(beta2).addcmul_(grad, grad, value=1 - beta2)
-                mhat = m / (1 - beta1**t)
-                denominator = (v / (1 - beta2**t)).sqrt().add_(eps)
-                parameter.addcdiv_(mhat, denominator, value=-lr)
+                # Fold the first bias correction into the scalar step size.
+                # This follows the eager PyTorch ordering in finite precision.
+                step_size = lr / (1 - beta1**t)
+                denominator = (v.sqrt() / (1 - beta2**t)**0.5).add_(eps)
+                parameter.addcdiv_(m, denominator, value=-step_size)
         return loss
 
 

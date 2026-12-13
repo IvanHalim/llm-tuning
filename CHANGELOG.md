@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — cross-stage evaluation and paired experiments
+
+- Preserved every instruction split and aligned the report corpus to its semantic groups. Verified base provenance for bundled adaptation and added greedy action accuracy.
+- Connected conditional TPE to full/LoRA training and added shared fixed-budget and multi-fidelity policies to the local Hugging Face backend.
+- Added paired real-training comparisons, locked validation selection, transfer and acquisition ablations, clean-kernel lessons and refreshed evidence.
+- Matched eager float32 AdamW arithmetic and fixed nucleus filtering at an exact cumulative probability boundary.
+
 ## 0.2.0 — algorithm internals
 
 - Added three substantial algorithm notebooks: optimizer foundations through AdamW; density estimation and TPE; successive halving, Hyperband, and PBT.

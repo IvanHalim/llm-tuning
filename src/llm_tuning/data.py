@@ -10,6 +10,7 @@ import unicodedata
 import torch
 
 from .utils import fingerprint
+from .fixtures import PROTOCOL, check_partition
 
 PAD, BOS, EOS, VOCAB_SIZE = 0, 1, 2, 259
 IGNORE = -100
@@ -35,6 +36,7 @@ class Corpus:
     """Explicit document splits. Duplicate texts/prompts across splits are rejected."""
     splits: dict[str, list[dict]]
     description: str = "User supplied corpus"
+    protocol: str | None = None
 
     def __post_init__(self):
         if set(self.splits) != {"train", "validation", "test"}:
@@ -47,18 +49,23 @@ class Corpus:
             for record in records:
                 if set(record) == {"text"}:
                     parts = [record["text"]]
-                    key = "text:" + _canonical(record["text"])
+                    kind = "text"
                 elif set(record) == {"prompt", "response"}:
                     parts = [record["prompt"], record["response"]]
-                    key = "prompt:" + _canonical(record["prompt"])
+                    kind = "prompt"
                 else:
                     raise ValueError("Each record needs text OR prompt and response; no other keys")
                 if any(not isinstance(p, str) or not p.strip() for p in parts):
                     raise ValueError("Document fields must be nonempty strings")
+                key = kind + ":" + _canonical(parts[0])
                 if key in local or key in seen:
                     raise ValueError(f"Duplicate document/prompt in {split}; first seen in {seen.get(key, split)}")
                 local.add(key)
                 seen[key] = split
+        if self.protocol is not None:
+            if self.protocol != PROTOCOL:
+                raise ValueError(f"Unknown split protocol {self.protocol!r}")
+            check_partition(self.splits)
 
     @property
     def digest(self):
@@ -73,7 +80,7 @@ class Corpus:
         else:
             raw = Path(path).read_text(encoding="utf-8")
         data = json.loads(raw)
-        return cls(data["splits"], data.get("description", "User supplied corpus"))
+        return cls(data["splits"], data.get("description", "User supplied corpus"), data.get("protocol"))
 
 
 @dataclass

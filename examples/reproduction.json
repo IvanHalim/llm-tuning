@@ -1,0 +1,10 @@
+{
+  "matching_configurations": 396,
+  "matching_final_report": true,
+  "matching_input_slots": 562176,
+  "matching_observations": 462,
+  "matching_optimizer_updates": 4392,
+  "matching_runs": 42,
+  "matching_target_tokens": 489792,
+  "protocol_digest": "d17047fcc83b72e3ac8c2bac1dc8f6aad83ca5019400fb370af60c03e21f7353"
+}

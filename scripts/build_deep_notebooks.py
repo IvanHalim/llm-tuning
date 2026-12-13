@@ -177,6 +177,20 @@ for t,g in enumerate([np.array([.2,-.4]),np.array([.1,.3]),np.array([-.2,.1])],s
     print(f"step {t}: m={m.round(6)}, v={v.round(6)}, m_hat={mhat.round(6)}, weights={theta.round(6)}")
 np.testing.assert_allclose(rows[0][7:9],[.2,-.4])
 '''),
+md(r'''### When does epsilon change an update?
+
+Unroll the first recurrence to get $m_t=(1-\beta_1)\sum_{j=1}^t\beta_1^{t-j}g_j$. Its weights sum to $1-\beta_1^t$. Replacing $g_j$ with $g_j^2$ gives the same argument for $v_t$, an estimate of the **raw second moment**. Both corrections assume a stationary expected moment over the averaging window.
+
+For the first gradient $g$, the actual step divided by the learning rate has magnitude $|g|/(|g|+\epsilon)$. Predict the magnitudes when $g=0$, $g=\epsilon$, and $g=100\epsilon$. Moving epsilon under the square root changes its units and produces a different update.'''),
+code('''eps = 1e-8
+grad = np.array([0., eps, 100*eps])
+updated, m, v, mhat, vhat = adam_step(np.zeros(3), grad, np.zeros(3), np.zeros(3), 1, lr=1., eps=eps)
+np.testing.assert_allclose(-updated, [0., .5, 100/101])
+wrong = mhat / np.sqrt(vhat + eps)
+print("gradient, corrected first and second moments, actual step, epsilon under root")
+print(np.column_stack((grad, mhat, vhat, -updated, wrong)))
+assert abs(wrong[1] - .5) > .49
+'''),
 md(r'''## 6. AdamW: decouple regularization from the gradient moments
 
 Adding $\tfrac\lambda2\|\theta\|^2$ to the objective changes the gradient to $g+\lambda\theta$. With plain SGD this produces the same shrinkage as a factor $(1-\eta\lambda)$.
@@ -260,6 +274,23 @@ plt.xlabel("Optimizer update");plt.ylabel("Learning rate");plt.title("Warmup + c
 loss_sums=np.array([2.,18.]);valid_counts=np.array([2,6])
 print("Correct token-weighted loss:",loss_sums.sum()/valid_counts.sum())
 print("Incorrect equal-microbatch mean:",np.mean(loss_sums/valid_counts))
+'''),
+md(r'''### Exercise with a fixed data budget
+
+Process 256 examples with batches of 8 or 32, making one update per batch. With zero data gradients and an explicit zero gradient tensor, predict the remaining weight under AdamW. Each step multiplies the weight by $1-\eta_t\lambda$. The cumulative product depends on both the schedule and the number of updates. A larger batch can also change the noise in $g_t$ and its second moment.'''),
+code('''for batch in (8, 32):
+    steps = 256 // batch
+    cfg = TrainConfig(max_steps=steps, learning_rate=.02, weight_decay=.1)
+    rates = [learning_rate_at(cfg, t) for t in range(steps)]
+    predicted = np.prod([1 - rate * cfg.weight_decay for rate in rates])
+    weight = torch.nn.Parameter(torch.ones(1, dtype=torch.float64))
+    opt = ScratchAdamW([weight], weight_decay=cfg.weight_decay)
+    for rate in rates:
+        opt.param_groups[0]["lr"] = rate
+        weight.grad = torch.zeros_like(weight)
+        opt.step()
+    assert abs(weight.item() - predicted) < 1e-13
+    print(f"{batch=:2d}, {steps=:2d}, remaining weight = {predicted:.7f}")
 '''),
 md(r'''## 10. Use the implementation in the actual language-model workflow
 
@@ -430,6 +461,44 @@ plt.scatter([p["learning_rate"] for p in sampler.last_candidates],sampler.last_l
 plt.scatter([proposal["learning_rate"]],[sampler.last_log_ratios[best_index]],marker="*",s=160,color="#b13a45")
 plt.xscale("log");plt.xlabel("Sampled learning rate");plt.ylabel("log l − log g");plt.show()
 '''),
+md(r'''### Replay the decision as evidence arrives
+
+Start from the first four measured points above. After each proposal, evaluate a fixed synthetic learning-rate objective and add the result. Before looking at the next panel, predict which region the sampler will revisit. The curves share a transformed density scale. The vertical line marks the next proposal. A uniformly weighted prior keeps unobserved rates possible, while choosing the best of 64 candidates often favors a narrower region.'''),
+code('''observed = list(params[:4])
+loss_history = list(scores[:4])
+rng = np.random.default_rng(37)
+sampler = IndependentTPE(space, candidates=64)
+fig, axes = plt.subplots(1, 3, figsize=(12, 3.5), sharey=True)
+stages = (4, 7, 12)
+for count in range(4, 13):
+    proposal = sampler.suggest(observed, loss_history, rng)
+    if count in stages:
+        ax = axes[stages.index(count)]
+        good, other = sampler.fit(observed, loss_history)
+        for density, label in ((good, "good"), (other, "remaining")):
+            ax.semilogx(raw_grid, [np.exp(density.log_prob(p)) for p in points], label=label)
+        ax.axvline(proposal["learning_rate"], color="black", ls=":", label="next")
+        ax.set(title=f"{count} observations", xlabel="Learning rate")
+    observed.append(proposal)
+    loss_history.append(float(np.interp(np.log(proposal["learning_rate"]), np.log(rates), scores)))
+axes[0].set_ylabel("Density in normalized log rate")
+axes[-1].legend()
+fig.tight_layout()
+fig.savefig(OUT/"sequential-densities.png", dpi=140)
+plt.show()
+assert len(loss_history) == 13
+'''),
+md(r'''### How a noisy rank changes the decision
+
+Two near-tied trials straddle the cutoff. Keep their parameters and candidate random seed fixed and change one observed loss. Trace the changed group assignment before interpreting the next learning-rate proposal. On a real run, pairing initializations and minibatch streams reduces one source of variation. A second training seed checks how stable the original ranking was.'''),
+code('''near_tie = [2.4, 2.0, 1.01, 1.00]
+for last_loss in (1.00, 1.02):
+    measured = near_tie[:-1] + [last_loss]
+    group, _ = split_trials(params[:4], measured)
+    next_point = sampler.suggest(params[:4], measured, np.random.default_rng(17))
+    print("good group", group, "next rate", next_point)
+    assert group == [params[3 if last_loss == 1.00 else 2]]
+'''),
 md(r'''## 7. What does “tree-structured” mean?
 
 Suppose the first choice is optimizer type. SGD has a momentum parameter; AdamW has a second-moment coefficient. A momentum value for an AdamW branch is **inactive**, not zero.
@@ -438,7 +507,7 @@ For one categorical selector $b$, factor the density as
 
 $$l(b,x_{active})=l(b)\prod_{j\in active(b)}l_j(x_j\mid b).$$
 
-Fit each child's density only to observations where it exists. Empty groups fall back to the prior. Sampling chooses a branch, then samples only that branch's children. The next implementation supports this one-level tree; arbitrary nested conditional graphs are outside its scope. The fixed-space study CLI uses `IndependentTPE`; this conditional learning API is a separate demonstration.'''),
+Fit each child's density only to observations where it exists. Empty groups fall back to the prior. Sampling chooses a branch, then samples only that branch's children. The next implementation supports this one-level tree; arbitrary nested conditional graphs are outside its scope. The study CLI constructs this same tree for the full/LoRA branches in `configs/finetune-conditional-tpe.json`. The full branch proposes a learning rate. Only the LoRA branch also proposes rank. The optimizer branches below are a synthetic exercise.'''),
 implementation(tpe.BranchDensity),
 implementation(tpe.ConditionalTPE),
 code('''branches={"sgd":SearchSpace({"momentum":Dimension("float",0,.99)}),

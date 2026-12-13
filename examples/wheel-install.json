@@ -1,12 +1,13 @@
 {
-  "version": "0.2.0",
-  "import_path": "<validation-workspace>/.wheel-venv/lib/python3.12/site-packages/llm_tuning/__init__.py",
+  "version": "0.3.0",
+  "import_path_relative_to_venv": "lib/python3.12/site-packages/llm_tuning/__init__.py",
   "training_documents": 432,
-  "new_algorithms_imported": [
+  "split_protocol": "device-action/group-split-v2",
+  "imported": [
     "ScratchAdamW",
     "IndependentTPE",
     "ConditionalTPE"
   ],
   "dependency_check": "passed",
-  "installation": "Wheel with core dependencies only, using cached dependency wheels."
+  "installation": "Isolated wheel environment with core dependencies from local wheel cache."
 }

@@ -1,0 +1,57 @@
+{
+  "base_files": {
+    "config.json": "9cf4ecafd03b393e6fb04357cf57ed6ded402431eec61033675ecc291d9652b8",
+    "generation_config.json": "90a693be3b4d0a8e517b718d4379cf46321fdf0d8ecdbcf8b12955e395952330",
+    "model.safetensors": "64786da95a36a3439975eee146000a1fcca48131ff1e423d381bf4a2544397be",
+    "special_tokens_map.json": "fe6f9c46fe6eceebf3b5c859758bd43461cd847afc2348275a3c3e8f0872bd70",
+    "tokenizer.json": "381e7c7a7d46c71755e32f8caee984ace3ec7ffd42af6c359aa458f7169cbefe",
+    "tokenizer_config.json": "9785adfebf2bfe35b2e9ba5558abc91de251513febd94d5c2b6362a78f890014"
+  },
+  "base_training_provenance": "External base, pretraining exposure unverified",
+  "config": {
+    "batch_size": 4,
+    "block_size": 64,
+    "corpus_path": null,
+    "device": "cpu",
+    "eta": 3,
+    "grid_points": 3,
+    "learning_rate_high": 0.02,
+    "learning_rate_low": 0.0005,
+    "method": "tpe",
+    "min_steps": null,
+    "mode": "lora",
+    "model_path": "runs/hf-base/pretrain/trials/random-0000/model",
+    "ranks": [
+      2,
+      4
+    ],
+    "search_seed": 17,
+    "seed": 42,
+    "steps": 8,
+    "target_modules": "all-linear",
+    "task": "instructions",
+    "trials": 6
+  },
+  "corpus_digest": "0a97e8176f0e0f57302c864806bd813f43ec88c3014b563bf99b8f7b5d07992c",
+  "environment": {
+    "cuda_available": false,
+    "packages": {
+      "accelerate": "1.16.0",
+      "llm-tuning": "0.3.0",
+      "numpy": "2.5.5",
+      "optuna": "5.1.0",
+      "peft": "0.22.0",
+      "scipy": "1.18.1",
+      "tokenizers": "0.22.2",
+      "torch": "2.6.0",
+      "transformers": "4.57.6"
+    },
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "processor": "arm",
+    "python": "3.12.16",
+    "torch_threads": 1
+  },
+  "implementation_digest": "6019b8a0ae989fdec5ace426f1b7e780bf3220a7b2b412c073821ad59427f296",
+  "signature": "7ee8e4b5310360aab75c7d0460b0b4c13a397f21bf964987b5402b832a4e0003",
+  "split_protocol": "device-action/group-split-v2"
+}

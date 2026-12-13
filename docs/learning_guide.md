@@ -27,8 +27,8 @@ A trial chooses settings such as learning rate, weight decay, batch size, or LoR
 - `src/llm_tuning/optimizers.py`: six NumPy update rules plus `ScratchAdamW`, gradient helpers, and observable moment state.
 - `src/llm_tuning/tpe.py`: Parzen components, normalization/sampling, category probabilities, product densities, good/bad splitting, independent and conditional TPE.
 - `src/llm_tuning/bo.py`: GP/EI implementation.
-- `src/llm_tuning/search.py`: resource schedules and integration of the new flat TPE.
-- `src/llm_tuning/study.py`: real PBT exchanges and Optuna integration.
+- `src/llm_tuning/search.py`: resource schedules, Optuna and dispatch to flat or conditional TPE.
+- `src/llm_tuning/study.py`: real PBT exchanges and the validation/finalization boundary.
 - `src/llm_tuning/training.py`: real model training with the selected optimizer.
 
 The notebook definition cells for optimizer/TPE/scheduler classes and functions match package code. `tests/test_notebook_source.py` checks that relationship. A notebook contains enough implementation to study the internals directly; the package is still the reusable, tested application implementation.
@@ -56,4 +56,4 @@ llm-tuning study --config configs/cpu-tpe-scratch-adamw.json --output runs/tpe-s
 llm-tuning study --config configs/cpu-optuna.json --output runs/optuna
 ```
 
-Use a fresh output directory when changing implementation/configuration. Do not use the test split to choose between methods. The standalone conditional-tree demonstration is in notebook 06 and the Python API; it is not silently enabled by the flat study CLI.
+Use a fresh output directory when changing implementation/configuration. Do not use the test split to choose between methods. Run `configs/finetune-conditional-tpe.json` after the base pretraining command in the README to inspect active-only branch proposals from the same sampler.

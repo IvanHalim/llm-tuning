@@ -1,0 +1,134 @@
+[
+  {
+    "added_input_slots": 2048,
+    "added_steps": 8,
+    "added_target_tokens": 466,
+    "added_train_seconds": 0.05277695800032234,
+    "budget": 8,
+    "evaluation_and_run_seconds": 0.12113224999984595,
+    "model": "trials/tpe-0000/model",
+    "params": {
+      "learning_rate": 0.0009054376582698094,
+      "lora_rank": 4
+    },
+    "state": null,
+    "status": "completed",
+    "target_tokens": 466,
+    "train_seconds": 0.05277695800032234,
+    "trainable": 2048,
+    "trial_id": "tpe-0000",
+    "validation_nll": 3.376720865264194,
+    "validation_perplexity": 29.274618132962168,
+    "validation_tokens": 1048
+  },
+  {
+    "added_input_slots": 2048,
+    "added_steps": 8,
+    "added_target_tokens": 466,
+    "added_train_seconds": 0.044289666999702604,
+    "budget": 8,
+    "evaluation_and_run_seconds": 0.0932203750003282,
+    "model": "trials/tpe-0001/model",
+    "params": {
+      "learning_rate": 0.0011048922430911164,
+      "lora_rank": 2
+    },
+    "state": null,
+    "status": "completed",
+    "target_tokens": 466,
+    "train_seconds": 0.044289666999702604,
+    "trainable": 1024,
+    "trial_id": "tpe-0001",
+    "validation_nll": 3.4321641412400106,
+    "validation_perplexity": 30.94353652328365,
+    "validation_tokens": 1048
+  },
+  {
+    "added_input_slots": 2048,
+    "added_steps": 8,
+    "added_target_tokens": 466,
+    "added_train_seconds": 0.043755207999765844,
+    "budget": 8,
+    "evaluation_and_run_seconds": 0.09493225000005623,
+    "model": "trials/tpe-0002/model",
+    "params": {
+      "learning_rate": 0.004768462146649283,
+      "lora_rank": 4
+    },
+    "state": null,
+    "status": "completed",
+    "target_tokens": 466,
+    "train_seconds": 0.043755207999765844,
+    "trainable": 2048,
+    "trial_id": "tpe-0002",
+    "validation_nll": 3.2820755470800034,
+    "validation_perplexity": 26.63098924975219,
+    "validation_tokens": 1048
+  },
+  {
+    "added_input_slots": 2048,
+    "added_steps": 8,
+    "added_target_tokens": 466,
+    "added_train_seconds": 0.0429033749996961,
+    "budget": 8,
+    "evaluation_and_run_seconds": 0.09289933299987752,
+    "model": "trials/tpe-0003/model",
+    "params": {
+      "learning_rate": 0.0012763176894204796,
+      "lora_rank": 4
+    },
+    "state": null,
+    "status": "completed",
+    "target_tokens": 466,
+    "train_seconds": 0.0429033749996961,
+    "trainable": 2048,
+    "trial_id": "tpe-0003",
+    "validation_nll": 3.344715031048724,
+    "validation_perplexity": 28.3524949345818,
+    "validation_tokens": 1048
+  },
+  {
+    "added_input_slots": 2048,
+    "added_steps": 8,
+    "added_target_tokens": 466,
+    "added_train_seconds": 0.04291970799977207,
+    "budget": 8,
+    "evaluation_and_run_seconds": 0.09108629199999996,
+    "model": "trials/tpe-0004/model",
+    "params": {
+      "learning_rate": 0.019821888182240784,
+      "lora_rank": 4
+    },
+    "state": null,
+    "status": "completed",
+    "target_tokens": 466,
+    "train_seconds": 0.04291970799977207,
+    "trainable": 2048,
+    "trial_id": "tpe-0004",
+    "validation_nll": 3.301719112250641,
+    "validation_perplexity": 27.15928867696853,
+    "validation_tokens": 1048
+  },
+  {
+    "added_input_slots": 2048,
+    "added_steps": 8,
+    "added_target_tokens": 466,
+    "added_train_seconds": 0.04274816700035444,
+    "budget": 8,
+    "evaluation_and_run_seconds": 0.09110520800004451,
+    "model": "trials/tpe-0005/model",
+    "params": {
+      "learning_rate": 0.018567175119018765,
+      "lora_rank": 4
+    },
+    "state": null,
+    "status": "completed",
+    "target_tokens": 466,
+    "train_seconds": 0.04274816700035444,
+    "trainable": 2048,
+    "trial_id": "tpe-0005",
+    "validation_nll": 3.2786446200072312,
+    "validation_perplexity": 26.53977682881644,
+    "validation_tokens": 1048
+  }
+]

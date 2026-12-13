@@ -3,24 +3,24 @@
   "scratch": {
     "input_slots": 2560,
     "step": 20,
-    "target_tokens": 2286,
+    "target_tokens": 2276,
     "total": 20472,
-    "train_seconds": 0.039364552999813895,
+    "train_seconds": 0.032607706999897346,
     "trainable": 20472,
-    "validation_nll": 4.420460285221312,
-    "validation_perplexity": 83.13454215428358,
-    "validation_tokens": 12368
+    "validation_nll": 4.417383470481572,
+    "validation_perplexity": 82.87914567490988,
+    "validation_tokens": 12430
   },
   "standard": {
     "input_slots": 2560,
     "step": 20,
-    "target_tokens": 2286,
+    "target_tokens": 2276,
     "total": 20472,
-    "train_seconds": 0.04058794500042495,
+    "train_seconds": 0.03361658400035594,
     "trainable": 20472,
-    "validation_nll": 4.42046024574191,
-    "validation_perplexity": 83.13453887218164,
-    "validation_tokens": 12368
+    "validation_nll": 4.417383470481572,
+    "validation_perplexity": 82.87914567490988,
+    "validation_tokens": 12430
   },
-  "tiny_model_validation_difference": 3.947940196979971e-08
+  "tiny_model_validation_difference": 0.0
 }

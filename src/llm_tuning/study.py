@@ -11,10 +11,10 @@ import numpy as np
 
 from .data import Corpus
 from .model import ModelConfig
-from .search import budgets, run_search
-from .space import DEFAULT_SPACE, SearchSpace
+from .search import budgets, make_tpe, run_search
+from .space import ConditionalSpace, DEFAULT_SPACE, parse_space
 from .training import Trainer, TrainConfig
-from .utils import atomic_json, environment, file_sha256, fingerprint
+from .utils import atomic_json, environment, file_sha256, fingerprint, trial_attempt
 
 
 @dataclass
@@ -32,6 +32,7 @@ class StudyConfig:
     corpus_path: str | None = None
     task: str = "language"
     base_checkpoint: str | None = None
+    tpe_options: dict = field(default_factory=dict)
 
     def __post_init__(self):
         if self.method not in {"grid", "random", "bayes", "tpe", "successive-halving", "hyperband", "pbt", "optuna"}:
@@ -45,11 +46,25 @@ class StudyConfig:
             raise ValueError("PBT supports dynamic learning_rate and weight_decay only")
         allowed = {f.name for f in fields(ModelConfig)} | {f.name for f in fields(TrainConfig)}
         forbidden = {"seed", "device", "max_steps", "vocab_size", "block_size", "mode"}
-        if not set(self.space) <= allowed - forbidden:
+        space = parse_space(self.space)
+        if isinstance(space, ConditionalSpace):
+            if self.method != "tpe" or space.selector != "mode" or not set(space.branches) <= {"full", "lora"}:
+                raise ValueError("Conditional tiny studies support method=tpe with full/lora mode branches")
+            if "lora" in space.branches and not self.base_checkpoint:
+                raise ValueError("The LoRA branch requires base_checkpoint")
+            if "full" in space.branches and any(k.startswith("lora_") for k in space.branches["full"].dimensions):
+                raise ValueError("LoRA parameters are inactive in the full branch")
+            names = set().union(*(b.dimensions for b in space.branches.values()))
+        else:
+            names = set(space.dimensions)
+        if not names <= allowed - forbidden:
             raise ValueError("Unsupported search parameter; keep tokenizer/context, seed and mode fixed")
         if "max_steps" in self.training and self.training["max_steps"] != self.max_steps:
             raise ValueError("Set the budget with max_steps at study level")
-        SearchSpace.from_dict(self.space)
+        if self.method == "tpe":
+            make_tpe(space, self.tpe_options)
+        elif self.tpe_options:
+            raise ValueError("tpe_options require method=tpe")
         ModelConfig(**self.model)
         TrainConfig(**{**self.training, "max_steps": self.max_steps})
 
@@ -59,10 +74,11 @@ class Study:
         self.config, self.output = config, Path(output)
         self.output.mkdir(parents=True, exist_ok=True)
         self.corpus = Corpus.load(config.corpus_path, task=config.task)
-        self.space = SearchSpace.from_dict(config.space)
+        self.space = parse_space(config.space)
         spec = asdict(config)
         # Paths are convenience locators; content identity protects resume.
         spec["corpus_path"] = self.corpus.digest
+        spec["split_protocol"] = self.corpus.protocol
         spec["base_checkpoint"] = file_sha256(config.base_checkpoint) if config.base_checkpoint else None
         source_hashes = {p.name: file_sha256(p) for p in Path(__file__).parent.glob("*.py")}
         spec["implementation"] = fingerprint(source_hashes)
@@ -80,11 +96,12 @@ class Study:
                                   "implementation_digest": spec["implementation"],
                                   "corpus_digest": self.corpus.digest, "environment": environment(),
                                   "description": self.corpus.description,
+                                  "split_protocol": self.corpus.protocol,
                                   "splits": {k: len(v) for k, v in self.corpus.splits.items()}})
         self.events = []
 
     def trainer(self, params, *, seed=None):
-        self.space.encode(params)
+        self.space.validate(params)
         model_keys = {f.name for f in fields(ModelConfig)}
         model = ModelConfig(**{**self.config.model, **{k: v for k, v in params.items() if k in model_keys}})
         training = {**self.config.training, **{k: v for k, v in params.items() if k not in model_keys},
@@ -102,54 +119,27 @@ class Study:
             if row["identity"] != identity:
                 raise ValueError("Search replay diverged; configuration differs from cached trial")
         else:
-            trainer = self.trainer(params)
-            checkpoint = folder / "checkpoint.pt"
-            if checkpoint.exists():
-                trainer.restore(checkpoint)
-            # Previous completed rung, rather than last periodic checkpoint, defines
-            # cost accounting; resuming halfway does not hide already-computed work.
-            previous = sorted(folder.glob("metrics-*.json"), key=lambda p: int(p.stem.split("-")[-1]))
-            before = json.loads(previous[-1].read_text()) if previous else {}
-            start = time.perf_counter()
-            try:
+            with trial_attempt(folder, trial_id, params, budget):
+                trainer = self.trainer(params)
+                checkpoint = folder / "checkpoint.pt"
+                if checkpoint.exists():
+                    trainer.restore(checkpoint)
+                # Previous completed rung, rather than last periodic checkpoint, defines
+                # cost accounting; resuming halfway does not hide already-computed work.
+                previous = sorted(folder.glob("metrics-*.json"), key=lambda p: int(p.stem.split("-")[-1]))
+                before = json.loads(previous[-1].read_text()) if previous else {}
+                start = time.perf_counter()
                 metrics = trainer.train_to(budget, checkpoint=checkpoint)
-            except Exception as error:
-                atomic_json(folder / "failure.json", {"error_type": type(error).__name__, "message": str(error),
-                                                       "params": params, "budget": budget})
-                raise
-            row = {"identity": identity, "trial_id": trial_id, "params": params, "budget": budget,
-                   "status": "completed", **metrics,
-                   "added_steps": budget - before.get("step", 0),
-                   "added_target_tokens": metrics["target_tokens"] - before.get("target_tokens", 0),
-                   "added_input_slots": metrics["input_slots"] - before.get("input_slots", 0),
-                   "added_train_seconds": metrics["train_seconds"] - before.get("train_seconds", 0),
-                   "evaluation_and_run_seconds": time.perf_counter() - start}
-            atomic_json(result_file, row)
-            if (folder / "failure.json").exists():
-                (folder / "failure.json").unlink()
+                row = {"identity": identity, "trial_id": trial_id, "params": params, "budget": budget,
+                       "status": "completed", **metrics,
+                       "added_steps": budget - before.get("step", 0),
+                       "added_target_tokens": metrics["target_tokens"] - before.get("target_tokens", 0),
+                       "added_input_slots": metrics["input_slots"] - before.get("input_slots", 0),
+                       "added_train_seconds": metrics["train_seconds"] - before.get("train_seconds", 0),
+                       "evaluation_and_run_seconds": time.perf_counter() - start}
+                atomic_json(result_file, row)
         self.events.append(row)
         return row["validation_nll"]
-
-    def _optuna(self):
-        try:
-            import optuna
-        except ImportError as error:
-            raise RuntimeError('Install optional support: pip install -e ".[optuna]"') from error
-        sampler = optuna.samplers.TPESampler(seed=self.config.seed, n_startup_trials=4)
-        # Reconstruct sampler state by replaying deterministic, cached serial calls.
-        study = optuna.create_study(direction="minimize", sampler=sampler,
-                                   pruner=optuna.pruners.NopPruner(), study_name="llm-tuning")
-        def objective(trial):
-            params = {}
-            for name, d in self.space.dimensions.items():
-                if d.kind == "categorical":
-                    params[name] = trial.suggest_categorical(name, d.choices)
-                elif d.kind == "int":
-                    params[name] = trial.suggest_int(name, int(d.low), int(d.high), log=d.log)
-                else:
-                    params[name] = trial.suggest_float(name, d.low, d.high, log=d.log)
-            return self.objective(f"optuna-{trial.number:04d}", params, self.config.max_steps)
-        study.optimize(objective, n_trials=self.config.trials, n_jobs=1)
 
     def _pbt(self):
         """Synchronous PBT, transactional round snapshots; partial rounds replay safely."""
@@ -174,7 +164,8 @@ class Study:
             metrics = []
             for i, worker in enumerate(workers):
                 before = (worker.step, worker.target_tokens, worker.input_slots, worker.train_seconds)
-                result = worker.train_to(target)
+                with trial_attempt(self.output / "trials" / f"pbt-{i:04d}", f"pbt-{i:04d}", configs[i], target):
+                    result = worker.train_to(target)
                 metrics.append(result)
                 self.events.append({"trial_id": f"pbt-{i:04d}", "params": configs[i].copy(),
                                     "budget": target, "status": "completed", **result,
@@ -222,16 +213,18 @@ class Study:
     def run(self) -> dict:
         summary_file = self.output / "summary.json"
         if summary_file.exists():
+            if not all((self.output / name).exists() for name in ("report.html", "trials.csv")):
+                from .report import write_report
+                write_report(self.output)
             return json.loads(summary_file.read_text())
         self.events = []
         if self.config.method == "pbt":
             self._pbt()
-        elif self.config.method == "optuna":
-            self._optuna()
         else:
             run_search(self.config.method, self.space, self.objective, trials=self.config.trials,
                        max_steps=self.config.max_steps, min_steps=self.config.min_steps,
-                       eta=self.config.eta, seed=self.config.seed, grid_points=self.config.grid_points)
+                       eta=self.config.eta, seed=self.config.seed, grid_points=self.config.grid_points,
+                       tpe_options=self.config.tpe_options)
         finalists = [e for e in self.events if e["budget"] == self.config.max_steps]
         best = min(finalists, key=lambda e: (e["validation_nll"], e["trial_id"]))
         summary = {"method": self.config.method, "best": best,
@@ -257,6 +250,8 @@ class Study:
         seeds = tuple(int(s) for s in seeds)
         if not seeds or len(set(seeds)) != len(seeds):
             raise ValueError("Provide at least one distinct confirmation seed")
+        if self.config.method != "pbt" and self.config.training.get("seed", 42) in seeds:
+            raise ValueError("Use independent confirmation seeds distinct from the search training seed")
         summary = self.run()
         final_file = self.output / "final-test.json"
         if final_file.exists():
@@ -270,6 +265,9 @@ class Study:
             from .training import evaluate, load_model
             model = load_model(self.output / summary["checkpoint"])
             metric = evaluate(model, tokenize_records(self.corpus.splits["test"], model.config.block_size))
+            if all("response" in row for row in self.corpus.splits["test"]):
+                from .inference import greedy_action_score
+                metric.update(greedy_action_score(model, self.corpus.splits["test"]))
             results.append({"seed": None, **metric})
         else:
             for seed in seeds:

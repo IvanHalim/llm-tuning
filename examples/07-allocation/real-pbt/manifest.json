@@ -30,32 +30,36 @@
       }
     },
     "task": "language",
+    "tpe_options": {},
     "training": {
       "batch_size": 4,
       "seed": 42
     },
     "trials": 4
   },
-  "corpus_digest": "0994f87268794edc20c4bfa9c1a09480fe0de16981e640d37da5f2350e541bdf",
-  "description": "Original synthetic device reports. Shared grammar; held-out name/device/state combinations. Not a natural-language benchmark.",
+  "corpus_digest": "5b1b97fd0ff4b46a21a15d9783a573ea10c199dfaf5e861a5c2577857294a51f",
+  "description": "Next-byte prediction on new device reports with a familiar grammar.",
   "environment": {
     "cuda_available": false,
     "packages": {
-      "llm-tuning": "0.2.0",
+      "accelerate": "1.16.0",
+      "llm-tuning": "0.3.0",
       "numpy": "2.5.5",
       "optuna": "5.1.0",
       "peft": "0.22.0",
       "scipy": "1.18.1",
-      "torch": "2.15.0+cpu",
-      "transformers": "5.25.1"
+      "tokenizers": "0.22.2",
+      "torch": "2.6.0",
+      "transformers": "4.57.6"
     },
-    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-    "processor": "",
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "processor": "arm",
     "python": "3.12.16",
     "torch_threads": 1
   },
-  "implementation_digest": "d2d6707191c66d084b778dc507eee10d1d322a5737d21956b7979c20ae5f5fa7",
-  "signature": "049142b88e0d32cb924aa5bbb9fda50faf38e8eea0a82eefe056ef857a961e42",
+  "implementation_digest": "6019b8a0ae989fdec5ace426f1b7e780bf3220a7b2b412c073821ad59427f296",
+  "signature": "e401b8168d490c9552106017f68da6f6b05cb0682d8559ad7f9a21d22e5fabf8",
+  "split_protocol": "device-action/group-split-v2",
   "splits": {
     "test": 72,
     "train": 432,

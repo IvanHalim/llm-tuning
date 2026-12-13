@@ -1,0 +1,36 @@
+{
+  "best": {
+    "added_input_slots": 12288,
+    "added_steps": 24,
+    "added_target_tokens": 2778,
+    "added_train_seconds": 0.24659170700033428,
+    "budget": 24,
+    "evaluation_and_run_seconds": 0.28962729199975,
+    "identity": "5e06d76697f982fa7ce30d170302a92acff9b01d94685c842e5ee12c4a6a87d2",
+    "input_slots": 12288,
+    "params": {
+      "learning_rate": 0.0024517543684935183,
+      "mode": "full"
+    },
+    "status": "completed",
+    "step": 24,
+    "target_tokens": 2778,
+    "total": 84576,
+    "train_seconds": 0.24659170700033428,
+    "trainable": 84576,
+    "trial_id": "tpe-0006",
+    "validation_nll": 0.24923053770574904,
+    "validation_perplexity": 1.2830377875651546,
+    "validation_tokens": 1048
+  },
+  "checkpoint": "trials/tpe-0006/checkpoint.pt",
+  "evaluations": 8,
+  "input_slots": 98304,
+  "method": "tpe",
+  "optimizer_updates": 192,
+  "selection": "lowest validation NLL among full-budget states; test untouched",
+  "signature": "8570394db8acf23523da338639e3bc5e96eca147508b9ab8c5be83eb74cdf76e",
+  "target_tokens": 22224,
+  "train_seconds": 2.1157920400019066,
+  "trials": 8
+}

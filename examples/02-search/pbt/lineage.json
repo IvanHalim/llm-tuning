@@ -2,7 +2,7 @@
   {
     "donor": 0,
     "new_params": {
-      "learning_rate": 0.006970259401790537,
+      "learning_rate": 0.006970259401790543,
       "weight_decay": 0.00024322558717258013
     },
     "recipient": 2,
@@ -11,7 +11,7 @@
   {
     "donor": 2,
     "new_params": {
-      "learning_rate": 0.008364311282148644,
+      "learning_rate": 0.008364311282148651,
       "weight_decay": 0.00019458046973806412
     },
     "recipient": 3,

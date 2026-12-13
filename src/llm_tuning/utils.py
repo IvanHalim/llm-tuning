@@ -1,6 +1,7 @@
 """Stable identities, atomic writes, and reproducibility metadata."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 import importlib.metadata
 import json
@@ -50,7 +51,7 @@ def atomic_torch(path: str | Path, value) -> None:
 
 def environment() -> dict:
     packages = {}
-    for package in ("llm-tuning", "torch", "numpy", "scipy", "optuna", "transformers", "peft"):
+    for package in ("llm-tuning", "torch", "numpy", "scipy", "optuna", "transformers", "peft", "tokenizers", "accelerate"):
         try:
             packages[package] = importlib.metadata.version(package)
         except importlib.metadata.PackageNotFoundError:
@@ -66,3 +67,23 @@ def file_sha256(path: str | Path) -> str:
         for block in iter(lambda: f.read(1024 * 1024), b""):
             h.update(block)
     return h.hexdigest()
+
+
+@contextmanager
+def trial_attempt(folder, trial_id, params, budget):
+    """An abrupt exit leaves 'running'. Only the metrics file commits a result."""
+    details = {"trial_id": trial_id, "params": params, "budget": budget}
+    status = Path(folder) / "status.json"
+    failure = Path(folder) / "failure.json"
+    atomic_json(status, {**details, "status": "running"})
+    try:
+        yield
+    except (Exception, KeyboardInterrupt) as error:
+        row = {**details, "status": "interrupted" if isinstance(error, KeyboardInterrupt) else "failed",
+               "error_type": type(error).__name__, "message": str(error)}
+        atomic_json(failure, row)
+        atomic_json(status, row)
+        raise
+    else:
+        atomic_json(status, {**details, "status": "completed"})
+        failure.unlink(missing_ok=True)
