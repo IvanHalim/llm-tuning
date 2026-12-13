@@ -15,6 +15,17 @@ from nbclient import NotebookClient
 from jupyter_client import KernelManager
 
 
+def clean_notebook(path):
+    nb = nbformat.read(path, as_version=4)
+    nbformat.validate(nb)
+    for cell in nb.cells:
+        if cell.cell_type == "code":
+            cell.outputs = []
+            cell.execution_count = None
+            cell.metadata.pop("execution", None)
+    return nb
+
+
 def inprocess_worker(notebook):
     """A fresh OS process per notebook; in-memory kernel avoids socket restrictions."""
     from ipykernel.inprocess.manager import InProcessKernelManager
@@ -23,8 +34,7 @@ def inprocess_worker(notebook):
     manager.start_kernel()
     shell = manager.kernel.shell
     shell.run_line_magic("matplotlib", "inline")
-    nb = nbformat.read(notebook, as_version=4)
-    nbformat.validate(nb)
+    nb = clean_notebook(notebook)
     count = 0
     try:
         for cell in nb.cells:
@@ -78,8 +88,7 @@ def main():
         try:
             for notebook in sorted((root / "notebooks").glob("*.ipynb")):
                 start = time.perf_counter()
-                nb = nbformat.read(notebook, as_version=4)
-                nbformat.validate(nb)
+                nb = clean_notebook(notebook)
                 if args.engine == "inprocess":
                     count = sum(c.cell_type == "code" for c in nb.cells)
                     subprocess.run([sys.executable, "-Xfrozen_modules=off", __file__, "--_worker", str(notebook)],

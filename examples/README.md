@@ -1,36 +1,23 @@
-# Measured examples
+# Measured evidence
 
-These files were produced by the included notebooks on a CPU. They are measured snapshots, not expected-output fixtures that the code silently substitutes for training.
+The JSON, figures and reports here come from real runs on the bundled data. Reproduce them from the project root with the commands in the validation record. [Validation record](../VALIDATION.md)
 
-| Folder | Evidence |
+| Path | Contents |
 | --- | --- |
-| `01-bayes/` | Synthetic objective observations and optimization plot |
-| `02-search/` | Eight real-training policy runs, CSV/HTML/JSON reports, validation selection and seed confirmation |
-| `03-finetuning/` | Full versus LoRA reports against a common 120-update base |
-| `04-inference/` | Decoding scores and actual timing measurements |
-| `05-optimizers/` | NumPy/tensor AdamW numerical checks, actual transformer parity, optimizer trajectories |
-| `06-tpe/` | Conditional branch observations, eight-seed synthetic comparison, six real TPE + ScratchAdamW training trials |
-| `07-allocation/` | Hyperband budget trace and actual PBT reports/lineage |
-| `checkpoints/` | Three original, small trained models from notebook 03 |
-| `notebook-execution.json` | Successful execution of all 77 code cells across seven notebooks |
-| `test-results.txt` | Full automated suite: 88 passing tests, one expected PEFT warning |
-| `wheel-smoke.json` | Eight-trial CPU teaching-TPE + ScratchAdamW study run from an installed wheel in a separate environment |
+| `baseline.json` | Original revision, cross-stage overlap, reproduction of the old experiments and baseline test failure |
+| `01-bayes/` | Synthetic GP observations, acquisition and kernel plots |
+| `02-search/` | Eight native-budget policies with full event, CSV and HTML histories |
+| `02-search/paired/` | Fixed protocol, 42 seed-by-policy runs, candidate parameters, cumulative costs, incumbent trajectories, locked selection and one final confirmation |
+| `03-finetuning/` | Common-base full/LoRA studies, scratch transfer control, all-prompt greedy scores and final confirmation |
+| `04-inference/` | Validation decoding sweep and eager throughput timings |
+| `05-optimizers/` | Float64 parity and matched 20-update transformer runs |
+| `06-tpe/` | Sequential density plots, eight-seed synthetic comparison, real flat and conditional TPE histories |
+| `07-allocation/` | Hyperband cost trace and PBT schedules with donor lineage |
+| `hf/` | Local GPT-2 base pretraining and PEFT LoRA TPE adapter trials and final held-out token NLL |
+| `checkpoints/` | The original synthetic-data base and two validation-selected adaptations from notebook 03, with SHA-256 provenance |
+| `cli-validation.json`, `reproduction.json` | Actual CLI configurations, counts, and cross-run checks |
+| `notebook-execution.json`, `test-results.txt`, `wheel-*.json` | Notebook, test suite and installed-wheel verification |
 
-The measured report snapshots omit intermediate trial/optimizer checkpoints. Their `checkpoint` fields refer to the original run structure; rerun the corresponding notebook to reproduce that full directory. Only the three selected models in `checkpoints/` are shipped. The experiment manifests preserve the original configuration/provenance, including historical local base-file paths; do not use those snapshot folders as resumable study directories on another machine.
+The three small checkpoints are self-contained for tiny-model inference. For example, run `llm-tuning decode-study --checkpoint examples/checkpoints/full.pt --output runs/decoding.json`. The saved study summaries use relative checkpoint locators for the original complete run. Recreate the run to obtain intermediate checkpoints and optimizer states. The fine-tuning snapshot manifests locate the shipped base under `examples/checkpoints/`.
 
-`checkpoints/base.pt` is the tiny language model after 120 updates. `full.pt` and `lora.pt` are validation-selected 60-update adaptations to the synthetic instruction task. All tensors required for inference are included, even for LoRA; no external base model is needed to use these tiny-model checkpoints. `provenance.json` records their exact configurations and validation metrics. These are original toy models, not redistributed third-party pretrained weights.
-
-From the project root:
-
-```python
-from llm_tuning.training import load_model
-from llm_tuning.inference import DecodingConfig, generate
-from llm_tuning.data import ByteTokenizer
-
-model = load_model("examples/checkpoints/full.pt")
-prompt = "Unit amber, sensor, status hot.\nAction:"
-tokens = generate(model, prompt, DecodingConfig(temperature=0, max_new_tokens=24))[0]
-print(ByteTokenizer().decode(tokens))
-```
-
-The snapshots demonstrate the machinery. Short synthetic runs do not establish which method is generally best. Changing CPU load changes timings; changing versions, seeds, data, or hardware can change numerical results. The examples' synthetic grammar is shared across splits.
+To collect the same compact subset after executing the seven notebooks and the documented conditional/HF examples, run `python scripts/export_evidence.py --notebook-output notebook_output/release`. Timings describe this machine. A new training run can have a different checkpoint byte hash because the checkpoint also records measured training time.

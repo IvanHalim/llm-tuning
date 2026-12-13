@@ -1,0 +1,74 @@
+{
+  "config": {
+    "base_checkpoint": "runs/base/checkpoint.pt",
+    "corpus_path": null,
+    "eta": 3,
+    "grid_points": 3,
+    "max_steps": 24,
+    "method": "tpe",
+    "min_steps": 8,
+    "model": {},
+    "seed": 17,
+    "space": {
+      "branches": {
+        "full": {
+          "learning_rate": {
+            "high": 0.02,
+            "kind": "float",
+            "log": true,
+            "low": 0.0005
+          }
+        },
+        "lora": {
+          "learning_rate": {
+            "high": 0.02,
+            "kind": "float",
+            "log": true,
+            "low": 0.0005
+          },
+          "lora_rank": {
+            "high": 8,
+            "kind": "int",
+            "low": 2
+          }
+        }
+      },
+      "selector": "mode"
+    },
+    "task": "instructions",
+    "tpe_options": {},
+    "training": {
+      "batch_size": 8,
+      "seed": 42
+    },
+    "trials": 8
+  },
+  "corpus_digest": "0a97e8176f0e0f57302c864806bd813f43ec88c3014b563bf99b8f7b5d07992c",
+  "description": "Response-only adaptation to a familiar status-to-action rule on unseen name/device/status triples.",
+  "environment": {
+    "cuda_available": false,
+    "packages": {
+      "accelerate": "1.16.0",
+      "llm-tuning": "0.3.0",
+      "numpy": "2.5.5",
+      "optuna": "5.1.0",
+      "peft": "0.22.0",
+      "scipy": "1.18.1",
+      "tokenizers": "0.22.2",
+      "torch": "2.6.0",
+      "transformers": "4.57.6"
+    },
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "processor": "arm",
+    "python": "3.12.16",
+    "torch_threads": 1
+  },
+  "implementation_digest": "6019b8a0ae989fdec5ace426f1b7e780bf3220a7b2b412c073821ad59427f296",
+  "signature": "8570394db8acf23523da338639e3bc5e96eca147508b9ab8c5be83eb74cdf76e",
+  "split_protocol": "device-action/group-split-v2",
+  "splits": {
+    "test": 72,
+    "train": 432,
+    "validation": 72
+  }
+}

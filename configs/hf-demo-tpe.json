@@ -1,0 +1,7 @@
+{
+  "model_path": "runs/hf-base/pretrain/trials/random-0000/model",
+  "mode": "lora", "method": "tpe", "steps": 8, "trials": 6,
+  "batch_size": 4, "block_size": 64, "ranks": [2, 4],
+  "learning_rate_low": 0.0005, "learning_rate_high": 0.02,
+  "seed": 42, "search_seed": 17, "device": "cpu"
+}

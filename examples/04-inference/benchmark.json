@@ -2,16 +2,18 @@
   "environment": {
     "cuda_available": false,
     "packages": {
-      "llm-tuning": "0.2.0",
+      "accelerate": "1.16.0",
+      "llm-tuning": "0.3.0",
       "numpy": "2.5.5",
       "optuna": "5.1.0",
       "peft": "0.22.0",
       "scipy": "1.18.1",
-      "torch": "2.15.0+cpu",
-      "transformers": "5.25.1"
+      "tokenizers": "0.22.2",
+      "torch": "2.6.0",
+      "transformers": "4.57.6"
     },
-    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-    "processor": "",
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "processor": "arm",
     "python": "3.12.16",
     "torch_threads": 1
   },
@@ -21,66 +23,66 @@
       "cuda_peak_allocated_bytes": null,
       "device": "cpu",
       "implementation": "eager, full-context recomputation; no KV cache",
-      "median_seconds": 0.0059850229999938165,
+      "median_seconds": 0.004305916000248544,
       "new_tokens_per_sequence": 16,
-      "p95_seconds": 0.006505179400028283,
+      "p95_seconds": 0.004771924999931798,
       "repeats": 5,
-      "tokens_per_second": 2673.3397682876957
+      "tokens_per_second": 3715.817958147919
     },
     {
       "batch_size": 1,
       "cuda_peak_allocated_bytes": null,
       "device": "cpu",
       "implementation": "eager, full-context recomputation; no KV cache",
-      "median_seconds": 0.011555752999811375,
+      "median_seconds": 0.010134374999779538,
       "new_tokens_per_sequence": 32,
-      "p95_seconds": 0.012379495000004681,
+      "p95_seconds": 0.01037730059979367,
       "repeats": 5,
-      "tokens_per_second": 2769.1834535163857
+      "tokens_per_second": 3157.5701511633547
     },
     {
       "batch_size": 4,
       "cuda_peak_allocated_bytes": null,
       "device": "cpu",
       "implementation": "eager, full-context recomputation; no KV cache",
-      "median_seconds": 0.00951384700010749,
+      "median_seconds": 0.007300374999886117,
       "new_tokens_per_sequence": 16,
-      "p95_seconds": 0.010797370600175781,
+      "p95_seconds": 0.007898758400187944,
       "repeats": 5,
-      "tokens_per_second": 6727.036917797492
+      "tokens_per_second": 8766.672945019725
     },
     {
       "batch_size": 4,
       "cuda_peak_allocated_bytes": null,
       "device": "cpu",
       "implementation": "eager, full-context recomputation; no KV cache",
-      "median_seconds": 0.021510843000214663,
+      "median_seconds": 0.02003954200017688,
       "new_tokens_per_sequence": 32,
-      "p95_seconds": 0.022133946800113335,
+      "p95_seconds": 0.020303533799869912,
       "repeats": 5,
-      "tokens_per_second": 5950.487389021558
+      "tokens_per_second": 6387.371527696102
     },
     {
       "batch_size": 8,
       "cuda_peak_allocated_bytes": null,
       "device": "cpu",
       "implementation": "eager, full-context recomputation; no KV cache",
-      "median_seconds": 0.012901118000172573,
+      "median_seconds": 0.012318749999849388,
       "new_tokens_per_sequence": 16,
-      "p95_seconds": 0.013492805599798884,
+      "p95_seconds": 0.012804233800306975,
       "repeats": 5,
-      "tokens_per_second": 9921.620746224304
+      "tokens_per_second": 10390.66463736702
     },
     {
       "batch_size": 8,
       "cuda_peak_allocated_bytes": null,
       "device": "cpu",
       "implementation": "eager, full-context recomputation; no KV cache",
-      "median_seconds": 0.03777732000025935,
+      "median_seconds": 0.03473254200025622,
       "new_tokens_per_sequence": 32,
-      "p95_seconds": 0.039435058399885745,
+      "p95_seconds": 0.03508371679981792,
       "repeats": 5,
-      "tokens_per_second": 6776.552704062715
+      "tokens_per_second": 7370.6093840788135
     }
   ]
 }

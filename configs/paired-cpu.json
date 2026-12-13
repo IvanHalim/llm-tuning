@@ -1,0 +1,22 @@
+{
+  "study": {
+    "trials": 9, "max_steps": 12, "min_steps": 6, "eta": 2,
+    "model": {"width": 24, "heads": 4, "layers": 1, "block_size": 32, "dropout": 0.1},
+    "training": {"batch_size": 4},
+    "space": {"learning_rate": {"kind": "float", "low": 0.0003, "high": 0.01, "log": true},
+              "weight_decay": {"kind": "float", "low": 0.0001, "high": 0.1, "log": true}}
+  },
+  "arms": [
+    {"name": "random", "method": "random"},
+    {"name": "grid", "method": "grid", "grid_points": 3},
+    {"name": "bayes", "method": "bayes"},
+    {"name": "tpe", "method": "tpe"},
+    {"name": "tpe-one-candidate", "method": "tpe", "tpe_options": {"candidates": 1}},
+    {"name": "halving-equal-trials", "method": "successive-halving"},
+    {"name": "halving-equal-updates", "method": "successive-halving", "trials": 12}
+  ],
+  "matched_updates": 108, "matched_input_slots": 13824,
+  "reference": "random",
+  "eligible": ["random", "grid", "bayes", "tpe", "halving-equal-updates"],
+  "search_seeds": [11, 29, 47], "training_seeds": [23, 41], "confirmation_seeds": [101, 202, 303]
+}

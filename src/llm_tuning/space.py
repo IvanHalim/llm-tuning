@@ -70,7 +70,10 @@ class SearchSpace:
 
     @classmethod
     def from_dict(cls, data):
-        return cls({k: Dimension(**{**v, "choices": tuple(v.get("choices", ()))}) for k, v in data.items()})
+        # Manifests can be serialized with sorted keys. Equivalent JSON objects
+        # must consume random draws in the same order when a run resumes.
+        return cls({k: Dimension(**{**data[k], "choices": tuple(data[k].get("choices", ()))})
+                    for k in sorted(data)})
 
     def sample(self, rng):
         return {name: dim.sample(rng) for name, dim in self.dimensions.items()}
@@ -83,6 +86,32 @@ class SearchSpace:
     def grid(self, points=3):
         for values in product(*(d.grid(points) for d in self.dimensions.values())):
             yield dict(zip(self.dimensions, values))
+
+    def validate(self, params):
+        self.encode(params)
+
+
+class ConditionalSpace:
+    """One selector with branch-specific, active-only parameter dictionaries."""
+    def __init__(self, selector, branches):
+        if not isinstance(selector, str) or not branches or any(selector in b.dimensions for b in branches.values()):
+            raise ValueError("Conditional space needs a separate selector and nonempty branches")
+        self.selector, self.branches = selector, branches
+
+    def validate(self, params):
+        branch = params.get(self.selector)
+        if branch not in self.branches:
+            raise ValueError("Unknown conditional branch")
+        self.branches[branch].validate({k: v for k, v in params.items() if k != self.selector})
+
+
+def parse_space(spec):
+    if "branches" in spec or "selector" in spec:
+        if set(spec) != {"selector", "branches"}:
+            raise ValueError("Conditional space requires selector and branches")
+        return ConditionalSpace(spec["selector"], {
+            k: SearchSpace.from_dict(spec["branches"][k]) for k in sorted(spec["branches"])})
+    return SearchSpace.from_dict(spec)
 
 
 DEFAULT_SPACE = {"learning_rate": {"kind": "float", "low": 0.0003, "high": 0.01, "log": True},

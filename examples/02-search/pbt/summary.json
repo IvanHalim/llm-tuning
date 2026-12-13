@@ -2,24 +2,24 @@
   "best": {
     "added_input_slots": 5120,
     "added_steps": 10,
-    "added_target_tokens": 4490,
-    "added_train_seconds": 0.14363886300043305,
+    "added_target_tokens": 4494,
+    "added_train_seconds": 0.09275274999981775,
     "budget": 30,
     "input_slots": 15360,
     "params": {
-      "learning_rate": 0.008364311282148644,
+      "learning_rate": 0.008364311282148651,
       "weight_decay": 0.00019458046973806412
     },
     "status": "completed",
     "step": 30,
-    "target_tokens": 13732,
+    "target_tokens": 13730,
     "total": 84576,
-    "train_seconds": 0.383239823000622,
+    "train_seconds": 0.28123541400009344,
     "trainable": 84576,
     "trial_id": "pbt-0003",
-    "validation_nll": 2.280612012855757,
-    "validation_perplexity": 9.782665694975163,
-    "validation_tokens": 12368
+    "validation_nll": 2.2083617673031477,
+    "validation_perplexity": 9.100794954121742,
+    "validation_tokens": 12430
   },
   "checkpoint": "trials/pbt-0003/checkpoint.pt",
   "evaluations": 12,
@@ -27,8 +27,8 @@
   "method": "pbt",
   "optimizer_updates": 120,
   "selection": "lowest validation NLL among full-budget states; test untouched",
-  "signature": "dd313c36f421823af3b08d9ceab071eb2119de07dadda4b09e457bd147c8589f",
-  "target_tokens": 55152,
-  "train_seconds": 1.5195231210000202,
+  "signature": "4dd0b32f387fdf1de9b0536f815c9706b9d4d087c3933d314beac524965124a4",
+  "target_tokens": 55116,
+  "train_seconds": 1.1353804630034574,
   "trials": 4
 }

@@ -1,0 +1,48 @@
+{
+  "mean_test_nll": 3.690041018805557,
+  "note": "Variation across training seeds on one fixed test split; not dataset uncertainty.",
+  "pbt_checkpoint_only": false,
+  "requested_seeds": [
+    101,
+    202,
+    303
+  ],
+  "runs": [
+    {
+      "nll": 3.6994952909090104,
+      "perplexity": 40.426895388580796,
+      "seed": 101,
+      "target_tokens": 12384
+    },
+    {
+      "nll": 3.6700637285099473,
+      "perplexity": 39.254407405486596,
+      "seed": 202,
+      "target_tokens": 12384
+    },
+    {
+      "nll": 3.7005640369977137,
+      "perplexity": 40.47012457130098,
+      "seed": 303,
+      "target_tokens": 12384
+    }
+  ],
+  "sample_sd_test_nll": 0.01730909154799378,
+  "selection": {
+    "anchor_search_seed": 11,
+    "anchor_training_seed": 23,
+    "arm": "grid",
+    "confirmation_seeds": [
+      101,
+      202,
+      303
+    ],
+    "params": {
+      "learning_rate": 0.01,
+      "weight_decay": 0.0001
+    },
+    "protocol_digest": "d17047fcc83b72e3ac8c2bac1dc8f6aad83ca5019400fb370af60c03e21f7353",
+    "study_signature": "fa6755bc38dba28bf45ac20db3c8f37125c23f7698c781df62fcb3645b755667",
+    "trial_id": "grid-0006"
+  }
+}

@@ -36,7 +36,7 @@ def filtered_logits(logits, config: DecodingConfig):
     if config.top_p < 1:
         ordered, indices = values.sort(dim=-1, descending=True)
         cumulative = ordered.softmax(dim=-1).cumsum(dim=-1)
-        remove = cumulative > config.top_p
+        remove = cumulative >= config.top_p
         remove[..., 1:] = remove[..., :-1].clone()
         remove[..., 0] = False
         ordered = ordered.masked_fill(remove, -torch.inf)
@@ -91,6 +91,18 @@ def diversity(texts: list[str]) -> dict:
     bigrams = [(a, b) for text in texts for a, b in zip(text.split(), text.split()[1:])]
     return {"distinct_2": len(set(bigrams)) / len(bigrams) if bigrams else 0.0,
             "mean_characters": float(np.mean([len(s) for s in texts])) if texts else 0.0}
+
+
+def greedy_action_score(model, records):
+    """One fixed decode per prompt. EOS within the fixed budget is part of success."""
+    cfg = DecodingConfig(temperature=0, max_new_tokens=32)
+    tokenizer = ByteTokenizer()
+    correct = 0
+    for record in records:
+        ids = generate(model, record["prompt"], cfg)[0]
+        correct += len(ids) < cfg.max_new_tokens and ids == tokenizer.encode(record["response"])
+    return {"exact_match": correct / len(records), "correct_actions": correct,
+            "prompts": len(records), "max_new_tokens": cfg.max_new_tokens}
 
 
 def score_decoding(model, validation_records, configs, *, seeds=(7, 13), limit=12):

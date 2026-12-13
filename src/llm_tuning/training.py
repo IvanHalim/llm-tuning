@@ -96,6 +96,9 @@ class Trainer:
         if base_checkpoint:
             from .utils import file_sha256
             raw = torch.load(base_checkpoint, map_location="cpu", weights_only=True)
+            if corpus.protocol and raw.get("split_protocol") != corpus.protocol:
+                raise ValueError("Base checkpoint lacks matching cross-stage split provenance. "
+                                 "Retrain the base using the bundled language corpus.")
             base_model = raw["model_config"]
             # Dropout can be tuned; tensor dimensions cannot change on transfer.
             if {k: v for k, v in base_model.items() if k != "dropout"} != {
@@ -125,11 +128,13 @@ class Trainer:
 
     @property
     def signature(self):
-        return fingerprint({"corpus": self.corpus.digest, "model": asdict(self.model_config),
+        return fingerprint({"corpus": self.corpus.digest, "protocol": self.corpus.protocol,
+                            "model": asdict(self.model_config),
                             "train": asdict(self.config), "base": self.base_digest})
 
     def snapshot(self) -> dict:
-        return {"format_version": 1, "signature": self.signature, "corpus_digest": self.corpus.digest,
+        return {"format_version": 2, "signature": self.signature, "corpus_digest": self.corpus.digest,
+                "split_protocol": self.corpus.protocol,
                 "model_config": asdict(self.model_config), "train_config": asdict(self.config),
                 "base_digest": self.base_digest, "model": self.model.state_dict(),
                 "optimizer": self.optimizer.state_dict(), "step": self.step,
@@ -212,7 +217,11 @@ class Trainer:
     def evaluate_test(self) -> dict:
         """Call only after selecting/fixing the configuration on validation."""
         data = tokenize_records(self.corpus.splits["test"], self.model_config.block_size)
-        return evaluate(self.model, data, device=self.config.device)
+        metrics = evaluate(self.model, data, device=self.config.device)
+        if all("response" in row for row in self.corpus.splits["test"]):
+            from .inference import greedy_action_score
+            metrics.update(greedy_action_score(self.model, self.corpus.splits["test"]))
+        return metrics
 
 
 def load_model(path: str | Path, device: str = "cpu") -> TinyDecoder:

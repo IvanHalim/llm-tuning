@@ -1,0 +1,132 @@
+{
+  "adaptation_validation_nll": {
+    "archive": {
+      "full": 0.049594506962608746,
+      "lora": 0.9914124175792433
+    },
+    "local_reproduction": {
+      "full": 0.04959816059083429,
+      "lora": 0.9904459014193703
+    }
+  },
+  "baseline_test_suite": {
+    "absolute_tolerance": 2e-06,
+    "failed": 1,
+    "max_observed_abs_error": 3.1053880320541793e-06,
+    "passed": 87,
+    "test": "test_scratch_training_matches_torch_and_resumes"
+  },
+  "native_policy_validation_nll": {
+    "archive": {
+      "bayes": 2.1097825853513097,
+      "grid": 2.159349942423239,
+      "hyperband": 2.3693480103012816,
+      "optuna": 2.1849907483968205,
+      "pbt": 2.280612012855757,
+      "random": 2.3693480103012816,
+      "successive-halving": 2.3693480103012816,
+      "tpe": 2.165542582799361
+    },
+    "local_reproduction": {
+      "bayes": 2.1075358520349896,
+      "grid": 2.159324162373413,
+      "hyperband": 2.369348207698294,
+      "optuna": 2.1849267522853837,
+      "pbt": 2.280612822183508,
+      "random": 2.369348207698294,
+      "successive-halving": 2.369348207698294,
+      "tpe": 2.165621166550018
+    }
+  },
+  "original_commit": "dd5a084a0654e17222185ca8ea146cde4db6ff3d",
+  "overlap_language_by_instruction_split": {
+    "test": {
+      "test": 6,
+      "train": 60,
+      "validation": 6
+    },
+    "train": {
+      "test": 58,
+      "train": 317,
+      "validation": 57
+    },
+    "validation": {
+      "test": 8,
+      "train": 55,
+      "validation": 9
+    }
+  },
+  "reexecuted_notebooks": [
+    {
+      "code_cells": 9,
+      "engine": "inprocess",
+      "notebook": "01_bayesian_optimization.ipynb",
+      "seconds": 21.80495024999982,
+      "status": "passed"
+    },
+    {
+      "code_cells": 7,
+      "engine": "inprocess",
+      "notebook": "02_training_and_search.ipynb",
+      "seconds": 24.82235958299998,
+      "status": "passed"
+    },
+    {
+      "code_cells": 8,
+      "engine": "inprocess",
+      "notebook": "03_finetuning_and_lora.ipynb",
+      "seconds": 12.646286417000283,
+      "status": "passed"
+    },
+    {
+      "code_cells": 7,
+      "engine": "inprocess",
+      "notebook": "04_decoding_and_performance.ipynb",
+      "seconds": 6.256851000000097,
+      "status": "passed"
+    },
+    {
+      "code_cells": 17,
+      "engine": "inprocess",
+      "notebook": "05_optimizers_from_scratch.ipynb",
+      "seconds": 4.0107557920000545,
+      "status": "passed"
+    },
+    {
+      "code_cells": 18,
+      "engine": "inprocess",
+      "notebook": "06_tpe_from_scratch.ipynb",
+      "seconds": 6.143080291000388,
+      "status": "passed"
+    },
+    {
+      "code_cells": 11,
+      "engine": "inprocess",
+      "notebook": "07_resource_allocation.ipynb",
+      "seconds": 3.895727875000375,
+      "status": "passed"
+    }
+  ],
+  "reproduced_cpu_tpe_scratch_adamw": {
+    "optimizer_updates": 480,
+    "target_tokens": 222416,
+    "trials": 8,
+    "validation_nll": 1.416500925555112
+  },
+  "runtime": {
+    "cuda_available": false,
+    "packages": {
+      "llm-tuning": "0.2.0",
+      "numpy": "2.5.5",
+      "optuna": "5.1.0",
+      "peft": "0.22.0",
+      "scipy": "1.18.1",
+      "torch": "2.6.0",
+      "transformers": "4.57.6"
+    },
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "processor": "arm",
+    "python": "3.12.16",
+    "torch_threads": 1
+  }
+}

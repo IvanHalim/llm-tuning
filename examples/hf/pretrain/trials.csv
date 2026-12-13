@@ -1,0 +1,2 @@
+trial_id,budget,validation_nll,validation_perplexity,added_steps,added_target_tokens,added_train_seconds,trainable,params
+random-0000,32,2.9135456702062803,18.42200124606848,32,7366,0.23835349999990285,23104,"{""learning_rate"": 0.003084625761176544}"

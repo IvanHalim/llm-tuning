@@ -1,0 +1,30 @@
+{
+  "base": {
+    "correct_actions": 0,
+    "exact_match": 0.0,
+    "max_new_tokens": 32,
+    "prompts": 72,
+    "response_nll": 2.837430822940273
+  },
+  "full": {
+    "correct_actions": 71,
+    "exact_match": 0.9861111111111112,
+    "max_new_tokens": 32,
+    "prompts": 72,
+    "response_nll": 0.03791955431909052
+  },
+  "lora": {
+    "correct_actions": 5,
+    "exact_match": 0.06944444444444445,
+    "max_new_tokens": 32,
+    "prompts": 72,
+    "response_nll": 1.2425622721664777
+  },
+  "scratch-full": {
+    "correct_actions": 35,
+    "exact_match": 0.4861111111111111,
+    "max_new_tokens": 32,
+    "prompts": 72,
+    "response_nll": 0.20629709003535845
+  }
+}

@@ -2,11 +2,11 @@
   "best": {
     "added_input_slots": 15360,
     "added_steps": 30,
-    "added_target_tokens": 13850,
-    "added_train_seconds": 0.33327872300060335,
+    "added_target_tokens": 13846,
+    "added_train_seconds": 0.2943439990021943,
     "budget": 30,
-    "evaluation_and_run_seconds": 0.4014672539997264,
-    "identity": "284897ba1e78e1c0cd22e436c6d0cf6e6a21b9a257167fa256c5d574d94fa16a",
+    "evaluation_and_run_seconds": 0.39378458299961494,
+    "identity": "3eea74752dc227e5a0f57c9fa1c33b6752818a5539d7a9f419a2076ed45f45aa",
     "input_slots": 15360,
     "params": {
       "learning_rate": 0.009023106167833436,
@@ -14,14 +14,14 @@
     },
     "status": "completed",
     "step": 30,
-    "target_tokens": 13850,
+    "target_tokens": 13846,
     "total": 84576,
-    "train_seconds": 0.33327872300060335,
+    "train_seconds": 0.2943439990021943,
     "trainable": 84576,
     "trial_id": "optuna-0005",
-    "validation_nll": 2.1849907483968205,
-    "validation_perplexity": 8.890566300999431,
-    "validation_tokens": 12368
+    "validation_nll": 2.184400180070897,
+    "validation_perplexity": 8.885317364222995,
+    "validation_tokens": 12430
   },
   "checkpoint": "trials/optuna-0005/checkpoint.pt",
   "evaluations": 6,
@@ -29,8 +29,8 @@
   "method": "optuna",
   "optimizer_updates": 180,
   "selection": "lowest validation NLL among full-budget states; test untouched",
-  "signature": "621ee0ab535cf914a22044f302e2465b31566e002733542498a8e56e1a77953c",
-  "target_tokens": 83100,
-  "train_seconds": 2.3688066419995266,
+  "signature": "cade013d72fa5fbfcd95fb63e034ca88b1b8495de769b8b25cb4197a35efad67",
+  "target_tokens": 83076,
+  "train_seconds": 1.7609874920030961,
   "trials": 6
 }

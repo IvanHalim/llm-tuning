@@ -21,7 +21,7 @@ The tokenizer maps UTF-8 bytes to 256 fixed IDs, plus PAD/BOS/EOS. Each document
 | Teaching TPE | Split losses, fit bounded independent marginals, sample from good density, maximize log density ratio | Four startup trials, 64 candidates, good fraction 0.25; explicit uniform prior, local bandwidth floor; not Optuna-equivalent |
 | Optuna TPE | Optuna's density-based sequential suggestions | Four startup trials, serial execution, no pruning in this comparator |
 
-The GP works in normalized input coordinates. Log dimensions are transformed before normalization. Categories use one-hot features; they are not assigned arbitrary numerical distances. Conditional spaces and GP kernel fitting are outside this release. GP posterior standard deviation is model uncertainty, not a calibrated confidence interval on LLM quality. The simple EI acquisition uses the best noisy observed value and can overexploit noise.
+The GP works in normalized input coordinates. Log dimensions are transformed before normalization. Categories use one-hot features; they are not assigned arbitrary numerical distances. The GP uses flat spaces and fixed kernel settings. GP posterior standard deviation is model uncertainty, not a calibrated confidence interval on LLM quality. The simple EI acquisition uses the best noisy observed value and can overexploit noise.
 
 For minimization, with improvement `I = best - mu - xi`,
 
@@ -51,11 +51,21 @@ Do not inspect test data to choose the search method, hyperparameters, decoding 
 
 PBT returns a schedule plus inherited weights/optimizer state. Finalization evaluates the actual winning checkpoint and deliberately does not pretend that retraining only its final LR recreates its trajectory. Confirmation costs are separate from search costs. The bundled synthetic datasets share grammar/templates across splits; they test held-out combinations, not open-domain generalization.
 
+## Paired comparison and confirmation
+
+The paired CPU config fixes a 24-wide, one-layer decoder, four blocks of 32 input slots per update and a 12-update cosine horizon. Search seeds 11, 29, 47 cross training seeds 23 and 41. The same training seed fixes the initial weights, dropout and minibatch sequence for each static configuration. GP and random share startup points. TPE uses its own prior sampler. Grid has no search randomness, so its three repeats within each training seed duplicate the same result.
+
+Nine full trials cost 108 updates and 13,824 input slots. Nine-start halving costs 9×6 + 5×6 = 84 updates. Twelve-start halving costs 12×6 + 6×6 = 108. All scheduled observations count toward the budget. Only full-horizon observations can improve the incumbent. Input slots measure rectangular model work at this fixed architecture. Actual nonpadding targets, evaluation costs and wall time can still differ.
+
+The one-candidate TPE ablation samples the good density but cannot rank competing draws. The 64-candidate run has the same startup observations and can use the ratio to choose among draws. The two halving arms test pruning at fixed starts and the effect of reinvesting saved updates in additional starts. Each paired delta subtracts random search on the same seed pair. Plotted medians and quartiles describe these six crossed cells. They give no independent-sample confidence interval.
+
+The eligible arms and seed lists live in the protocol before training. The lowest mean full-budget validation NLL wins, with arm name breaking ties. Configuration selection uses the first predefined seed pair, with trial ID breaking ties. After writing this decision, explicit finalization reruns that configuration at seeds 101, 202 and 303 and scores the fixed test documents. Notebook 03 separately prespecifies a full/LoRA comparison on the instruction task. Confirmation compute is excluded from search costs. [Paired protocol](../configs/paired-cpu.json)
+
 ## Resume contracts
 
 Tiny-model checkpoints store model, optimizer, step count, per-worker CPU/CUDA RNG, minibatch generator, counters, and history. The study verifies the data, configuration, base checkpoint bytes, source-code digest, and relevant numerical package versions before reusing results. A completed pretraining run does not rewrite its checkpoint merely on rerun. Use the same project root and relative path conventions when resuming.
 
-Grid/random/GP/teaching-TPE/SH/Hyperband/Optuna reconstruct their deterministic serial decisions and reuse completed metrics. Incomplete trials continue from the latest periodic checkpoint. Optuna sampler state is recovered by deterministic replay, not by assuming a database restores its RNG. PBT commits all population checkpoints as a round transaction; it resumes from the last completed round. Mid-round work can be repeated. The HF integration caches completed trials and restarts an interrupted trial from the local base model; it does not offer mid-trial optimizer resume.
+Grid/random/GP/teaching-TPE/SH/Hyperband/Optuna reconstruct their deterministic serial decisions and reuse completed metrics. Incomplete trials continue from the latest periodic checkpoint. Optuna sampler state is recovered by deterministic replay, not by assuming a database restores its RNG. PBT commits all population checkpoints as a round transaction; it resumes from the last completed round. Mid-round work can be repeated. The HF adapter replays completed observations. A promoted trial reloads its last committed model or adapter plus optimizer, minibatch generator and Torch RNG. An interrupted rung repeats from the last committed rung or the base.
 
 A numerical divergence is saved as a failure and stops the tiny-model study. It is not silently turned into a fabricated loss or a successful trial. Correct the cause, then resume only if data/configuration remain the same; otherwise use a new output directory. One process per output directory is required. Reproducibility across different CPU/GPU kernels and package versions is not guaranteed.
 
@@ -67,12 +77,12 @@ Generation scores use validation prompt/response examples and exact string match
 
 Benchmarks use the same prompt, fixed generated lengths, warmup, multiple repetitions, and CUDA synchronization if relevant. EOS stopping is disabled for timing parity. Results measure this eager implementation, including Python loop overhead and context recomputation. There is no KV cache or cross-request serving. CUDA peak allocation is reported for the final measured repetition; CPU RSS/peak allocation is not estimated.
 
-## Learning implementations in 0.2
+## Learning implementations
 
 `optimizers.py` provides NumPy SGD, momentum, AdaGrad, RMSProp, Adam, and AdamW, with state traces. All use float64 arrays for small educational experiments. The dense tensor `ScratchAdamW` can be selected in the real tiny-model trainer. Its per-parameter moments, bias correction, epsilon placement, skipped-gradient semantics, parameter groups, and checkpoint state are checked against PyTorch or exact resume tests. It does not implement fused/foreach kernels, AMSGrad, sparse/complex gradients, or AMP optimizer integration. The HF adapter still uses PyTorch AdamW.
 
 `tpe.py` provides truncated-Gaussian/uniform mixtures for normalized continuous dimensions and smoothed masses for categories or small non-log integer domains. Densities and samples use the same truncated distribution. The log-coordinate Jacobian cancels between the two group densities; `ProductDensity.log_prob` is explicitly defined in transformed coordinates. Its independent marginals do not model arbitrary interactions. Tied losses are split stably by observation order and do not constitute quality evidence.
 
-`ConditionalTPE` supports one categorical root with branch-specific children. Inactive fields are omitted, and empty branches use the prior. It is a learning API, separate from the CLI's fixed search space. Nested conditional graphs, multivariate TPE, constrained/multiobjective acquisition, and Optuna-equivalent sampling are not implemented. Log-integer domains and integer ranges over 256 values are rejected explicitly.
+`ConditionalTPE` supports one categorical root with branch-specific children. Inactive fields are omitted, and empty branches use the prior. The tiny CLI uses the same class when a study space declares a full/LoRA selector and branches. Nested conditional graphs, multivariate TPE, constrained/multiobjective acquisition, and Optuna-equivalent sampling are not implemented. Log-integer domains and integer ranges over 256 values are rejected explicitly.
 
 Notebook 06's multi-seed synthetic comparison uses Optuna with `multivariate=False` to make the independent-marginal assumption explicit. The ordinary `optuna` study preserves its library defaults. Either comparison still differs in density-fitting heuristics and should not be interpreted as an exact implementation-equivalence test.

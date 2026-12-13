@@ -1,0 +1,7 @@
+{
+  "nll": 3.253937149782861,
+  "note": "Token NLL on one fixed test split for the saved winner.",
+  "perplexity": 25.89208050093191,
+  "selected_trial": "tpe-0005",
+  "target_tokens": 1038
+}

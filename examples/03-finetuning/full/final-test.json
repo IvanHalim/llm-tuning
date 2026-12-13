@@ -1,0 +1,43 @@
+{
+  "mean_test_nll": 0.06480075077284737,
+  "note": "Variation across training seeds on one fixed test split; not dataset uncertainty.",
+  "pbt_checkpoint_only": false,
+  "requested_seeds": [
+    101,
+    202,
+    303
+  ],
+  "runs": [
+    {
+      "correct_actions": 51,
+      "exact_match": 0.7083333333333334,
+      "max_new_tokens": 32,
+      "nll": 0.07851683059868785,
+      "perplexity": 1.0816815603573244,
+      "prompts": 72,
+      "seed": 101,
+      "target_tokens": 1038
+    },
+    {
+      "correct_actions": 66,
+      "exact_match": 0.9166666666666666,
+      "max_new_tokens": 32,
+      "nll": 0.047552706418928614,
+      "perplexity": 1.048701472963847,
+      "prompts": 72,
+      "seed": 202,
+      "target_tokens": 1038
+    },
+    {
+      "correct_actions": 64,
+      "exact_match": 0.8888888888888888,
+      "max_new_tokens": 32,
+      "nll": 0.06833271530092566,
+      "perplexity": 1.0707214946454933,
+      "prompts": 72,
+      "seed": 303,
+      "target_tokens": 1038
+    }
+  ],
+  "sample_sd_test_nll": 0.015781328417645644
+}

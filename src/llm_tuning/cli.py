@@ -28,6 +28,10 @@ def parser():
     study = sub.add_parser("study", help="Run or resume a JSON-configured study")
     study.add_argument("--config", required=True)
     study.add_argument("--output", required=True)
+    compare = sub.add_parser("compare", help="Run paired validation studies under a fixed protocol")
+    compare.add_argument("--config", required=True)
+    compare.add_argument("--output", required=True)
+    compare.add_argument("--finalize", action="store_true")
     final = sub.add_parser("finalize", help="Confirm a fixed winner and evaluate the held-out test split")
     final.add_argument("--study", required=True)
     final.add_argument("--seeds", type=int, nargs="+", default=[101, 202, 303])
@@ -73,10 +77,15 @@ def main(argv=None):
         result = worker.train_to(args.steps, checkpoint=checkpoint)
         atomic_json(out / "metrics.json", result)
         atomic_json(out / "manifest.json", {"corpus_digest": corpus.digest, "environment": environment(),
+                                           "split_protocol": corpus.protocol,
                                            "steps": args.steps, "seed": args.seed})
     elif args.command == "study":
         config = StudyConfig(**json.loads(Path(args.config).read_text()))
         result = Study(config, args.output).run()
+    elif args.command == "compare":
+        from .comparison import run_comparison
+        measured = run_comparison(json.loads(Path(args.config).read_text()), args.output, finalize=args.finalize)
+        result = {"arms": measured["arms"], "selection": measured["selection"]}
     elif args.command == "finalize":
         config = StudyConfig(**json.loads((Path(args.study) / "manifest.json").read_text())["config"])
         result = Study(config, args.study).finalize(args.seeds)

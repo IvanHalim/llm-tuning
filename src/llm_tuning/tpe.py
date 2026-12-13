@@ -211,8 +211,8 @@ class BranchDensity:
 class ConditionalTPE(IndependentTPE):
     """One-level tree example. Nested trees/shared conditional nodes are not supported.
 
-    This learning API is separate from the fixed-space CLI study. Inactive parameters
-    are absent, never filled with arbitrary zeros that contaminate density estimates.
+    Study JSON selects the same tree via selector and branches. Inactive parameters
+    are absent from observations and candidate densities.
     """
     def __init__(self, branches, *, selector="optimizer", **kwargs):
         if not branches or any(selector in s.dimensions for s in branches.values()):

@@ -1,5 +1,7 @@
 {
-  "description": "Original synthetic status-to-action task. Response-only loss. Shared templates; held-out combinations, not held-out task rules.",
+  "description": "Response-only adaptation to a familiar status-to-action rule on unseen name/device/status triples.",
+  "protocol": "device-action/group-split-v2",
+  "split_seed": 1804,
   "splits": {
     "train": [
       {

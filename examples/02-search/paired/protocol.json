@@ -1,0 +1,91 @@
+{
+  "arms": [
+    {
+      "method": "random",
+      "name": "random"
+    },
+    {
+      "grid_points": 3,
+      "method": "grid",
+      "name": "grid"
+    },
+    {
+      "method": "bayes",
+      "name": "bayes"
+    },
+    {
+      "method": "tpe",
+      "name": "tpe"
+    },
+    {
+      "method": "tpe",
+      "name": "tpe-one-candidate",
+      "tpe_options": {
+        "candidates": 1
+      }
+    },
+    {
+      "method": "successive-halving",
+      "name": "halving-equal-trials"
+    },
+    {
+      "method": "successive-halving",
+      "name": "halving-equal-updates",
+      "trials": 12
+    }
+  ],
+  "confirmation_seeds": [
+    101,
+    202,
+    303
+  ],
+  "eligible": [
+    "random",
+    "grid",
+    "bayes",
+    "tpe",
+    "halving-equal-updates"
+  ],
+  "matched_input_slots": 13824,
+  "matched_updates": 108,
+  "reference": "random",
+  "search_seeds": [
+    11,
+    29,
+    47
+  ],
+  "study": {
+    "eta": 2,
+    "max_steps": 12,
+    "min_steps": 6,
+    "model": {
+      "block_size": 32,
+      "dropout": 0.1,
+      "heads": 4,
+      "layers": 1,
+      "width": 24
+    },
+    "space": {
+      "learning_rate": {
+        "high": 0.01,
+        "kind": "float",
+        "log": true,
+        "low": 0.0003
+      },
+      "weight_decay": {
+        "high": 0.1,
+        "kind": "float",
+        "log": true,
+        "low": 0.0001
+      }
+    },
+    "training": {
+      "batch_size": 4
+    },
+    "trials": 9
+  },
+  "training_seeds": [
+    23,
+    41
+  ]
+}
