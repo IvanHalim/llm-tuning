@@ -2,6 +2,12 @@
 
 This edition addresses the difference between **using** an optimizer/sampler and understanding its internal computation. Start with notebook 05 for weight optimization, then 01 and 06 for hyperparameter optimization, and 07 for resource allocation. The original application notebooks remain useful for connecting the mathematics to actual training.
 
+## Connect the derivations to pretrained adaptation
+
+After lessons 03 and 04, install the HF extra for [08 · Supervised update](../notebooks/08_supervised_update.ipynb). Trace one assistant label into the logits, reproduce the long-prompt failure, and test one accumulated AdamW update on a tiny local fixture. Use the saved real-model curves to distinguish batch difficulty from validation evidence. [09 · Quality and cost](../notebooks/09_qa_quality_and_cost.ipynb) replays complete continuations, the two training seeds and the real validation-only search without fetching the checkpoint.
+
+Follow [lesson 05](../notebooks/05_optimizers_from_scratch.ipynb) into `qa_engine.update`. Each microbatch contributes a loss sum divided by the same denominator. Clipping and the AdamW moment counter advance together at the effective-batch boundary. Follow [lesson 06](../notebooks/06_tpe_from_scratch.ipynb) into `qa_search.run_search`. Each real trial supplies a measured validation F1. Negating that number puts the best observations in the sampler's low-loss group. The later suggestions depend on those observations.
+
 ## Two nested optimization loops
 
 A trial chooses settings such as learning rate, weight decay, batch size, or LoRA rank. Within the trial, backpropagation computes gradients and AdamW updates model weights. After training, validation loss becomes a new observation for GP/TPE or a ranking for resource allocation. Changing a search algorithm is different from changing the weight optimizer.

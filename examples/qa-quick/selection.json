@@ -1,0 +1,40 @@
+{
+  "arms": {
+    "base": {
+      "mode": "base",
+      "seed": 23,
+      "trial_id": "base"
+    },
+    "full": {
+      "lr": 3e-05,
+      "mode": "full",
+      "seed": 23,
+      "trial_id": "full-1"
+    },
+    "lora": {
+      "lr": 0.001,
+      "mode": "lora",
+      "seed": 23,
+      "trial_id": "lora-1"
+    }
+  },
+  "rule": [
+    "max validation F1",
+    "max EM",
+    "min response NLL",
+    "min trial ID"
+  ],
+  "selected": {
+    "base": "base",
+    "full": "full-1",
+    "lora": "lora-1"
+  },
+  "signature": "15882bade48155d67c17fc402e5c65852469b9b3e038bd25a4ecfa70e7a0bbd6",
+  "validation_files": {
+    "base": "91a0422fbe3f370fcee337e74b3a34a997c01eb7f5373f7fd0f9379e169729be",
+    "full-0": "2f96993d08bc2ec86d99eafccf218bced8793ad859594ede9578e8b7adb00987",
+    "full-1": "30099f010ab0de1b3be573a432a73cf883a7a6a7fb9995cc9a9627a5e7990680",
+    "lora-0": "15fe712c23f723fd02d762814ec285119310cb67efc2741c21da8dae6ca10696",
+    "lora-1": "46f19dadc44325c99e49691f5d5f47786788a6c332c3d32fe98c702b4a1fabe4"
+  }
+}

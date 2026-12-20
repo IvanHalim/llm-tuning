@@ -1,0 +1,969 @@
+{
+  "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+  "elapsed_seconds": 64.85679437499493,
+  "lr": 0.0003,
+  "metrics": {
+    "articles": 33,
+    "contexts": 40,
+    "count": 40,
+    "em": 27.5,
+    "empty_outputs": 0,
+    "f1": 35.511904761904766,
+    "nll": 1.217972630366164,
+    "perplexity": 3.38032760842057,
+    "slices": {
+      "answer_gt_3": {
+        "count": 19,
+        "em": 31.57894736842105,
+        "f1": 34.58646616541353,
+        "nll": 0.6602296948660421,
+        "perplexity": 1.9352367973115714,
+        "target_tokens": 131
+      },
+      "answer_le_3": {
+        "count": 21,
+        "em": 23.80952380952381,
+        "f1": 36.34920634920635,
+        "nll": 2.261748695373535,
+        "perplexity": 9.599861731233299,
+        "target_tokens": 70
+      },
+      "input_gt_192": {
+        "count": 28,
+        "em": 35.714285714285715,
+        "f1": 42.39795918367347,
+        "nll": 0.8730803015576282,
+        "perplexity": 2.394274594192811,
+        "target_tokens": 142
+      },
+      "input_le_192": {
+        "count": 12,
+        "em": 8.333333333333334,
+        "f1": 19.444444444444446,
+        "nll": 2.048052472583318,
+        "perplexity": 7.752787627666118,
+        "target_tokens": 59
+      }
+    },
+    "target_tokens": 201,
+    "terminations": {
+      "eos": 40
+    }
+  },
+  "mode": "lora",
+  "records": [
+    {
+      "answers": [
+        "Howard Stern"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "250ce15f8a20228721890b5916ca8a0202d42c57d85fb56a3d7fabc6f4f0ae14",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56d375b159d6e4140014645e",
+      "input_tokens": 151,
+      "nll_sum": 7.406106948852539,
+      "prediction": "American Idol",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "American_Idol",
+      "token_ids": [
+        7441,
+        13061,
+        308,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "2006"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "cdc810906ba1aaac54dbe3743dfdf77aabc25e266ac82d67e7021a146dc14dd5",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572ea349cb0c0d14000f13ba",
+      "input_tokens": 193,
+      "nll_sum": 0.10883446037769318,
+      "prediction": "2006",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Cyprus",
+      "token_ids": [
+        34,
+        32,
+        32,
+        38,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "First Epistle to the Corinthians"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "5280b42f4118e54e9f1e644c0ecddb1c7cdf952af970b0a1e7426d74ec00b952",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57277778dd62a815002e9d9c",
+      "input_tokens": 209,
+      "nll_sum": 4.947621822357178,
+      "prediction": "St. Luke",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Crucifixion_of_Jesus",
+      "token_ids": [
+        1393,
+        30,
+        17091,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Prime Minister"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "e2a6d7a43062e0fe2367c1ccfd73afa5213a8aceedc9c4e9a368e62505917739",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5726b98bf1498d1400e8e8f2",
+      "input_tokens": 248,
+      "nll_sum": 0.7206681966781616,
+      "prediction": "Prime Minister",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Samoa",
+      "token_ids": [
+        46012,
+        9406,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "sailing yachts and catamarans"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "782b41135508306a2827db5acc820a4eb9b25a0438b617d454edb09da73f26bd",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57296fea6aef051400154ead",
+      "input_tokens": 233,
+      "nll_sum": 12.828607559204102,
+      "prediction": "\"Aeolian Islands\"",
+      "target_tokens": 11,
+      "termination": "eos",
+      "title": "Palermo",
+      "token_ids": [
+        18,
+        49,
+        85,
+        44536,
+        10015,
+        18,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "16th"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "7fc87650470ed892cc1f989969fb26f305adc21a56cab094017ee28907d82089",
+      "em": 0.0,
+      "f1": 66.66666666666667,
+      "id": "56e1189acd28a01900c675a2",
+      "input_tokens": 160,
+      "nll_sum": 11.26555061340332,
+      "prediction": "the 16th century",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Canon_law",
+      "token_ids": [
+        1195,
+        216,
+        33,
+        38,
+        373,
+        2070,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "DARPA)"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "87f0d5938d7a085e59de62d808b63475e74e18ddafe647e9e11f7e35d50d6bd8",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56fe00e019033b140034ce2d",
+      "input_tokens": 128,
+      "nll_sum": 12.438529968261719,
+      "prediction": "DARPA",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Computer",
+      "token_ids": [
+        38225,
+        4442,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Other, Control"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "85300dd61949819e42793a88af3df9fa4b7ecf9a58cedc3a1f2fb598faf86b6c",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5727dfedff5b5019007d9742",
+      "input_tokens": 198,
+      "nll_sum": 2.2892141342163086,
+      "prediction": "Other, Control",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Unicode",
+      "token_ids": [
+        6937,
+        28,
+        6288,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "blow-flies"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "ea44b497b351a319ada8701d0e43d119d0aa2a55399ab2d0ea2d670a6d5e01ec",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5728aa3d2ca10214002da575",
+      "input_tokens": 223,
+      "nll_sum": 1.9053517580032349,
+      "prediction": "blow-flies",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Insect",
+      "token_ids": [
+        20950,
+        29,
+        12361,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Plaza Zabala"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "04ada9b4b345b745c1ac677bb8c748e9e6f77c8f055a08aca793e38fcbdece21",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5725ce3c89a1e219009abf05",
+      "input_tokens": 237,
+      "nll_sum": 2.1417360305786133,
+      "prediction": "Palo Alto",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Montevideo",
+      "token_ids": [
+        64,
+        13783,
+        45039,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "white"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "6f0bec190e5cd4d78447d77ecc4b1388642485b74ba162b36135d604abeab351",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57070fe090286e26004fc879",
+      "input_tokens": 179,
+      "nll_sum": 2.539487600326538,
+      "prediction": "preto",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "Black_people",
+      "token_ids": [
+        1702,
+        1141,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "5 to 7"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "92893463e437a16c0a99c0a93c5f6661fabd23a8cef64376c7f231bca8e8571f",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5726bc4d5951b619008f7c6f",
+      "input_tokens": 204,
+      "nll_sum": 7.793371677398682,
+      "prediction": "seven",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Hokkien",
+      "token_ids": [
+        27867,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "a radio set"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "ee34dc9d937ba6d7d49f96c47a4d1d96558b3a9a6c998b64f82b34ad4c0204e2",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57302051947a6a140053d14c",
+      "input_tokens": 204,
+      "nll_sum": 4.778308868408203,
+      "prediction": "printed circuit",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Printed_circuit_board",
+      "token_ids": [
+        38627,
+        6926,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "the Department of External Affairs"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "4595f7fe32aef411515d3b242a7e4ec3b5584ae0c8d0f3089205704136caf17a",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5726b1c05951b619008f7ac5",
+      "input_tokens": 230,
+      "nll_sum": 2.4327943325042725,
+      "prediction": "Department of External Affairs",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Samoa",
+      "token_ids": [
+        27444,
+        282,
+        23706,
+        14614,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Absolute"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "8378068c3e971b0a1c21bf8aea37ead2d95b2b4cd38e142624e8e73e38eed0a0",
+      "em": 0.0,
+      "f1": 66.66666666666667,
+      "id": "572b749abe1ee31400cb83ad",
+      "input_tokens": 186,
+      "nll_sum": 17.517627716064453,
+      "prediction": "absolute idealism",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Idealism",
+      "token_ids": [
+        31560,
+        45578,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Suebi"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "2a9a8f6d2ea866453d4d5a3e422229de1ba0c2d1f66c20d70006173b2c94fa21",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5727b0de4b864d1900163a83",
+      "input_tokens": 280,
+      "nll_sum": 1.2495853900909424,
+      "prediction": "Suebi",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Galicia_(Spain)",
+      "token_ids": [
+        67,
+        546,
+        5198,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "24 yards"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "c3f4039f8a6da7fda17b71cd26adf2bd80e01011ce1c10bbee81f7984b2d7715",
+      "em": 0.0,
+      "f1": 50.0,
+      "id": "572e87afdfa6aa1500f8d0c3",
+      "input_tokens": 238,
+      "nll_sum": 5.272667407989502,
+      "prediction": "seven yards",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Canadian_football",
+      "token_ids": [
+        27867,
+        17535,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "1824"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "99fd006e11b31cdc3589414f875fbcb9f452fef6e99dab1687e90077b022b893",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56de5e5b4396321400ee285d",
+      "input_tokens": 256,
+      "nll_sum": 0.7382521033287048,
+      "prediction": "1824",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Institute_of_technology",
+      "token_ids": [
+        33,
+        40,
+        34,
+        36,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "13 million"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "d540f091169c7e36320c6861322309283a29c570903df56bb00f2b0438c1ba04",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5732afd2328d981900602008",
+      "input_tokens": 218,
+      "nll_sum": 2.762301206588745,
+      "prediction": "$2 trillion",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Financial_crisis_of_2007%E2%80%9308",
+      "token_ids": [
+        20,
+        34,
+        17023,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "German"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "55d629a49d05c8e8cf9443e23894dc51a7b56a0dfacaaaed43ae877695cf21ca",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572b6a2734ae481900deadef",
+      "input_tokens": 179,
+      "nll_sum": 3.321091890335083,
+      "prediction": "British",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "Idealism",
+      "token_ids": [
+        22251,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "start-up businesses"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "50230decce62f9b882225fd5133bc87993a71eb660b31383152ad0578ee4d817",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "571a076110f8ca1400304ee1",
+      "input_tokens": 283,
+      "nll_sum": 5.764400959014893,
+      "prediction": "clean technology",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Seattle",
+      "token_ids": [
+        12777,
+        1835,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "enrich"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "fa9da99e0c8ea79cc183ff71b7a48f4424b4749348d964219bf40b074cd41e46",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57325d03b9d445190005eaab",
+      "input_tokens": 178,
+      "nll_sum": 17.79648208618164,
+      "prediction": "Edmund Spenser",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Protestantism",
+      "token_ids": [
+        7525,
+        21319,
+        1691,
+        28213,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "inversely"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "acec9caee35e2671ec94653c77e22667715a149a1e92c2754c08c384f5d381c9",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "573335cbd058e614000b5782",
+      "input_tokens": 178,
+      "nll_sum": 12.729439735412598,
+      "prediction": "riskier to speculate in housing",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Financial_crisis_of_2007%E2%80%9308",
+      "token_ids": [
+        12909,
+        1153,
+        288,
+        29865,
+        281,
+        6861,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "movie posters"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "85198725d160509bc164fd282489fa61383b0194d6cdaea0b1f11f37ad183b59",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5726e27e708984140094d4be",
+      "input_tokens": 233,
+      "nll_sum": 11.399186134338379,
+      "prediction": "bopomofo",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Chinese_characters",
+      "token_ids": [
+        82,
+        371,
+        300,
+        1714,
+        95,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Austronesian Pacific Rim"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "5751b3ca2fadb5fc6f8a3e5d8645623c37705fa86bae2a8219a7ba206eb0aa7b",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57100918b654c5140001f77c",
+      "input_tokens": 179,
+      "nll_sum": 8.947717666625977,
+      "prediction": "the UK",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Elizabeth_II",
+      "token_ids": [
+        1195,
+        4664,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "perception"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "446dbe065a235c9529d813b56482b4f6323f1b3ce7b8fa9d9a46b435dd6f26db",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57279c2edd62a815002ea1f0",
+      "input_tokens": 212,
+      "nll_sum": 4.233595848083496,
+      "prediction": "pratyak\u1e63a",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "Hindu_philosophy",
+      "token_ids": [
+        1180,
+        46158,
+        494,
+        27840,
+        81,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "polymerase chain reaction"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "a769e413e1097da09eb0cc31d349437d33faffc3548878087d49c29d3fef4caa",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572fde67947a6a140053cd85",
+      "input_tokens": 231,
+      "nll_sum": 3.5387473106384277,
+      "prediction": "DNA-based diagnostics",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Bacteria",
+      "token_ids": [
+        17050,
+        29,
+        2542,
+        28713,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "0.15%"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "08345fb9a401163cc7cf0dc90609fa7baf8bc2a441f0c3a62511e9b1b36c0ec7",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5730132704bcaa1900d7711f",
+      "input_tokens": 261,
+      "nll_sum": 2.1342945098876953,
+      "prediction": "0.15%",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Printed_circuit_board",
+      "token_ids": [
+        32,
+        30,
+        33,
+        37,
+        21,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Swazi Nation Land"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "1fa4ff2b6cee3e68a20de059fa09095c691d42df2aaa28c7b044b450dba6277b",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57302a9bb2c2fd14005689b8",
+      "input_tokens": 166,
+      "nll_sum": 3.635319232940674,
+      "prediction": "agriculture",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Swaziland",
+      "token_ids": [
+        46696,
+        424,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "social norms"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "6cf226163d759fe6942a5e8eabb05a6d23b05c7a5652763c30a61d0674b8a47f",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57260df5ec44d21400f3d865",
+      "input_tokens": 191,
+      "nll_sum": 12.248079299926758,
+      "prediction": "protective equipment",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Clothing",
+      "token_ids": [
+        43130,
+        3813,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "pluralistic"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "6746a43f374a924a35dd4bbe5f9c920354dd513d391e7e7390126beb2c18ac18",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572b7afb34ae481900deae3e",
+      "input_tokens": 225,
+      "nll_sum": 15.773664474487305,
+      "prediction": "apeirotheism",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Idealism",
+      "token_ids": [
+        1377,
+        12337,
+        1195,
+        918,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "the late nineteenth century"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "c826c4af3355c7bd5f8dc74a4210d0e3543e8e40eb1a7c9d0c5ef5784ed2d338",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572809fd4b864d19001642c3",
+      "input_tokens": 212,
+      "nll_sum": 3.8218371868133545,
+      "prediction": "late nineteenth century",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Time",
+      "token_ids": [
+        12837,
+        12249,
+        2070,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Berlin"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "a34467f763ab41c63c550f18b25853ada186e040a0e6701a3cd7d4b377b38216",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57267a9ff1498d1400e8e130",
+      "input_tokens": 234,
+      "nll_sum": 9.180298805236816,
+      "prediction": "Bombay",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "British_Empire",
+      "token_ids": [
+        50,
+        4357,
+        341,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Neal Purvis and Robert Wade"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "9201c66a78de97a3707e583fd170db7720b036343184b2b57ba174f9711610d4",
+      "em": 0.0,
+      "f1": 57.142857142857146,
+      "id": "56cdd97f62d2951400fa68f2",
+      "input_tokens": 258,
+      "nll_sum": 3.292081594467163,
+      "prediction": "Neal Purvis",
+      "target_tokens": 8,
+      "termination": "eos",
+      "title": "Spectre_(2015_film)",
+      "token_ids": [
+        62,
+        6255,
+        9437,
+        3966,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "intended to dampen international speculation and strengthen portfolios in the private sector and also the central bank"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "40c27f8c1ae418e54d8ce8bcf904849a36aced640be5dc2160e6f6500e4b7a86",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57281ba43acd2414000df4b1",
+      "input_tokens": 170,
+      "nll_sum": 10.989663124084473,
+      "prediction": "ECB buying",
+      "target_tokens": 20,
+      "termination": "eos",
+      "title": "European_Central_Bank",
+      "token_ids": [
+        3700,
+        50,
+        9445,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Charles Schumer"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "9eda1fdadfee6bc734050cf191e9f48bb88a033482256f137dad9a9bb355726f",
+      "em": 0.0,
+      "f1": 80.0,
+      "id": "57336d734776f41900660aa9",
+      "input_tokens": 241,
+      "nll_sum": 1.4951705932617188,
+      "prediction": "Senator Charles Schumer",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Financial_crisis_of_2007%E2%80%9308",
+      "token_ids": [
+        27025,
+        1508,
+        6660,
+        4823,
+        13468,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "gay rights movement"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "f965a21075f94ee130280dc1d41776d89f953adee9e9d641c9d442e6c54c95c0",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56cf306baab44d1400b88dea",
+      "input_tokens": 205,
+      "nll_sum": 4.0105881690979,
+      "prediction": "The Stonewall Inn",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "New_York_City",
+      "token_ids": [
+        504,
+        12662,
+        10839,
+        24704,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "cliff-nesting common guillemot"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "ae61661621f48d6300ff697da919610a59d1e059917d60fbbbc720f8d97f4be9",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57320f26e17f3d1400422650",
+      "input_tokens": 243,
+      "nll_sum": 5.79388427734375,
+      "prediction": "ground-nesting species",
+      "target_tokens": 10,
+      "termination": "eos",
+      "title": "Bird",
+      "token_ids": [
+        2616,
+        29,
+        94,
+        7010,
+        1772,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "2003"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "2cc2a562d214c5bc1dd5c19c3a9f6d50923f8a0781ed136ad79d79f730a0c395",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5732ac07328d981900601ffe",
+      "input_tokens": 224,
+      "nll_sum": 3.324355125427246,
+      "prediction": "2004",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Financial_crisis_of_2007%E2%80%9308",
+      "token_ids": [
+        34,
+        32,
+        32,
+        36,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "1975"
+      ],
+      "checkpoint": "3a393f26d515dc48db9582ae0aea657537eeb0a293feb683c2c4586d00a7a414",
+      "context_id": "ceae53abd36a3208d2165fed93447b22af8c43e55bf9fc6058e3cd7b8263cb7c",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "57325556e99e3014001e66cf",
+      "input_tokens": 270,
+      "nll_sum": 0.24598288536071777,
+      "prediction": "1975",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Jehovah%27s_Witnesses",
+      "token_ids": [
+        33,
+        41,
+        39,
+        37,
+        2
+      ]
+    }
+  ],
+  "resources": {
+    "device": "cpu",
+    "generated_tokens": 175,
+    "generated_tokens_per_second": 19.32223008747913,
+    "generation_seconds": 9.056925583005068,
+    "load_seconds": 0.23097600000619423,
+    "memory": {
+      "process_peak_rss_bytes": 2238644224
+    },
+    "nll_seconds": 6.6799518749903655,
+    "total_parameters": 134975808,
+    "trainable": 0,
+    "warmup_seconds": 0.15692645900708158
+  },
+  "seed": 23,
+  "signature": "04db7d32aefee68351406d27306931a261ec49af8814c5bd010f5ea54c23bf8b",
+  "trial_id": "lora-0",
+  "worker_seconds": 63.74429670799873
+}

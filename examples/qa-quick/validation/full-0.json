@@ -1,0 +1,197 @@
+{
+  "checkpoint": "9bc2ed1b099de43b6b4d34471d618c13129c58d5b9cb320a217099a359f815f1",
+  "elapsed_seconds": 21.958480792003684,
+  "lr": 1e-05,
+  "metrics": {
+    "articles": 4,
+    "contexts": 4,
+    "count": 4,
+    "em": 0.0,
+    "empty_outputs": 0,
+    "f1": 13.636363636363637,
+    "nll": 1.042486404117785,
+    "perplexity": 2.8362603438392626,
+    "slices": {
+      "answer_gt_3": {
+        "count": 2,
+        "em": 0.0,
+        "f1": 27.272727272727273,
+        "nll": 0.7575573325157166,
+        "perplexity": 2.133059496655298,
+        "target_tokens": 12
+      },
+      "answer_le_3": {
+        "count": 2,
+        "em": 0.0,
+        "f1": 0.0,
+        "nll": 1.5309362411499023,
+        "perplexity": 4.622502574135803,
+        "target_tokens": 7
+      },
+      "input_gt_192": {
+        "count": 3,
+        "em": 0.0,
+        "f1": 18.181818181818183,
+        "nll": 0.840262524286906,
+        "perplexity": 2.3169751591977183,
+        "target_tokens": 15
+      },
+      "input_le_192": {
+        "count": 1,
+        "em": 0.0,
+        "f1": 0.0,
+        "nll": 1.8008259534835815,
+        "perplexity": 6.054646255911063,
+        "target_tokens": 4
+      }
+    },
+    "target_tokens": 19,
+    "terminations": {
+      "eos": 2,
+      "length": 2
+    }
+  },
+  "mode": "full",
+  "records": [
+    {
+      "answers": [
+        "Howard Stern"
+      ],
+      "checkpoint": "9bc2ed1b099de43b6b4d34471d618c13129c58d5b9cb320a217099a359f815f1",
+      "context_id": "250ce15f8a20228721890b5916ca8a0202d42c57d85fb56a3d7fabc6f4f0ae14",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56d375b159d6e4140014645e",
+      "input_tokens": 151,
+      "nll_sum": 7.203303813934326,
+      "prediction": "On American Idol",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "American_Idol",
+      "token_ids": [
+        3280,
+        1547,
+        13061,
+        308,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "2006"
+      ],
+      "checkpoint": "9bc2ed1b099de43b6b4d34471d618c13129c58d5b9cb320a217099a359f815f1",
+      "context_id": "cdc810906ba1aaac54dbe3743dfdf77aabc25e266ac82d67e7021a146dc14dd5",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572ea349cb0c0d14000f13ba",
+      "input_tokens": 193,
+      "nll_sum": 2.2714531421661377,
+      "prediction": "Cypriot art is being formally promoted by the Nicosia Municipal Art Centre",
+      "target_tokens": 5,
+      "termination": "length",
+      "title": "Cyprus",
+      "token_ids": [
+        23601,
+        2602,
+        320,
+        984,
+        314,
+        1036,
+        15700,
+        13788,
+        411,
+        260,
+        11540,
+        395,
+        542,
+        35505,
+        3236,
+        8980
+      ]
+    },
+    {
+      "answers": [
+        "First Epistle to the Corinthians"
+      ],
+      "checkpoint": "9bc2ed1b099de43b6b4d34471d618c13129c58d5b9cb320a217099a359f815f1",
+      "context_id": "5280b42f4118e54e9f1e644c0ecddb1c7cdf952af970b0a1e7426d74ec00b952",
+      "em": 0.0,
+      "f1": 54.54545454545455,
+      "id": "57277778dd62a815002e9d9c",
+      "input_tokens": 209,
+      "nll_sum": 6.819234848022461,
+      "prediction": "The Epistle to the Corinthians details the raising of Jesus.",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Crucifixion_of_Jesus",
+      "token_ids": [
+        504,
+        8561,
+        15547,
+        288,
+        260,
+        31291,
+        3841,
+        260,
+        8867,
+        282,
+        3886,
+        30,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Prime Minister"
+      ],
+      "checkpoint": "9bc2ed1b099de43b6b4d34471d618c13129c58d5b9cb320a217099a359f815f1",
+      "context_id": "e2a6d7a43062e0fe2367c1ccfd73afa5213a8aceedc9c4e9a368e62505917739",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5726b98bf1498d1400e8e8f2",
+      "input_tokens": 248,
+      "nll_sum": 3.5132498741149902,
+      "prediction": "The office held by Fiame Mata'afa Faumuina Mulin",
+      "target_tokens": 3,
+      "termination": "length",
+      "title": "Samoa",
+      "token_ids": [
+        504,
+        4608,
+        3408,
+        411,
+        46036,
+        513,
+        372,
+        706,
+        23,
+        33481,
+        11881,
+        382,
+        101,
+        1787,
+        372,
+        6625
+      ]
+    }
+  ],
+  "resources": {
+    "device": "cpu",
+    "generated_tokens": 50,
+    "generated_tokens_per_second": 17.27187906645106,
+    "generation_seconds": 2.8948789999994915,
+    "load_seconds": 0.11572316598903853,
+    "memory": {
+      "process_peak_rss_bytes": 3787112448
+    },
+    "nll_seconds": 0.9972589579992928,
+    "total_parameters": 134515008,
+    "trainable": 0,
+    "warmup_seconds": 0.4123123329918599
+  },
+  "seed": 23,
+  "signature": "15882bade48155d67c17fc402e5c65852469b9b3e038bd25a4ecfa70e7a0bbd6",
+  "trial_id": "full-0",
+  "worker_seconds": 19.84415008300857
+}

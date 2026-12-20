@@ -9,6 +9,7 @@ import time
 
 import numpy as np
 
+from .legacy import implementation_digest
 from .data import Corpus
 from .model import ModelConfig
 from .search import budgets, make_tpe, run_search
@@ -80,8 +81,7 @@ class Study:
         spec["corpus_path"] = self.corpus.digest
         spec["split_protocol"] = self.corpus.protocol
         spec["base_checkpoint"] = file_sha256(config.base_checkpoint) if config.base_checkpoint else None
-        source_hashes = {p.name: file_sha256(p) for p in Path(__file__).parent.glob("*.py")}
-        spec["implementation"] = fingerprint(source_hashes)
+        spec["implementation"] = implementation_digest(self.output)
         versions = environment()["packages"]
         spec["versions"] = {k: versions.get(k) for k in ("torch", "numpy", "scipy")}
         if config.method == "optuna":

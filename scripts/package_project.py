@@ -4,6 +4,8 @@ import hashlib
 from pathlib import Path
 import zipfile
 
+from export_qa import verify
+
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = (".gitattributes", ".gitignore", "README.md", "LICENSE", "CHANGELOG.md", "VALIDATION.md",
               "IMPROVEMENT_REPORT.md", "pyproject.toml", "MANIFEST.in", "requirements-tested.txt")
@@ -22,6 +24,12 @@ def members():
         paths.update(ROOT.glob(pattern))
     examples = ROOT / "examples"
     paths.update(examples / name for name in EVIDENCE_FILES)
+    for case in ("qa", "qa-quick", "qa-search"):
+        folder = examples / case
+        paths.update(folder / name for name in verify(folder))
+    paths.update(examples / "qa" / name for name in (
+        "pilot.json", "batch-check-cpu.json", "batch-check-mps.json", "verification.json",
+    ))
     for folder in sorted(examples.glob("[0-9][0-9]-*")) + [examples / "hf"]:
         for path in folder.glob("*"):
             if path.is_file() and path.suffix in {".png", ".json"} and not path.name.startswith("."):
@@ -35,7 +43,7 @@ def members():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "dist/llm-tuning-lab.zip")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/LLM_Tuning_v0.4.zip")
     output = parser.parse_args().output
     hashes = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in members()}
     manifest = "".join(f"{value}  {name}\n" for name, value in hashes.items())

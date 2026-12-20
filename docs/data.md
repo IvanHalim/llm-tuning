@@ -1,5 +1,9 @@
 # Data formats and provenance
 
+The [SQuAD 1.1 card](qa_data.md) defines the separate v0.4 reading-comprehension schema. It preserves full passages, grouping keys, IDs and multiple answers. The formats below remain available to the tiny and local HF exercises.
+
+## Bundled device observations
+
 One semantic key identifies a device observation: the tuple of name, device and status. The generator enumerates all 24 × 6 × 4 keys, shuffles them once with Python seed 1804, and assigns 432/72/72 to train/validation/test. It then renders each key as a service report and as an instruction prompt with its action. All original combinations and all original instruction splits, labels and ordering are preserved. The partition identifier is `device-action/group-split-v2`.
 
 | Evaluation | Training exposure | Measured quantity |

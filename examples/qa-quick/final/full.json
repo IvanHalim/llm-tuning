@@ -1,0 +1,223 @@
+{
+  "checkpoint": "29a48e03b41885916a60f147d4e5ddf6d9f8bcf985d100f7392e61f4f1e41097",
+  "lr": 3e-05,
+  "metrics": {
+    "articles": 5,
+    "contexts": 6,
+    "count": 6,
+    "em": 16.666666666666668,
+    "empty_outputs": 0,
+    "f1": 30.0,
+    "nll": 1.2945337341381953,
+    "perplexity": 3.649294036165566,
+    "slices": {
+      "answer_gt_3": {
+        "count": 2,
+        "em": 0.0,
+        "f1": 0.0,
+        "nll": 1.418349266052246,
+        "perplexity": 4.130296788660881,
+        "target_tokens": 12
+      },
+      "answer_le_3": {
+        "count": 4,
+        "em": 25.0,
+        "f1": 45.0,
+        "nll": 1.1884061353547233,
+        "perplexity": 3.281846217901093,
+        "target_tokens": 14
+      },
+      "input_gt_192": {
+        "count": 2,
+        "em": 0.0,
+        "f1": 0.0,
+        "nll": 0.7100272476673126,
+        "perplexity": 2.0340466809189435,
+        "target_tokens": 8
+      },
+      "input_le_192": {
+        "count": 4,
+        "em": 25.0,
+        "f1": 45.0,
+        "nll": 1.554314394791921,
+        "perplexity": 4.731841237797149,
+        "target_tokens": 18
+      }
+    },
+    "target_tokens": 26,
+    "terminations": {
+      "eos": 6
+    }
+  },
+  "mode": "full",
+  "records": [
+    {
+      "answers": [
+        "1887",
+        "1887",
+        "1887"
+      ],
+      "checkpoint": "29a48e03b41885916a60f147d4e5ddf6d9f8bcf985d100f7392e61f4f1e41097",
+      "context_id": "59c7995a1713e4fd228fe6faeacffa47711bd4faf0f91030fb70fa8840c17867",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56e0d9e0231d4119001ac43c",
+      "input_tokens": 193,
+      "nll_sum": 2.282191276550293,
+      "prediction": "1888",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        33,
+        40,
+        40,
+        40,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "after a year",
+        "a year",
+        "a year"
+      ],
+      "checkpoint": "29a48e03b41885916a60f147d4e5ddf6d9f8bcf985d100f7392e61f4f1e41097",
+      "context_id": "8b0d23c1ce20c735da8aa1a22394d63f70846c4eafa77b83b6e237de95744970",
+      "em": 0.0,
+      "f1": 80.0,
+      "id": "56e775ec00c9c71400d77160",
+      "input_tokens": 177,
+      "nll_sum": 6.869284152984619,
+      "prediction": "\"After 1 year\"",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Teacher",
+      "token_ids": [
+        18,
+        4582,
+        216,
+        33,
+        713,
+        18,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "exercised by the government",
+        "government",
+        "government."
+      ],
+      "checkpoint": "29a48e03b41885916a60f147d4e5ddf6d9f8bcf985d100f7392e61f4f1e41097",
+      "context_id": "c2fca2ef5ebc30575a967b5b9123403ad2dd8e4a45e7b9f572d4612668a1312e",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572909ebaf94a219006a9fc7",
+      "input_tokens": 159,
+      "nll_sum": 14.73799991607666,
+      "prediction": "Kenya",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Kenya",
+      "token_ids": [
+        41859,
+        5488,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Middle Rhine",
+        "Middle Rhine",
+        "Middle Rhine"
+      ],
+      "checkpoint": "29a48e03b41885916a60f147d4e5ddf6d9f8bcf985d100f7392e61f4f1e41097",
+      "context_id": "a2f5213dd48d9e8ee5e518268d40aaa333b8910d4cf3d82855b14c2545ceef02",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572f6a0ba23a5019007fc5eb",
+      "input_tokens": 181,
+      "nll_sum": 4.787653923034668,
+      "prediction": "Bingen",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Rhine",
+      "token_ids": [
+        50,
+        274,
+        264,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Virgin Media",
+        "Virgin Media",
+        "Virgin Media"
+      ],
+      "checkpoint": "29a48e03b41885916a60f147d4e5ddf6d9f8bcf985d100f7392e61f4f1e41097",
+      "context_id": "a345512b0255d8f4f30f3becb4874a250e610ccab66922abf0e45f256584ab3d",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57097141200fba1400367ffa",
+      "input_tokens": 243,
+      "nll_sum": 3.398026704788208,
+      "prediction": "\"NTL Telewest\"",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Sky_(United_Kingdom)",
+      "token_ids": [
+        18,
+        21364,
+        60,
+        14308,
+        5924,
+        18,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Tomingaj",
+        "Tomingaj",
+        "Tomingaj"
+      ],
+      "checkpoint": "29a48e03b41885916a60f147d4e5ddf6d9f8bcf985d100f7392e61f4f1e41097",
+      "context_id": "d2468a0cd240860e47db3a704361362cf4fc264fb122cfabf0e2a34509164b9a",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56dfa3394a1a83140091ebfc",
+      "input_tokens": 157,
+      "nll_sum": 1.5827211141586304,
+      "prediction": "Tomingaj",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        68,
+        3484,
+        1346,
+        2
+      ]
+    }
+  ],
+  "resources": {
+    "device": "cpu",
+    "generated_tokens": 30,
+    "generated_tokens_per_second": 10.338315933714759,
+    "generation_seconds": 2.901826583009097,
+    "load_seconds": 0.5719833329931134,
+    "memory": {
+      "process_peak_rss_bytes": 1128775680
+    },
+    "nll_seconds": 2.0710304579988588,
+    "total_parameters": 134515008,
+    "trainable": 0,
+    "warmup_seconds": 0.2999790000030771
+  },
+  "seed": 23,
+  "signature": "15882bade48155d67c17fc402e5c65852469b9b3e038bd25a4ecfa70e7a0bbd6",
+  "trial_id": "full-1",
+  "worker_seconds": 8.880264334002277
+}

@@ -56,6 +56,23 @@ def parser():
     hf.add_argument("--config", required=True)
     hf.add_argument("--output", required=True)
     hf.add_argument("--finalize", action="store_true")
+    for command, help_text in {
+        "qa-acquire": "Download and verify the pinned SmolLM2 and SQuAD 1.1 files",
+        "qa-prepare": "Freeze grouped QA splits, tokenization and protocol offline",
+        "qa-pilot": "Run a three-update training-only pilot per mode",
+        "qa-train": "Run or resume the QA comparison and freeze validation winners",
+        "qa-evaluate": "Verify selected reloads and finalize QA once",
+        "qa-search": "Run paired validation-only random and teaching TPE trials",
+        "qa-rescore": "Rebuild QA metrics offline from saved generations",
+    }.items():
+        qa = sub.add_parser(command, help=help_text)
+        if command != "qa-rescore":
+            qa.add_argument("--source", default="runs/qa-source")
+        if command == "qa-prepare":
+            qa.add_argument("--config", required=True)
+            qa.add_argument("--output", required=True)
+        elif command != "qa-acquire":
+            qa.add_argument("--study", required=True)
     sub.add_parser("doctor", help="Show versions and runtime without loading optional integrations")
     return p
 
@@ -67,6 +84,10 @@ def main(argv=None):
     torch.set_num_threads(args.threads)
     if args.command == "doctor":
         result = environment()
+        result["mps_available"] = torch.backends.mps.is_available()
+    elif args.command.startswith("qa-"):
+        from .qa_study import run
+        result = run(args)
     elif args.command == "pretrain":
         out = Path(args.output)
         corpus = Corpus.load(args.corpus)

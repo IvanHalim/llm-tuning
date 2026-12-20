@@ -1,6 +1,10 @@
 # Experimental methodology
 
-## What is being optimized?
+## Objective by workflow
+
+The [QA protocol](qa_protocol.md) uses the highest generated-answer validation F1. EM, first-reference response NLL and lexical trial ID break ties in that order. The optional QA TPE search minimizes negative F1. A lower response loss can coexist with a wrong greedy answer. [Scoring and paired differences](qa_scoring.md)
+
+## Tiny and local HF studies
 
 A training configuration is evaluated by validation negative log-likelihood (NLL) after a specified cumulative number of AdamW updates. Lower is better. Perplexity is `exp(NLL)` for the same tokenizer and target selection; response-only perplexity and full-text perplexity are different objectives and must not be compared as if identical.
 

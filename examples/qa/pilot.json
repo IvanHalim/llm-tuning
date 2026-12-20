@@ -1,0 +1,372 @@
+{
+  "machine": "Apple M1, 16 GiB, macOS 13.4",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "runs": {
+    "cpu-full": {
+      "checkpoint_bytes": 538091412,
+      "config": {
+        "accumulation": 2,
+        "alpha": 16,
+        "checkpoint_every": 2,
+        "clip": 1.0,
+        "confirmation_seeds": [],
+        "context_limit": 320,
+        "device": "cpu",
+        "dropout": 0.0,
+        "eval_batch": 8,
+        "final_size": 64,
+        "full_rates": [
+          1e-05,
+          3e-05
+        ],
+        "lora_rates": [
+          0.0003,
+          0.001
+        ],
+        "max_new_tokens": 16,
+        "micro_batch": 2,
+        "objective": "maximize_validation_f1",
+        "precision": "float32",
+        "rank": 8,
+        "seed": 23,
+        "split_seed": 1804,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "threads": 4,
+        "train_size": 128,
+        "updates": 3,
+        "validation_size": 40,
+        "weight_decay": 0.01
+      },
+      "effective_batch": 4,
+      "examples": 12,
+      "history": [
+        {
+          "grad_norm": 45.21013641357422,
+          "input_slots": 978,
+          "input_tokens": 933,
+          "nll": 3.3145266081157483,
+          "target_tokens": 19,
+          "train_seconds": 1.9746004170010565,
+          "update": 1
+        },
+        {
+          "grad_norm": 23.993425369262695,
+          "input_slots": 788,
+          "input_tokens": 701,
+          "nll": 1.805292480870297,
+          "target_tokens": 19,
+          "train_seconds": 1.6032105830090586,
+          "update": 2
+        },
+        {
+          "grad_norm": 33.920806884765625,
+          "input_slots": 736,
+          "input_tokens": 710,
+          "nll": 2.538278579711914,
+          "target_tokens": 18,
+          "train_seconds": 1.4192041659989627,
+          "update": 3
+        }
+      ],
+      "input_slots": 2502,
+      "input_tokens": 2344,
+      "input_tokens_per_second": 469.0800252007364,
+      "load_seconds": 0.46511783299501985,
+      "lora_modules": 0,
+      "memory": {
+        "process_peak_rss_bytes": 3631333376
+      },
+      "mode": "full",
+      "recovery_bytes": 1614500040,
+      "resume_seconds": 0.0,
+      "resumed_at": 0,
+      "serialization_seconds": 1.0153914160036948,
+      "target_tokens": 56,
+      "total_parameters": 134515008,
+      "train_seconds": 4.997015166009078,
+      "train_sha256": "9724f7637b43b686501479a625d5f73f271522df116db2517651448a935948ec",
+      "trainable": 134515008,
+      "updates": 3,
+      "warmup_seconds": 0.1594011249981122
+    },
+    "cpu-lora": {
+      "checkpoint_bytes": 1865091,
+      "config": {
+        "accumulation": 2,
+        "alpha": 16,
+        "checkpoint_every": 2,
+        "clip": 1.0,
+        "confirmation_seeds": [],
+        "context_limit": 320,
+        "device": "cpu",
+        "dropout": 0.0,
+        "eval_batch": 8,
+        "final_size": 64,
+        "full_rates": [
+          1e-05,
+          3e-05
+        ],
+        "lora_rates": [
+          0.0003,
+          0.001
+        ],
+        "max_new_tokens": 16,
+        "micro_batch": 2,
+        "objective": "maximize_validation_f1",
+        "precision": "float32",
+        "rank": 8,
+        "seed": 23,
+        "split_seed": 1804,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "threads": 4,
+        "train_size": 128,
+        "updates": 3,
+        "validation_size": 40,
+        "weight_decay": 0.01
+      },
+      "effective_batch": 4,
+      "examples": 12,
+      "history": [
+        {
+          "grad_norm": 3.321720838546753,
+          "input_slots": 978,
+          "input_tokens": 933,
+          "nll": 3.3145266081157483,
+          "target_tokens": 19,
+          "train_seconds": 1.1904697499994654,
+          "update": 1
+        },
+        {
+          "grad_norm": 3.0863358974456787,
+          "input_slots": 788,
+          "input_tokens": 701,
+          "nll": 2.1533367759303044,
+          "target_tokens": 19,
+          "train_seconds": 1.015524209011346,
+          "update": 2
+        },
+        {
+          "grad_norm": 3.4821243286132812,
+          "input_slots": 736,
+          "input_tokens": 710,
+          "nll": 3.2289721171061196,
+          "target_tokens": 18,
+          "train_seconds": 0.9889754580071894,
+          "update": 3
+        }
+      ],
+      "input_slots": 2502,
+      "input_tokens": 2344,
+      "input_tokens_per_second": 733.6533450100294,
+      "load_seconds": 0.6282207089971052,
+      "lora_modules": 60,
+      "memory": {
+        "process_peak_rss_bytes": 1686241280
+      },
+      "mode": "lora",
+      "recovery_bytes": 5680238,
+      "resume_seconds": 0.0,
+      "resumed_at": 0,
+      "serialization_seconds": 0.05192641601024661,
+      "target_tokens": 56,
+      "total_parameters": 134975808,
+      "train_seconds": 3.194969417018001,
+      "train_sha256": "9724f7637b43b686501479a625d5f73f271522df116db2517651448a935948ec",
+      "trainable": 460800,
+      "updates": 3,
+      "warmup_seconds": 0.12293545799911954
+    },
+    "mps-full": {
+      "checkpoint_bytes": 538091412,
+      "config": {
+        "accumulation": 2,
+        "alpha": 16,
+        "checkpoint_every": 2,
+        "clip": 1.0,
+        "confirmation_seeds": [],
+        "context_limit": 320,
+        "device": "mps",
+        "dropout": 0.0,
+        "eval_batch": 8,
+        "final_size": 64,
+        "full_rates": [
+          1e-05,
+          3e-05
+        ],
+        "lora_rates": [
+          0.0003,
+          0.001
+        ],
+        "max_new_tokens": 16,
+        "micro_batch": 2,
+        "objective": "maximize_validation_f1",
+        "precision": "float32",
+        "rank": 8,
+        "seed": 23,
+        "split_seed": 1804,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "threads": 4,
+        "train_size": 128,
+        "updates": 3,
+        "validation_size": 40,
+        "weight_decay": 0.01
+      },
+      "effective_batch": 4,
+      "examples": 12,
+      "history": [
+        {
+          "grad_norm": 45.244354248046875,
+          "input_slots": 978,
+          "input_tokens": 933,
+          "nll": 3.314553612156918,
+          "target_tokens": 19,
+          "train_seconds": 5.402847624995047,
+          "update": 1
+        },
+        {
+          "grad_norm": 24.00503158569336,
+          "input_slots": 788,
+          "input_tokens": 701,
+          "nll": 1.8053458866320158,
+          "target_tokens": 19,
+          "train_seconds": 1.8660304999939399,
+          "update": 2
+        },
+        {
+          "grad_norm": 33.949737548828125,
+          "input_slots": 736,
+          "input_tokens": 710,
+          "nll": 2.538292566935221,
+          "target_tokens": 18,
+          "train_seconds": 2.823417583000264,
+          "update": 3
+        }
+      ],
+      "input_slots": 2502,
+      "input_tokens": 2344,
+      "input_tokens_per_second": 232.25637335858534,
+      "load_seconds": 1.4772280839970335,
+      "lora_modules": 0,
+      "memory": {
+        "mps_current_allocated_bytes": 2562134784,
+        "mps_driver_allocated_bytes": 6311985152,
+        "process_peak_rss_bytes": 1275281408
+      },
+      "mode": "full",
+      "recovery_bytes": 1614501127,
+      "resume_seconds": 0.0,
+      "resumed_at": 0,
+      "serialization_seconds": 1.953456584000378,
+      "target_tokens": 56,
+      "total_parameters": 134515008,
+      "train_seconds": 10.092295707989251,
+      "train_sha256": "9724f7637b43b686501479a625d5f73f271522df116db2517651448a935948ec",
+      "trainable": 134515008,
+      "updates": 3,
+      "warmup_seconds": 2.9927096659957897
+    },
+    "mps-lora": {
+      "checkpoint_bytes": 1865091,
+      "config": {
+        "accumulation": 2,
+        "alpha": 16,
+        "checkpoint_every": 2,
+        "clip": 1.0,
+        "confirmation_seeds": [],
+        "context_limit": 320,
+        "device": "mps",
+        "dropout": 0.0,
+        "eval_batch": 8,
+        "final_size": 64,
+        "full_rates": [
+          1e-05,
+          3e-05
+        ],
+        "lora_rates": [
+          0.0003,
+          0.001
+        ],
+        "max_new_tokens": 16,
+        "micro_batch": 2,
+        "objective": "maximize_validation_f1",
+        "precision": "float32",
+        "rank": 8,
+        "seed": 23,
+        "split_seed": 1804,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ],
+        "threads": 4,
+        "train_size": 128,
+        "updates": 3,
+        "validation_size": 40,
+        "weight_decay": 0.01
+      },
+      "effective_batch": 4,
+      "examples": 12,
+      "history": [
+        {
+          "grad_norm": 3.3214354515075684,
+          "input_slots": 978,
+          "input_tokens": 933,
+          "nll": 3.314553612156918,
+          "target_tokens": 19,
+          "train_seconds": 1.7191027080116328,
+          "update": 1
+        },
+        {
+          "grad_norm": 3.0859856605529785,
+          "input_slots": 788,
+          "input_tokens": 701,
+          "nll": 2.153365687320107,
+          "target_tokens": 19,
+          "train_seconds": 1.2408314589993097,
+          "update": 2
+        },
+        {
+          "grad_norm": 3.481830358505249,
+          "input_slots": 736,
+          "input_tokens": 710,
+          "nll": 3.2290111117892795,
+          "target_tokens": 18,
+          "train_seconds": 1.0854772919992683,
+          "update": 3
+        }
+      ],
+      "input_slots": 2502,
+      "input_tokens": 2344,
+      "input_tokens_per_second": 579.421901517406,
+      "load_seconds": 1.0008943749999162,
+      "lora_modules": 60,
+      "memory": {
+        "mps_current_allocated_bytes": 622279936,
+        "mps_driver_allocated_bytes": 2655600640,
+        "process_peak_rss_bytes": 1452097536
+      },
+      "mode": "lora",
+      "recovery_bytes": 5680876,
+      "resume_seconds": 0.0,
+      "resumed_at": 0,
+      "serialization_seconds": 0.13276095800392795,
+      "target_tokens": 56,
+      "total_parameters": 134975808,
+      "train_seconds": 4.045411459010211,
+      "train_sha256": "9724f7637b43b686501479a625d5f73f271522df116db2517651448a935948ec",
+      "trainable": 460800,
+      "updates": 3,
+      "warmup_seconds": 0.3639137499994831
+    }
+  },
+  "scope": "Three training-only updates per mode and device. No validation or generated answer scoring."
+}

@@ -1,3 +1,92 @@
+# v0.4.0 validation · 20 December 2026
+
+[Findings](docs/qa_findings.md) · [Verification evidence](examples/qa/verification.json) · [Reproduction guide](README.md) · [Prior validation](#validation-record--5-december-2026)
+
+Baseline `5af5237ad2f3bcdf5c81f3a61b70ed1bc2b9d256` was clean. The original suite passed 106 tests. The release ran on an Apple M1 with 16 GiB RAM, macOS 13.4, CPython 3.12.16, Torch 2.6.0, Transformers 4.57.6 and PEFT 0.22.0. The [tested versions](requirements-tested.txt) match the local noneditable dependency list.
+
+## Acquisition and pilot
+
+The model metadata API reported a public Apache-2.0 Llama checkpoint and a 269,060,552-byte safetensors file. An explicit HTTPS fetch staged the seven pinned model files and both publisher JSONs before the acquisition CLI was written. The command below verifies existing files or downloads missing files. We also checked its HTTPS path on the pinned model config and tested rejection of corrupt downloads.
+
+```bash
+python -m pip install -c requirements-tested.txt -e ".[learn,dev,optuna,hf]"
+python -m pip check
+llm-tuning qa-acquire
+export HF_HUB_OFFLINE=1
+llm-tuning qa-prepare --config configs/qa-primary.json --output runs/qa-primary
+llm-tuning qa-pilot --study runs/qa-primary
+llm-tuning qa-train --study runs/qa-primary
+llm-tuning qa-evaluate --study runs/qa-primary
+python scripts/export_qa.py --study runs/qa-primary --output examples/qa
+llm-tuning qa-rescore --study examples/qa
+```
+
+The [pilot](examples/qa/pilot.json) called the same trainer directly before comparative scoring, three updates per mode and device with checkpoint interval two. The packaged pilot reproduces this on the configured device. All four pilots used the primary training hash. CPU FP32 was faster here in both modes. MPS was visible only outside the sandbox. MPS training and recovery writes ran, while native HF generation failed on integer `torch.isin` before scoring. An exploratory cached workaround also failed, so these runs do not validate MPS inference or resumed MPS trajectories. [Diagnostics](examples/qa/batch-check-mps.json) · [CPU single versus batch](examples/qa/batch-check-cpu.json)
+
+The initial sandboxed four-thread CPU worker exited before scoring because OpenMP could not open shared memory. Repeating the unchanged offline commands with shared memory available worked. No failed trial received a score. All comparative fits used four Torch CPU threads and independent processes. Candidate workers ran sequentially. Some verification, repeat fits, the quick workflow, replays and the separate search overlapped on this machine. Elapsed worker times reflect actual host load. They cannot be summed across workflows to infer wall time for the entire release.
+
+## Other profiles and scoring
+
+```bash
+llm-tuning qa-prepare --config configs/qa-quick.json --output runs/qa-quick
+llm-tuning qa-train --study runs/qa-quick
+llm-tuning qa-evaluate --study runs/qa-quick
+python scripts/export_qa.py --study runs/qa-quick --output examples/qa-quick
+
+llm-tuning qa-prepare --config configs/qa-full.json --output runs/qa-full
+llm-tuning qa-prepare --config configs/qa-search.json --output runs/qa-search
+llm-tuning qa-search --study runs/qa-search
+python scripts/export_qa.py --study runs/qa-search --output examples/qa-search
+```
+
+The two-update quick smoke completed after locking the primary choice. The nested questions provide no additional independent quality estimate. The larger 768/160/256 split prepared successfully. Its 192-update training budget remains unmeasured. CUDA was unavailable. No submissions, hosted jobs or weight publication occurred.
+
+## Measured checks
+
+All 163 tests passed locally with two PEFT GPT-2 Conv1D warnings. Ruff and dependency checks passed. The nine lessons ran independently with 105 code cells and 27 plots. Lesson 08 checked gradient and token accounting on a small local fixture and plotted the four measured training curves. Lesson 09 replayed final predictions, both seeds and the real TPE proposals. The original tests for notebook/package source agreement remain enabled.
+
+The four selected fits reproduced all 160 validation continuations on reload and their aggregate NLL exactly. The five final reports cover 320 generated answers (64 per checkpoint). The released evidence spans 830 validation and final continuations across the primary, quick and search profiles. We ran the [upstream checker](docs/qa_scoring.md#upstream-parity) against all 28 report files and 182 hand-checkable cases. The largest absolute difference in aggregate EM or F1 was 1.43 × 10⁻¹⁴ points or less. To repeat after obtaining the reviewed evaluator, run the following from a shell with brace expansion.
+
+```bash
+python scripts/check_qa_scorer.py runs/evaluate-v1.1.py examples/qa/{validation,final}/*.json examples/qa-quick/{validation,final}/*.json examples/qa-search/validation/*.json
+```
+
+## Regression checks
+
+```bash
+HF_HUB_OFFLINE=1 python -m pytest -q
+python -m ruff check src tests scripts
+HF_HUB_OFFLINE=1 python scripts/execute_notebooks.py --engine inprocess --only 01 02 03 04 05 06 07
+HF_HUB_OFFLINE=1 python scripts/execute_notebooks.py --engine inprocess --only 08
+HF_HUB_OFFLINE=1 python scripts/execute_notebooks.py --engine inprocess --only 09
+```
+
+Lessons 01–07 were run from a separate copy containing only those seven notebooks. Their original executed files and historical artifacts remain intact. Each source matched its delivered copy. All 42 legacy paired cells reproduced the same proposals, scores, trajectories and costs in updates/tokens. The aggregate arms and final scores matched v0.3. A newly created v0.4 run has a different implementation signature. Copies of existing v0.3 Bayesian and local HF study directories also reopened successfully under their original signatures. [Compatibility check](src/llm_tuning/legacy.py)
+
+## Distribution checks
+
+```bash
+python -m build --no-isolation
+python -m venv /private/tmp/llmt-qa-v040-wheel-env
+/private/tmp/llmt-qa-v040-wheel-env/bin/python -m pip install --no-index --find-links runs/qa-wheelhouse dist/llm_tuning-0.4.0-py3-none-any.whl
+python scripts/package_project.py
+python -m zipfile -t dist/LLM_Tuning_v0.4.zip
+```
+
+The wheelhouse was populated from pinned binary dependencies. From outside the repository, the fresh core-only environment passed `pip check` without Transformers, PEFT or Optuna. Its installed CLI loaded the bundled corpus and executed all eight ScratchAdamW/TPE trials, spending 480 updates and 222,000 targets for best NLL 1.42328472. It reproduced both primary and quick reports exactly using saved generations alone. The source ZIP allowlist omits the virtual environment, caches, raw QA splits and all external-model weights and recovery states. The three original tiny inference checkpoints remain included.
+
+The ZIP contains 289 members including the manifest. Every CRC and all 288 SHA-256 entries passed. Its file set covers source and evidence while excluding the two Finder metadata files. A fresh extraction passed 162 tests and skipped the real-tokenizer test because downloads are omitted. That same test passed in the acquired checkout. The core-only wheel also reproduced the primary report from the extracted evidence.
+
+```bash
+python -m zipfile -e dist/LLM_Tuning_v0.4.zip runs/qa-zip-check
+LAB_PY="$PWD/.venv/bin/python"
+(cd runs/qa-zip-check/llm-tuning && HF_HUB_OFFLINE=1 PYTHONPATH=src "$LAB_PY" -m pytest -q)
+```
+
+---
+
+The following log is the original historical validation record for v0.3.0.
+
 # Validation record · 5 December 2026
 
 The baseline and revised runs used macOS 13.4 arm64, CPython 3.12.16, Torch 2.6.0, NumPy 2.5.5 and SciPy 1.18.1. CLI and notebook training used one Torch CPU thread. Optuna 5.1.0, Transformers 4.57.6 and PEFT 0.22.0 were installed. All HF model operations used local files. [Exact installed versions](requirements-tested.txt)

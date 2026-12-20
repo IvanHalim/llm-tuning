@@ -1,0 +1,425 @@
+{
+  "final": {
+    "base": {
+      "articles": 5,
+      "contexts": 6,
+      "count": 6,
+      "em": 0.0,
+      "empty_outputs": 0,
+      "f1": 23.344525844525844,
+      "nll": 3.306972228563749,
+      "perplexity": 27.302334969827715,
+      "slices": {
+        "answer_gt_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 21.978021978021978,
+          "nll": 1.856663982073466,
+          "perplexity": 6.40234277562225,
+          "target_tokens": 12
+        },
+        "answer_le_3": {
+          "count": 4,
+          "em": 0.0,
+          "f1": 24.02777777777778,
+          "nll": 4.550093582698277,
+          "perplexity": 94.64126468543367,
+          "target_tokens": 14
+        },
+        "input_gt_192": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 14.285714285714286,
+          "nll": 2.911063849925995,
+          "perplexity": 18.37633783739778,
+          "target_tokens": 8
+        },
+        "input_le_192": {
+          "count": 4,
+          "em": 0.0,
+          "f1": 27.873931623931625,
+          "nll": 3.4829315079583063,
+          "perplexity": 32.55501762103272,
+          "target_tokens": 18
+        }
+      },
+      "target_tokens": 26,
+      "terminations": {
+        "eos": 2,
+        "length": 4
+      }
+    },
+    "full": {
+      "articles": 5,
+      "contexts": 6,
+      "count": 6,
+      "em": 16.666666666666668,
+      "empty_outputs": 0,
+      "f1": 30.0,
+      "nll": 1.2945337341381953,
+      "perplexity": 3.649294036165566,
+      "slices": {
+        "answer_gt_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.418349266052246,
+          "perplexity": 4.130296788660881,
+          "target_tokens": 12
+        },
+        "answer_le_3": {
+          "count": 4,
+          "em": 25.0,
+          "f1": 45.0,
+          "nll": 1.1884061353547233,
+          "perplexity": 3.281846217901093,
+          "target_tokens": 14
+        },
+        "input_gt_192": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 0.7100272476673126,
+          "perplexity": 2.0340466809189435,
+          "target_tokens": 8
+        },
+        "input_le_192": {
+          "count": 4,
+          "em": 25.0,
+          "f1": 45.0,
+          "nll": 1.554314394791921,
+          "perplexity": 4.731841237797149,
+          "target_tokens": 18
+        }
+      },
+      "target_tokens": 26,
+      "terminations": {
+        "eos": 6
+      }
+    },
+    "lora": {
+      "articles": 5,
+      "contexts": 6,
+      "count": 6,
+      "em": 0.0,
+      "empty_outputs": 0,
+      "f1": 20.317460317460316,
+      "nll": 2.3442735305199256,
+      "perplexity": 10.425696025789573,
+      "slices": {
+        "answer_gt_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 14.285714285714286,
+          "nll": 1.639160434405009,
+          "perplexity": 5.150843225630679,
+          "target_tokens": 12
+        },
+        "answer_le_3": {
+          "count": 4,
+          "em": 0.0,
+          "f1": 23.333333333333332,
+          "nll": 2.9486561843327115,
+          "perplexity": 19.08029609170127,
+          "target_tokens": 14
+        },
+        "input_gt_192": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 14.285714285714286,
+          "nll": 2.0905012488365173,
+          "perplexity": 8.0889687344633,
+          "target_tokens": 8
+        },
+        "input_le_192": {
+          "count": 4,
+          "em": 0.0,
+          "f1": 23.333333333333332,
+          "nll": 2.457061211268107,
+          "perplexity": 11.670464066422458,
+          "target_tokens": 18
+        }
+      },
+      "target_tokens": 26,
+      "terminations": {
+        "eos": 3,
+        "length": 3
+      }
+    }
+  },
+  "paired": {
+    "23": {
+      "full_minus_base": {
+        "count": 6,
+        "em": 16.666666666666668,
+        "f1": 6.655474155474156,
+        "f1_losses": 3,
+        "f1_ties": 1,
+        "f1_wins": 2,
+        "nll": -2.0124384944255533
+      },
+      "full_minus_lora": {
+        "count": 6,
+        "em": 16.666666666666668,
+        "f1": 9.682539682539684,
+        "f1_losses": 2,
+        "f1_ties": 2,
+        "f1_wins": 2,
+        "nll": -1.0497397963817303
+      },
+      "lora_minus_base": {
+        "count": 6,
+        "em": 0.0,
+        "f1": -3.0270655270655276,
+        "f1_losses": 2,
+        "f1_ties": 4,
+        "f1_wins": 0,
+        "nll": -0.9626986980438232
+      }
+    }
+  },
+  "validation": {
+    "base": {
+      "articles": 4,
+      "contexts": 4,
+      "count": 4,
+      "em": 0.0,
+      "empty_outputs": 0,
+      "f1": 0.0,
+      "nll": 2.096685208772358,
+      "perplexity": 8.139145578934984,
+      "slices": {
+        "answer_gt_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.2638223965962727,
+          "perplexity": 3.538922833770696,
+          "target_tokens": 12
+        },
+        "answer_le_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 3.524450029645647,
+          "perplexity": 33.93510518135363,
+          "target_tokens": 7
+        },
+        "input_gt_192": {
+          "count": 3,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.5466224670410156,
+          "perplexity": 4.695583880121079,
+          "target_tokens": 15
+        },
+        "input_le_192": {
+          "count": 1,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 4.159420490264893,
+          "perplexity": 64.0344032853877,
+          "target_tokens": 4
+        }
+      },
+      "target_tokens": 19,
+      "terminations": {
+        "length": 4
+      }
+    },
+    "full-0": {
+      "articles": 4,
+      "contexts": 4,
+      "count": 4,
+      "em": 0.0,
+      "empty_outputs": 0,
+      "f1": 13.636363636363637,
+      "nll": 1.042486404117785,
+      "perplexity": 2.8362603438392626,
+      "slices": {
+        "answer_gt_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 27.272727272727273,
+          "nll": 0.7575573325157166,
+          "perplexity": 2.133059496655298,
+          "target_tokens": 12
+        },
+        "answer_le_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.5309362411499023,
+          "perplexity": 4.622502574135803,
+          "target_tokens": 7
+        },
+        "input_gt_192": {
+          "count": 3,
+          "em": 0.0,
+          "f1": 18.181818181818183,
+          "nll": 0.840262524286906,
+          "perplexity": 2.3169751591977183,
+          "target_tokens": 15
+        },
+        "input_le_192": {
+          "count": 1,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.8008259534835815,
+          "perplexity": 6.054646255911063,
+          "target_tokens": 4
+        }
+      },
+      "target_tokens": 19,
+      "terminations": {
+        "eos": 2,
+        "length": 2
+      }
+    },
+    "full-1": {
+      "articles": 4,
+      "contexts": 4,
+      "count": 4,
+      "em": 50.0,
+      "empty_outputs": 0,
+      "f1": 50.0,
+      "nll": 0.781061368553262,
+      "perplexity": 2.1837888407131874,
+      "slices": {
+        "answer_gt_3": {
+          "count": 2,
+          "em": 50.0,
+          "f1": 50.0,
+          "nll": 0.5563721085588137,
+          "perplexity": 1.744332757418845,
+          "target_tokens": 12
+        },
+        "answer_le_3": {
+          "count": 2,
+          "em": 50.0,
+          "f1": 50.0,
+          "nll": 1.1662429571151733,
+          "perplexity": 3.2099101853706427,
+          "target_tokens": 7
+        },
+        "input_gt_192": {
+          "count": 3,
+          "em": 66.66666666666667,
+          "f1": 66.66666666666667,
+          "nll": 0.4857744793097178,
+          "perplexity": 1.6254333860145813,
+          "target_tokens": 15
+        },
+        "input_le_192": {
+          "count": 1,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.8883872032165527,
+          "perplexity": 6.608701588764091,
+          "target_tokens": 4
+        }
+      },
+      "target_tokens": 19,
+      "terminations": {
+        "eos": 4
+      }
+    },
+    "lora-0": {
+      "articles": 4,
+      "contexts": 4,
+      "count": 4,
+      "em": 0.0,
+      "empty_outputs": 0,
+      "f1": 0.0,
+      "nll": 1.7910421522040116,
+      "perplexity": 5.995697641117854,
+      "slices": {
+        "answer_gt_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.1260574261347454,
+          "perplexity": 3.0834756733941906,
+          "target_tokens": 12
+        },
+        "answer_le_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 2.931015968322754,
+          "perplexity": 18.746666844543554,
+          "target_tokens": 7
+        },
+        "input_gt_192": {
+          "count": 3,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.3714318911234538,
+          "perplexity": 3.9409897254740174,
+          "target_tokens": 15
+        },
+        "input_le_192": {
+          "count": 1,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 3.3645806312561035,
+          "perplexity": 28.92136603854486,
+          "target_tokens": 4
+        }
+      },
+      "target_tokens": 19,
+      "terminations": {
+        "length": 4
+      }
+    },
+    "lora-1": {
+      "articles": 4,
+      "contexts": 4,
+      "count": 4,
+      "em": 0.0,
+      "empty_outputs": 0,
+      "f1": 5.555555555555555,
+      "nll": 1.2186996058413857,
+      "perplexity": 3.3827859171469172,
+      "slices": {
+        "answer_gt_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 11.11111111111111,
+          "nll": 0.8798047304153442,
+          "perplexity": 2.4104289769939564,
+          "target_tokens": 12
+        },
+        "answer_le_3": {
+          "count": 2,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.7996622494288854,
+          "perplexity": 6.047604537546078,
+          "target_tokens": 7
+        },
+        "input_gt_192": {
+          "count": 3,
+          "em": 0.0,
+          "f1": 7.407407407407407,
+          "nll": 1.019409434000651,
+          "perplexity": 2.771557492933015,
+          "target_tokens": 15
+        },
+        "input_le_192": {
+          "count": 1,
+          "em": 0.0,
+          "f1": 0.0,
+          "nll": 1.9660377502441406,
+          "perplexity": 7.142320690655018,
+          "target_tokens": 4
+        }
+      },
+      "target_tokens": 19,
+      "terminations": {
+        "eos": 2,
+        "length": 2
+      }
+    }
+  }
+}

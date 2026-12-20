@@ -1,5 +1,7 @@
 # Local Hugging Face causal language models
 
+For an externally pretrained model, follow the [SmolLM2 workflow](../README.md#run-the-pretrained-comparison), [protocol](qa_protocol.md) and [model card](qa_model.md). That workflow verifies the native chat boundary and rejects examples that exceed its context budget. The `hf-study` exercise below retains the original chunker for compatibility. A response in a later block can lack the question or passage, as shown in [notebook 08](../notebooks/08_supervised_update.ipynb).
+
 ## A complete offline experiment
 
 Install the HF extra alongside the core package. The following commands build a base on the bundled language training split, tune PEFT LoRA on instructions and score the selected adapter on the held-out instruction split.

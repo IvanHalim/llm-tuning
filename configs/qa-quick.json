@@ -1,0 +1,36 @@
+{
+  "split_seed": 1804,
+  "seed": 23,
+  "train_size": 8,
+  "validation_size": 4,
+  "final_size": 6,
+  "context_limit": 320,
+  "max_new_tokens": 16,
+  "device": "cpu",
+  "threads": 4,
+  "micro_batch": 2,
+  "accumulation": 2,
+  "eval_batch": 4,
+  "updates": 2,
+  "checkpoint_every": 1,
+  "precision": "float32",
+  "weight_decay": 0.01,
+  "clip": 1.0,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.0,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "full_rates": [
+    1e-05,
+    3e-05
+  ],
+  "lora_rates": [
+    0.0003,
+    0.001
+  ],
+  "objective": "maximize_validation_f1",
+  "confirmation_seeds": []
+}

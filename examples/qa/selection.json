@@ -1,0 +1,52 @@
+{
+  "arms": {
+    "base": {
+      "mode": "base",
+      "seed": 23,
+      "trial_id": "base"
+    },
+    "full": {
+      "lr": 3e-05,
+      "mode": "full",
+      "seed": 23,
+      "trial_id": "full-1"
+    },
+    "full-101": {
+      "lr": 3e-05,
+      "mode": "full",
+      "seed": 101,
+      "trial_id": "full-101"
+    },
+    "lora": {
+      "lr": 0.001,
+      "mode": "lora",
+      "seed": 23,
+      "trial_id": "lora-1"
+    },
+    "lora-101": {
+      "lr": 0.001,
+      "mode": "lora",
+      "seed": 101,
+      "trial_id": "lora-101"
+    }
+  },
+  "rule": [
+    "max validation F1",
+    "max EM",
+    "min response NLL",
+    "min trial ID"
+  ],
+  "selected": {
+    "base": "base",
+    "full": "full-1",
+    "lora": "lora-1"
+  },
+  "signature": "04db7d32aefee68351406d27306931a261ec49af8814c5bd010f5ea54c23bf8b",
+  "validation_files": {
+    "base": "2d7ac716bc47c8e505d89e5d7b660944ee19b6f6abcf5004770e10d57fcf502f",
+    "full-0": "f7367816813c44caa054347786026fcc03f5b17d4a3e78bf661e8c1a4a113a6b",
+    "full-1": "e02a2cbad2f2cbe79b2aa1e91ec86da389be87beeac6ca107ae0ca844357e9a2",
+    "lora-0": "5f76421ae7609b6837726260a9e003cf62aa041811038e7a0890c201ed5c8553",
+    "lora-1": "cf126182ef651fbd125e5d2cfe52f599eba213fc83892231385c67ff210ac526"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "checkpoint": "0745e93b0d48a4c181c376a50b6641bbdca5a64031bace33c4214d0422ac3a71",
+  "elapsed_seconds": 21.893359249996138,
+  "lr": 0.0003,
+  "metrics": {
+    "articles": 4,
+    "contexts": 4,
+    "count": 4,
+    "em": 0.0,
+    "empty_outputs": 0,
+    "f1": 0.0,
+    "nll": 1.7910421522040116,
+    "perplexity": 5.995697641117854,
+    "slices": {
+      "answer_gt_3": {
+        "count": 2,
+        "em": 0.0,
+        "f1": 0.0,
+        "nll": 1.1260574261347454,
+        "perplexity": 3.0834756733941906,
+        "target_tokens": 12
+      },
+      "answer_le_3": {
+        "count": 2,
+        "em": 0.0,
+        "f1": 0.0,
+        "nll": 2.931015968322754,
+        "perplexity": 18.746666844543554,
+        "target_tokens": 7
+      },
+      "input_gt_192": {
+        "count": 3,
+        "em": 0.0,
+        "f1": 0.0,
+        "nll": 1.3714318911234538,
+        "perplexity": 3.9409897254740174,
+        "target_tokens": 15
+      },
+      "input_le_192": {
+        "count": 1,
+        "em": 0.0,
+        "f1": 0.0,
+        "nll": 3.3645806312561035,
+        "perplexity": 28.92136603854486,
+        "target_tokens": 4
+      }
+    },
+    "target_tokens": 19,
+    "terminations": {
+      "length": 4
+    }
+  },
+  "mode": "lora",
+  "records": [
+    {
+      "answers": [
+        "Howard Stern"
+      ],
+      "checkpoint": "0745e93b0d48a4c181c376a50b6641bbdca5a64031bace33c4214d0422ac3a71",
+      "context_id": "250ce15f8a20228721890b5916ca8a0202d42c57d85fb56a3d7fabc6f4f0ae14",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56d375b159d6e4140014645e",
+      "input_tokens": 151,
+      "nll_sum": 13.458322525024414,
+      "prediction": "On American Idol, the celebrity asked his fans to vote for Sanjaya",
+      "target_tokens": 4,
+      "termination": "length",
+      "title": "American_Idol",
+      "token_ids": [
+        3280,
+        1547,
+        13061,
+        308,
+        28,
+        260,
+        30046,
+        3413,
+        650,
+        12490,
+        288,
+        7507,
+        327,
+        4653,
+        90,
+        10675
+      ]
+    },
+    {
+      "answers": [
+        "2006"
+      ],
+      "checkpoint": "0745e93b0d48a4c181c376a50b6641bbdca5a64031bace33c4214d0422ac3a71",
+      "context_id": "cdc810906ba1aaac54dbe3743dfdf77aabc25e266ac82d67e7021a146dc14dd5",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572ea349cb0c0d14000f13ba",
+      "input_tokens": 193,
+      "nll_sum": 4.602734088897705,
+      "prediction": "Cypriot art is being formally promoted by the Nicosia Municipal Art Centre",
+      "target_tokens": 5,
+      "termination": "length",
+      "title": "Cyprus",
+      "token_ids": [
+        23601,
+        2602,
+        320,
+        984,
+        314,
+        1036,
+        15700,
+        13788,
+        411,
+        260,
+        11540,
+        395,
+        542,
+        35505,
+        3236,
+        8980
+      ]
+    },
+    {
+      "answers": [
+        "First Epistle to the Corinthians"
+      ],
+      "checkpoint": "0745e93b0d48a4c181c376a50b6641bbdca5a64031bace33c4214d0422ac3a71",
+      "context_id": "5280b42f4118e54e9f1e644c0ecddb1c7cdf952af970b0a1e7426d74ec00b952",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57277778dd62a815002e9d9c",
+      "input_tokens": 209,
+      "nll_sum": 8.909955024719238,
+      "prediction": "The passage states that Jesus was raised from the dead on the third day, and",
+      "target_tokens": 7,
+      "termination": "length",
+      "title": "Crucifixion_of_Jesus",
+      "token_ids": [
+        504,
+        7429,
+        2496,
+        338,
+        3886,
+        436,
+        5489,
+        429,
+        260,
+        3895,
+        335,
+        260,
+        3464,
+        1194,
+        28,
+        284
+      ]
+    },
+    {
+      "answers": [
+        "Prime Minister"
+      ],
+      "checkpoint": "0745e93b0d48a4c181c376a50b6641bbdca5a64031bace33c4214d0422ac3a71",
+      "context_id": "e2a6d7a43062e0fe2367c1ccfd73afa5213a8aceedc9c4e9a368e62505917739",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5726b98bf1498d1400e8e8f2",
+      "input_tokens": 248,
+      "nll_sum": 7.058789253234863,
+      "prediction": "The office held by Fiame Mata'afa Faumuina Mulin",
+      "target_tokens": 3,
+      "termination": "length",
+      "title": "Samoa",
+      "token_ids": [
+        504,
+        4608,
+        3408,
+        411,
+        46036,
+        513,
+        372,
+        706,
+        23,
+        33481,
+        11881,
+        382,
+        101,
+        1787,
+        372,
+        6625
+      ]
+    }
+  ],
+  "resources": {
+    "device": "cpu",
+    "generated_tokens": 64,
+    "generated_tokens_per_second": 12.112797493868056,
+    "generation_seconds": 5.283667957992293,
+    "load_seconds": 0.5158924160059541,
+    "memory": {
+      "process_peak_rss_bytes": 2206384128
+    },
+    "nll_seconds": 1.6255454170022858,
+    "total_parameters": 134975808,
+    "trainable": 0,
+    "warmup_seconds": 0.3999634159990819
+  },
+  "seed": 23,
+  "signature": "15882bade48155d67c17fc402e5c65852469b9b3e038bd25a4ecfa70e7a0bbd6",
+  "trial_id": "lora-0",
+  "worker_seconds": 19.461774124996737
+}

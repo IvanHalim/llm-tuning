@@ -1,0 +1,721 @@
+{
+  "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+  "elapsed_seconds": 49.624545665996266,
+  "lr": 0.0007258566382115488,
+  "metrics": {
+    "articles": 21,
+    "contexts": 24,
+    "count": 24,
+    "em": 20.833333333333332,
+    "empty_outputs": 0,
+    "f1": 26.977513227513228,
+    "nll": 1.9484518840199425,
+    "perplexity": 7.017814775380235,
+    "slices": {
+      "answer_gt_3": {
+        "count": 8,
+        "em": 25.0,
+        "f1": 31.52777777777778,
+        "nll": 0.995075558423996,
+        "perplexity": 2.704928713708955,
+        "target_tokens": 50
+      },
+      "answer_le_3": {
+        "count": 16,
+        "em": 18.75,
+        "f1": 24.702380952380953,
+        "nll": 2.815157634561712,
+        "perplexity": 16.695807409191413,
+        "target_tokens": 55
+      },
+      "input_gt_192": {
+        "count": 16,
+        "em": 25.0,
+        "f1": 30.049603174603174,
+        "nll": 1.2407363407313823,
+        "perplexity": 3.4581589107514628,
+        "target_tokens": 80
+      },
+      "input_le_192": {
+        "count": 8,
+        "em": 12.5,
+        "f1": 20.833333333333336,
+        "nll": 4.213141622543335,
+        "perplexity": 67.56848137991364,
+        "target_tokens": 25
+      }
+    },
+    "target_tokens": 105,
+    "terminations": {
+      "eos": 18,
+      "length": 6
+    }
+  },
+  "mode": "lora",
+  "rank": 4,
+  "records": [
+    {
+      "answers": [
+        "Howard Stern"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "250ce15f8a20228721890b5916ca8a0202d42c57d85fb56a3d7fabc6f4f0ae14",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56d375b159d6e4140014645e",
+      "input_tokens": 151,
+      "nll_sum": 7.144124507904053,
+      "prediction": "American Idol",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "American_Idol",
+      "token_ids": [
+        7441,
+        13061,
+        308,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "2006"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "cdc810906ba1aaac54dbe3743dfdf77aabc25e266ac82d67e7021a146dc14dd5",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572ea349cb0c0d14000f13ba",
+      "input_tokens": 193,
+      "nll_sum": 0.7000790238380432,
+      "prediction": "2006",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Cyprus",
+      "token_ids": [
+        34,
+        32,
+        32,
+        38,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "First Epistle to the Corinthians"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "5280b42f4118e54e9f1e644c0ecddb1c7cdf952af970b0a1e7426d74ec00b952",
+      "em": 0.0,
+      "f1": 22.22222222222222,
+      "id": "57277778dd62a815002e9d9c",
+      "input_tokens": 209,
+      "nll_sum": 5.885861873626709,
+      "prediction": "The Epistle details the raising of Jesus",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Crucifixion_of_Jesus",
+      "token_ids": [
+        504,
+        8561,
+        15547,
+        3841,
+        260,
+        8867,
+        282,
+        3886,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Prime Minister"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "e2a6d7a43062e0fe2367c1ccfd73afa5213a8aceedc9c4e9a368e62505917739",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5726b98bf1498d1400e8e8f2",
+      "input_tokens": 248,
+      "nll_sum": 1.7579903602600098,
+      "prediction": "Prime Minister",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Samoa",
+      "token_ids": [
+        46012,
+        9406,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "sailing yachts and catamarans"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "782b41135508306a2827db5acc820a4eb9b25a0438b617d454edb09da73f26bd",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57296fea6aef051400154ead",
+      "input_tokens": 233,
+      "nll_sum": 12.941668510437012,
+      "prediction": "\"The port of Palermo, founded by the Phoenicians over 2,",
+      "target_tokens": 11,
+      "termination": "length",
+      "title": "Palermo",
+      "token_ids": [
+        18,
+        504,
+        2399,
+        282,
+        4864,
+        44791,
+        28,
+        7498,
+        411,
+        260,
+        18957,
+        5074,
+        690,
+        216,
+        34,
+        28
+      ]
+    },
+    {
+      "answers": [
+        "16th"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "7fc87650470ed892cc1f989969fb26f305adc21a56cab094017ee28907d82089",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56e1189acd28a01900c675a2",
+      "input_tokens": 160,
+      "nll_sum": 10.771245956420898,
+      "prediction": "The Book of Concord was a central part of the Lutheran Church from the 1",
+      "target_tokens": 4,
+      "termination": "length",
+      "title": "Canon_law",
+      "token_ids": [
+        504,
+        6226,
+        282,
+        28795,
+        436,
+        253,
+        3466,
+        599,
+        282,
+        260,
+        31123,
+        4222,
+        429,
+        260,
+        216,
+        33
+      ]
+    },
+    {
+      "answers": [
+        "DARPA)"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "87f0d5938d7a085e59de62d808b63475e74e18ddafe647e9e11f7e35d50d6bd8",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56fe00e019033b140034ce2d",
+      "input_tokens": 128,
+      "nll_sum": 12.57041072845459,
+      "prediction": "DARPA",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Computer",
+      "token_ids": [
+        38225,
+        4442,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Other, Control"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "85300dd61949819e42793a88af3df9fa4b7ecf9a58cedc3a1f2fb598faf86b6c",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5727dfedff5b5019007d9742",
+      "input_tokens": 198,
+      "nll_sum": 5.231596946716309,
+      "prediction": "\"Character\"",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Unicode",
+      "token_ids": [
+        18,
+        27929,
+        18,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "blow-flies"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "ea44b497b351a319ada8701d0e43d119d0aa2a55399ab2d0ea2d670a6d5e01ec",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5728aa3d2ca10214002da575",
+      "input_tokens": 223,
+      "nll_sum": 5.252318382263184,
+      "prediction": "Silkworms",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Insect",
+      "token_ids": [
+        67,
+        18432,
+        18456,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Plaza Zabala"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "04ada9b4b345b745c1ac677bb8c748e9e6f77c8f055a08aca793e38fcbdece21",
+      "em": 0.0,
+      "f1": 16.666666666666668,
+      "id": "5725ce3c89a1e219009abf05",
+      "input_tokens": 237,
+      "nll_sum": 3.9735939502716064,
+      "prediction": "The equestrian statue of Bruno Mauricio de Zabala is located in",
+      "target_tokens": 6,
+      "termination": "length",
+      "title": "Montevideo",
+      "token_ids": [
+        504,
+        1220,
+        39311,
+        15311,
+        282,
+        40962,
+        22278,
+        286,
+        1119,
+        367,
+        1777,
+        369,
+        6710,
+        314,
+        3807,
+        281
+      ]
+    },
+    {
+      "answers": [
+        "white"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "6f0bec190e5cd4d78447d77ecc4b1388642485b74ba162b36135d604abeab351",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57070fe090286e26004fc879",
+      "input_tokens": 179,
+      "nll_sum": 3.232478380203247,
+      "prediction": "\"whitening of one's social status\"",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "Black_people",
+      "token_ids": [
+        18,
+        2499,
+        269,
+        1994,
+        282,
+        582,
+        506,
+        1329,
+        3559,
+        18,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "5 to 7"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "92893463e437a16c0a99c0a93c5f6661fabd23a8cef64376c7f231bca8e8571f",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5726bc4d5951b619008f7c6f",
+      "input_tokens": 204,
+      "nll_sum": 14.223671913146973,
+      "prediction": "1",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Hokkien",
+      "token_ids": [
+        33,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "a radio set"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "ee34dc9d937ba6d7d49f96c47a4d1d96558b3a9a6c998b64f82b34ad4c0204e2",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57302051947a6a140053d14c",
+      "input_tokens": 204,
+      "nll_sum": 7.164820194244385,
+      "prediction": "The Austrian engineer who invented the printed circuit was Paul Eisler",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Printed_circuit_board",
+      "token_ids": [
+        504,
+        19600,
+        10776,
+        617,
+        11396,
+        260,
+        8057,
+        6926,
+        436,
+        5455,
+        26026,
+        2347,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "the Department of External Affairs"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "4595f7fe32aef411515d3b242a7e4ec3b5584ae0c8d0f3089205704136caf17a",
+      "em": 0.0,
+      "f1": 13.333333333333334,
+      "id": "5726b1c05951b619008f7ac5",
+      "input_tokens": 230,
+      "nll_sum": 2.8889811038970947,
+      "prediction": "The official organization responsible for Samoa during most of the 20th century was",
+      "target_tokens": 6,
+      "termination": "length",
+      "title": "Samoa",
+      "token_ids": [
+        504,
+        5326,
+        3904,
+        3358,
+        327,
+        42955,
+        981,
+        768,
+        282,
+        260,
+        216,
+        34,
+        32,
+        373,
+        2070,
+        436
+      ]
+    },
+    {
+      "answers": [
+        "Absolute"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "8378068c3e971b0a1c21bf8aea37ead2d95b2b4cd38e142624e8e73e38eed0a0",
+      "em": 0.0,
+      "f1": 66.66666666666667,
+      "id": "572b749abe1ee31400cb83ad",
+      "input_tokens": 186,
+      "nll_sum": 22.565771102905273,
+      "prediction": "absolute idealist",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Idealism",
+      "token_ids": [
+        31560,
+        5382,
+        363,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Suebi"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "2a9a8f6d2ea866453d4d5a3e422229de1ba0c2d1f66c20d70006173b2c94fa21",
+      "em": 0.0,
+      "f1": 28.571428571428573,
+      "id": "5727b0de4b864d1900163a83",
+      "input_tokens": 280,
+      "nll_sum": 3.9702343940734863,
+      "prediction": "The Romans subsequently made a treaty with the Suebi.",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Galicia_(Spain)",
+      "token_ids": [
+        504,
+        12990,
+        11828,
+        1135,
+        253,
+        12175,
+        351,
+        260,
+        34494,
+        5198,
+        30,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "24 yards"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "c3f4039f8a6da7fda17b71cd26adf2bd80e01011ce1c10bbee81f7984b2d7715",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572e87afdfa6aa1500f8d0c3",
+      "input_tokens": 238,
+      "nll_sum": 7.316481113433838,
+      "prediction": "The official places the ball at the line of scrimmage.",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Canadian_football",
+      "token_ids": [
+        504,
+        5326,
+        3373,
+        260,
+        4405,
+        418,
+        260,
+        1761,
+        282,
+        806,
+        2806,
+        93,
+        473,
+        30,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "1824"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "99fd006e11b31cdc3589414f875fbcb9f452fef6e99dab1687e90077b022b893",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56de5e5b4396321400ee285d",
+      "input_tokens": 256,
+      "nll_sum": 1.7683466672897339,
+      "prediction": "1824",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Institute_of_technology",
+      "token_ids": [
+        33,
+        40,
+        34,
+        36,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "13 million"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "d540f091169c7e36320c6861322309283a29c570903df56bb00f2b0438c1ba04",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5732afd2328d981900602008",
+      "input_tokens": 218,
+      "nll_sum": 6.178537845611572,
+      "prediction": "\"13 million\"",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Financial_crisis_of_2007%E2%80%9308",
+      "token_ids": [
+        18,
+        33,
+        35,
+        2215,
+        18,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "German"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "55d629a49d05c8e8cf9443e23894dc51a7b56a0dfacaaaed43ae877695cf21ca",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572b6a2734ae481900deadef",
+      "input_tokens": 179,
+      "nll_sum": 6.768161773681641,
+      "prediction": "\"Hindi\"",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "Idealism",
+      "token_ids": [
+        18,
+        56,
+        526,
+        89,
+        18,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "start-up businesses"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "50230decce62f9b882225fd5133bc87993a71eb660b31383152ad0578ee4d817",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "571a076110f8ca1400304ee1",
+      "input_tokens": 283,
+      "nll_sum": 7.371574878692627,
+      "prediction": "\"clean technology\"",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Seattle",
+      "token_ids": [
+        18,
+        12777,
+        1835,
+        18,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "enrich"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "fa9da99e0c8ea79cc183ff71b7a48f4424b4749348d964219bf40b074cd41e46",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57325d03b9d445190005eaab",
+      "input_tokens": 178,
+      "nll_sum": 23.01619529724121,
+      "prediction": "John Milton did for world literature by writing the first English-language novel, \"",
+      "target_tokens": 3,
+      "termination": "length",
+      "title": "Protestantism",
+      "token_ids": [
+        9682,
+        28264,
+        1250,
+        327,
+        905,
+        3657,
+        411,
+        2385,
+        260,
+        808,
+        2321,
+        29,
+        14120,
+        3562,
+        28,
+        476
+      ]
+    },
+    {
+      "answers": [
+        "inversely"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "acec9caee35e2671ec94653c77e22667715a149a1e92c2754c08c384f5d381c9",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "573335cbd058e614000b5782",
+      "input_tokens": 178,
+      "nll_sum": 19.26015281677246,
+      "prediction": "The Fed raised the Fed funds rate significantly between July 2004 and",
+      "target_tokens": 3,
+      "termination": "length",
+      "title": "Financial_crisis_of_2007%E2%80%9308",
+      "token_ids": [
+        504,
+        11412,
+        5489,
+        260,
+        11412,
+        6997,
+        2421,
+        3571,
+        826,
+        4185,
+        216,
+        34,
+        32,
+        32,
+        36,
+        284
+      ]
+    },
+    {
+      "answers": [
+        "movie posters"
+      ],
+      "checkpoint": "d04ccf1cc805ffb4e09f3b70cf6b7ca979c83f36161df559c92c5eb3eb7c3de3",
+      "context_id": "85198725d160509bc164fd282489fa61383b0194d6cdaea0b1f11f37ad183b59",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5726e27e708984140094d4be",
+      "input_tokens": 233,
+      "nll_sum": 12.633150100708008,
+      "prediction": "bopomofo",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Chinese_characters",
+      "token_ids": [
+        82,
+        371,
+        300,
+        1714,
+        95,
+        2
+      ]
+    }
+  ],
+  "resources": {
+    "device": "cpu",
+    "generated_tokens": 213,
+    "generated_tokens_per_second": 14.994998102645122,
+    "generation_seconds": 14.204736708998098,
+    "load_seconds": 0.30324258300242946,
+    "memory": {
+      "process_peak_rss_bytes": 2414870528
+    },
+    "nll_seconds": 7.653644332996919,
+    "total_parameters": 134745408,
+    "trainable": 0,
+    "warmup_seconds": 0.2662165840010857
+  },
+  "seed": 23,
+  "signature": "cf27895ef86928ab4453606cb0d4781536ac5c36b33e7c5c2aaba6e83c6b0034",
+  "trial_id": "shared-0",
+  "worker_seconds": 47.7502333750017
+}

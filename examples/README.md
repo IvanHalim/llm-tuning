@@ -1,9 +1,12 @@
 # Measured evidence
 
-The JSON, figures and reports here come from real runs on the bundled data. Reproduce them from the project root with the commands in the validation record. [Validation record](../VALIDATION.md)
+The original synthetic experiments are retained alongside the external pretrained study. SQuAD 1.1 derivatives in the QA evidence are attributed to Rajpurkar, Zhang, Lopyrev and Liang and Wikipedia contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We filtered and grouped IDs, retained reference answers and added model continuations, scores and timings. [Source, changes and terms](../docs/qa_data.md) Reproduce them from the project root with the commands in the validation record. [Validation record](../VALIDATION.md)
 
 | Path | Contents |
 | --- | --- |
+| `qa/` | Measured SmolLM2 pilot, CPU/MPS batch checks, frozen IDs and sources, six training histories, raw validation and final generations, selected checkpoint hashes, replay checks and aggregate results |
+| `qa-quick/` | Two-update real-checkpoint workflow smoke, with overlapping public questions |
+| `qa-search/` | Short LoRA trials with shared startup, subsequent random and TPE proposals and complete validation predictions |
 | `baseline.json` | Original revision, cross-stage overlap, reproduction of the old experiments and baseline test failure |
 | `01-bayes/` | Synthetic GP observations, acquisition and kernel plots |
 | `02-search/` | Eight native-budget policies with full event, CSV and HTML histories |
