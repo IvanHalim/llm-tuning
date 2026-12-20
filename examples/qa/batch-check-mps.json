@@ -1,0 +1,46 @@
+{
+  "batch_size": 8,
+  "decoding": "greedy",
+  "detail": "HF generate fails during special token preparation on macOS 13.4 before answering. eval_device=cpu is supported.",
+  "device": "mps",
+  "error": "RuntimeError: isin_Tensor_Tensor_out only works on floating types on MPS for pre MacOS_14_0. Received dtype: Long",
+  "exact_match": null,
+  "ids": [
+    "570a78f94103511400d5974c",
+    "5728b4714b864d1900164c70",
+    "57268a5d708984140094c959",
+    "572788e25951b619008f8caf",
+    "56e7462d37bdd419002c3e0c",
+    "570624f252bb8914006898fa",
+    "570d65c3fed7b91900d45fc9",
+    "5725c1b9ec44d21400f3d4e1"
+  ],
+  "max_new_tokens": 16,
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "num_threads": 4,
+  "precision": "float32",
+  "prefix_lengths": [
+    194,
+    215,
+    245,
+    250,
+    265,
+    186,
+    237,
+    223
+  ],
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "seed": 23,
+  "separate_diagnostics": {
+    "custom_eos_cached": "Explicit EOS equality with cache triggered MPS mps_matmul incompatible dimensions, LLVM ERROR: Failed to infer result type(s).",
+    "custom_eos_uncached": "Explicit EOS equality stopping criterion and use_cache=False, a separate exploratory check on the same training inputs only.",
+    "included_in_engine": false,
+    "uncached_results": {
+      "batched_continuations_sha256": "a84fc2c7d015775059192a8a6b51ab904b81f720764cd327e1709c1cbb037426",
+      "exact_match": true,
+      "single_continuations_sha256": "a84fc2c7d015775059192a8a6b51ab904b81f720764cd327e1709c1cbb037426"
+    }
+  },
+  "source": "first train rows only (pilot preparation order)",
+  "status": "failed"
+}

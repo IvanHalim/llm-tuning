@@ -65,12 +65,18 @@ def main():
     parser.add_argument("--output-root", type=Path, help="Fresh experiment directory; defaults to a new run")
     parser.add_argument("--engine", choices=["jupyter", "inprocess"], default="jupyter",
                         help="Use inprocess on hosts that prohibit kernel socket connections")
+    parser.add_argument("--only", nargs="+", help="Two-digit lesson numbers, e.g. --only 08 09")
     parser.add_argument("--_worker", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     if args._worker:
         inprocess_worker(args._worker)
         return
     root = Path(__file__).resolve().parents[1]
+    notebooks = sorted((root / "notebooks").glob("*.ipynb"))
+    if args.only:
+        notebooks = [p for p in notebooks if p.name[:2] in args.only]
+        if {p.name[:2] for p in notebooks} != set(args.only):
+            parser.error("Unknown notebook number")
     run_parent = root / "notebook_output"
     run_parent.mkdir(exist_ok=True)
     output = args.output_root.resolve() if args.output_root else Path(tempfile.mkdtemp(prefix="validation-", dir=run_parent))
@@ -86,7 +92,7 @@ def main():
         previous = os.environ.get("JUPYTER_PATH", "")
         os.environ["JUPYTER_PATH"] = directory + (os.pathsep + previous if previous else "")
         try:
-            for notebook in sorted((root / "notebooks").glob("*.ipynb")):
+            for notebook in notebooks:
                 start = time.perf_counter()
                 nb = clean_notebook(notebook)
                 if args.engine == "inprocess":

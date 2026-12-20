@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — pretrained adaptation and generated answers
+
+- Added an opt-in, hash-pinned SmolLM2-135M-Instruct and SQuAD 1.1 workflow with grouped splits, complete-passage chat supervision and an explicit final assessment.
+- Measured full tuning and PEFT LoRA with token-normalized updates, validation F1, exact match, weighted NLL, device-specific costs and fresh-process replay. Added separate bounded random and teaching TPE search.
+- Added two offline lessons, compact answer artifacts, a rescoring command, source and protocol cards and checkpoint recovery tests.
+- Preserved legacy NLL studies and the reviewed v0.3.0 signatures. Downloaded model and corpus files remain local.
+
 ## 0.3.0 — cross-stage evaluation and paired experiments
 
 - Preserved every instruction split and aligned the report corpus to its semantic groups. Verified base provenance for bundled adaptation and added greedy action accuracy.

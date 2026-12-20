@@ -1,0 +1,421 @@
+{
+  "core_wheel": {
+    "hf_optional_packages_installed": false,
+    "primary_replay": "exact",
+    "quick_replay": "exact",
+    "target_tokens": 222000,
+    "tiny_best_nll": 1.4232847206072758,
+    "trials": 8,
+    "updates": 480,
+    "version": "0.4.0"
+  },
+  "hardware": {
+    "cpu": "FP32 primary, smoke, optional search, all final evaluations",
+    "cuda": "unavailable",
+    "mps": "training pilot complete, cached generation failed; see batch-check-mps.json"
+  },
+  "machine": "Apple M1, 16 GiB, macOS 13.4",
+  "notebooks": [
+    {
+      "code_cells": 9,
+      "engine": "inprocess",
+      "notebook": "01_bayesian_optimization.ipynb",
+      "plots": 6,
+      "seconds": 11.784248375013703,
+      "status": "passed"
+    },
+    {
+      "code_cells": 9,
+      "engine": "inprocess",
+      "notebook": "02_training_and_search.ipynb",
+      "plots": 3,
+      "seconds": 117.96529454199481,
+      "status": "passed"
+    },
+    {
+      "code_cells": 10,
+      "engine": "inprocess",
+      "notebook": "03_finetuning_and_lora.ipynb",
+      "plots": 1,
+      "seconds": 38.39616966599715,
+      "status": "passed"
+    },
+    {
+      "code_cells": 7,
+      "engine": "inprocess",
+      "notebook": "04_decoding_and_performance.ipynb",
+      "plots": 1,
+      "seconds": 13.501805374995456,
+      "status": "passed"
+    },
+    {
+      "code_cells": 19,
+      "engine": "inprocess",
+      "notebook": "05_optimizers_from_scratch.ipynb",
+      "plots": 4,
+      "seconds": 8.233035999990534,
+      "status": "passed"
+    },
+    {
+      "code_cells": 20,
+      "engine": "inprocess",
+      "notebook": "06_tpe_from_scratch.ipynb",
+      "plots": 7,
+      "seconds": 13.731391749999602,
+      "status": "passed"
+    },
+    {
+      "code_cells": 11,
+      "engine": "inprocess",
+      "notebook": "07_resource_allocation.ipynb",
+      "plots": 2,
+      "seconds": 7.700304957994376,
+      "status": "passed"
+    },
+    {
+      "code_cells": 7,
+      "engine": "inprocess",
+      "notebook": "08_supervised_update.ipynb",
+      "plots": 1,
+      "seconds": 8.346091042010812,
+      "status": "passed"
+    },
+    {
+      "code_cells": 13,
+      "engine": "inprocess",
+      "notebook": "09_qa_quality_and_cost.ipynb",
+      "plots": 2,
+      "seconds": 2.571663084003376,
+      "status": "passed"
+    }
+  ],
+  "qa": {
+    "examples": 768,
+    "final": {
+      "calls": 5,
+      "generated_tokens": 2518,
+      "generation_seconds": 193.19625566598552,
+      "load_seconds": 4.5907515000144485,
+      "nll_seconds": 104.23812925000675,
+      "questions": 320,
+      "warmup_seconds": 1.9006418340286473,
+      "worker_seconds": 317.461381000001
+    },
+    "input_slots": 188672,
+    "input_tokens": 169548,
+    "load_seconds": 11.80104741701507,
+    "replay": {
+      "calls": 4,
+      "generated_tokens": 761,
+      "generation_seconds": 72.23926820902852,
+      "load_seconds": 3.3137157909950474,
+      "nll_seconds": 45.45197820798785,
+      "questions": 160,
+      "warmup_seconds": 1.3785952900070697,
+      "worker_seconds": 133.1808715829975
+    },
+    "serialization_seconds": 3.6469878739881096,
+    "target_tokens": 4752,
+    "train_seconds": 372.97665861897985,
+    "unique_fits": 6,
+    "updates": 192,
+    "validation": {
+      "calls": 7,
+      "elapsed_including_subprocess_seconds": 560.2979940409714,
+      "generated_tokens": 1715,
+      "generation_seconds": 94.07620849802333,
+      "load_seconds": 2.340239877026761,
+      "nll_seconds": 58.1305568759999,
+      "questions": 280,
+      "warmup_seconds": 2.2423611670092214,
+      "worker_seconds": 551.7670137929817
+    },
+    "warmup_seconds": 0.8499083329807036
+  },
+  "qa-quick": {
+    "examples": 32,
+    "final": {
+      "calls": 3,
+      "generated_tokens": 204,
+      "generation_seconds": 10.672890874004224,
+      "load_seconds": 2.169514542008983,
+      "nll_seconds": 4.725692041989532,
+      "questions": 18,
+      "warmup_seconds": 0.9587889169924892,
+      "worker_seconds": 26.089463459007675
+    },
+    "input_slots": 7816,
+    "input_tokens": 7392,
+    "load_seconds": 13.542194581983495,
+    "replay": {
+      "calls": 2,
+      "generated_tokens": 61,
+      "generation_seconds": 4.80563112499658,
+      "load_seconds": 1.5583530830044765,
+      "nll_seconds": 3.5362219999951776,
+      "questions": 8,
+      "warmup_seconds": 0.4750791249971371,
+      "worker_seconds": 15.947080790996552
+    },
+    "serialization_seconds": 3.3287514590047067,
+    "target_tokens": 164,
+    "train_seconds": 28.892634874006035,
+    "unique_fits": 4,
+    "updates": 8,
+    "validation": {
+      "calls": 5,
+      "elapsed_including_subprocess_seconds": 92.92781712500437,
+      "generated_tokens": 239,
+      "generation_seconds": 18.02386624898645,
+      "load_seconds": 1.8041482480039122,
+      "nll_seconds": 6.091898123006104,
+      "questions": 20,
+      "warmup_seconds": 1.5966366239881609,
+      "worker_seconds": 81.78418470900215
+    },
+    "warmup_seconds": 1.3435440409666626
+  },
+  "qa-search": {
+    "examples": 256,
+    "input_slots": 65216,
+    "input_tokens": 59488,
+    "load_seconds": 27.03341099798854,
+    "serialization_seconds": 0.7831314159702742,
+    "target_tokens": 1440,
+    "train_seconds": 197.1053221240145,
+    "unique_fits": 8,
+    "updates": 64,
+    "validation": {
+      "calls": 8,
+      "elapsed_including_subprocess_seconds": 423.0338314149849,
+      "generated_tokens": 1850,
+      "generation_seconds": 111.83549075102201,
+      "load_seconds": 3.649807499983581,
+      "nll_seconds": 56.091559416017844,
+      "questions": 192,
+      "warmup_seconds": 2.202093544008676,
+      "worker_seconds": 406.2628067910118
+    },
+    "warmup_seconds": 3.038941040984355
+  },
+  "tests": {
+    "baseline": 106,
+    "passed": 163,
+    "pip_check": "passed",
+    "ruff": "passed",
+    "skipped": 0
+  },
+  "timing_note": "Training worker time is included in validation worker time. Replays and final workers are separate. Search has four shared starts. CPU workflows overlapped.",
+  "upstream_parity": {
+    "cross_product": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 169
+    },
+    "examples/qa-quick/final/base.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 3.552713678800501e-15
+      },
+      "count": 6
+    },
+    "examples/qa-quick/final/full.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 6
+    },
+    "examples/qa-quick/final/lora.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 3.552713678800501e-15
+      },
+      "count": 6
+    },
+    "examples/qa-quick/validation/base.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 4
+    },
+    "examples/qa-quick/validation/full-0.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 1.7763568394002505e-15
+      },
+      "count": 4
+    },
+    "examples/qa-quick/validation/full-1.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 4
+    },
+    "examples/qa-quick/validation/lora-0.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 4
+    },
+    "examples/qa-quick/validation/lora-1.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 8.881784197001252e-16
+      },
+      "count": 4
+    },
+    "examples/qa-search/validation/adaptive-4.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 7.105427357601002e-15
+      },
+      "count": 24
+    },
+    "examples/qa-search/validation/adaptive-5.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 7.105427357601002e-15
+      },
+      "count": 24
+    },
+    "examples/qa-search/validation/random-4.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 24
+    },
+    "examples/qa-search/validation/random-5.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 7.105427357601002e-15
+      },
+      "count": 24
+    },
+    "examples/qa-search/validation/shared-0.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 24
+    },
+    "examples/qa-search/validation/shared-1.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 24
+    },
+    "examples/qa-search/validation/shared-2.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 1.7763568394002505e-15
+      },
+      "count": 24
+    },
+    "examples/qa-search/validation/shared-3.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 7.105427357601002e-15
+      },
+      "count": 24
+    },
+    "examples/qa/final/base.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 3.552713678800501e-15
+      },
+      "count": 64
+    },
+    "examples/qa/final/full-101.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 1.4210854715202004e-14
+      },
+      "count": 64
+    },
+    "examples/qa/final/full.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 7.105427357601002e-15
+      },
+      "count": 64
+    },
+    "examples/qa/final/lora-101.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 64
+    },
+    "examples/qa/final/lora.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 7.105427357601002e-15
+      },
+      "count": 64
+    },
+    "examples/qa/validation/base.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 40
+    },
+    "examples/qa/validation/full-0.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 40
+    },
+    "examples/qa/validation/full-1.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 40
+    },
+    "examples/qa/validation/full-101.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 40
+    },
+    "examples/qa/validation/lora-0.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 7.105427357601002e-15
+      },
+      "count": 40
+    },
+    "examples/qa/validation/lora-1.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 40
+    },
+    "examples/qa/validation/lora-101.json": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 0.0
+      },
+      "count": 40
+    },
+    "multiple_references": {
+      "absolute_errors": {
+        "em": 0.0,
+        "f1": 1.4210854715202004e-14
+      },
+      "count": 13
+    }
+  }
+}

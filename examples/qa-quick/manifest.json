@@ -1,0 +1,228 @@
+{
+  "audit": {
+    "final": {
+      "articles": 5,
+      "contexts": 6,
+      "excluded": {
+        "duplicate_pair": 39,
+        "input_too_long": 5,
+        "near_context": 14,
+        "no_target": 0,
+        "outside_budget": 10506
+      },
+      "ids_sha256": "1a127b19c64e2ccac07a9fcd92d24e4a82383263944483ac5d97c78a39741b8c",
+      "overlap_with_earlier_pools": {
+        "contexts": 0,
+        "near_contexts": 3,
+        "question_context_pairs": 0,
+        "titles": 0
+      },
+      "retained": 6,
+      "source_contexts": 2067,
+      "source_questions": 10570,
+      "source_titles": 48,
+      "split_sha256": "debb6c588791f4b5e3bdc8bda608567fa815dc6b845680098d70ffa1ca7afebc"
+    },
+    "train": {
+      "articles": 7,
+      "contexts": 8,
+      "excluded": {
+        "duplicate_pair": 149,
+        "no_target": 0,
+        "outside_budget": 70047
+      },
+      "ids_sha256": "d2e3c5747fc8e7b6e43c3ef599c2cc9aabf68d2338bb89e782d1a2ecd6b4b7a9",
+      "overlap_with_earlier_pools": {
+        "contexts": 0,
+        "near_contexts": 0,
+        "question_context_pairs": 0,
+        "titles": 0
+      },
+      "retained": 8,
+      "source_contexts": 15031,
+      "source_questions": 70204,
+      "source_titles": 354,
+      "split_sha256": "0fb489058aab9cba48e0a54739f958dac03839776a29d269303b9084730b0eec"
+    },
+    "validation": {
+      "articles": 4,
+      "contexts": 4,
+      "excluded": {
+        "duplicate_pair": 44,
+        "near_context": 19,
+        "no_target": 0,
+        "outside_budget": 17328
+      },
+      "ids_sha256": "cceabf6134ad98af8df4aae12958933bd2b33af2a1f04f132060e539e07a47bb",
+      "overlap_with_earlier_pools": {
+        "contexts": 0,
+        "near_contexts": 4,
+        "question_context_pairs": 0,
+        "titles": 0
+      },
+      "retained": 4,
+      "source_contexts": 3860,
+      "source_questions": 17395,
+      "source_titles": 88,
+      "split_sha256": "234840f6db2fc97cc032daa33274066b7a5e64864fd05d988a8197759f734779"
+    }
+  },
+  "config": {
+    "accumulation": 2,
+    "alpha": 16,
+    "checkpoint_every": 1,
+    "clip": 1.0,
+    "confirmation_seeds": [],
+    "context_limit": 320,
+    "device": "cpu",
+    "dropout": 0.0,
+    "eval_batch": 4,
+    "final_size": 6,
+    "full_rates": [
+      1e-05,
+      3e-05
+    ],
+    "lora_rates": [
+      0.0003,
+      0.001
+    ],
+    "max_new_tokens": 16,
+    "micro_batch": 2,
+    "objective": "maximize_validation_f1",
+    "precision": "float32",
+    "rank": 8,
+    "seed": 23,
+    "split_seed": 1804,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "threads": 4,
+    "train_size": 8,
+    "updates": 2,
+    "validation_size": 4,
+    "weight_decay": 0.01
+  },
+  "eos": 2,
+  "final_split": "project-held-out subset of public SQuAD 1.1 development data",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 16,
+    "num_beams": 1,
+    "padding_side": "left",
+    "use_cache": true
+  },
+  "ids": {
+    "final": [
+      "56e0d9e0231d4119001ac43c",
+      "56e775ec00c9c71400d77160",
+      "572909ebaf94a219006a9fc7",
+      "572f6a0ba23a5019007fc5eb",
+      "57097141200fba1400367ffa",
+      "56dfa3394a1a83140091ebfc"
+    ],
+    "train": [
+      "570a78f94103511400d5974c",
+      "5728b4714b864d1900164c70",
+      "57268a5d708984140094c959",
+      "572788e25951b619008f8caf",
+      "56e7462d37bdd419002c3e0c",
+      "570624f252bb8914006898fa",
+      "570d65c3fed7b91900d45fc9",
+      "5725c1b9ec44d21400f3d4e1"
+    ],
+    "validation": [
+      "56d375b159d6e4140014645e",
+      "572ea349cb0c0d14000f13ba",
+      "57277778dd62a815002e9d9c",
+      "5726b98bf1498d1400e8e8f2"
+    ]
+  },
+  "implementation": {
+    "files": {
+      "data.py": "a377951a8c190c5daa581a75ec9fb479525e76ec052f01a295cbd03744d308d4",
+      "qa_data.py": "10b239c9cab2072fe668817540d33e9eb41e96c6d80e61a4029cf921deef4aa1",
+      "qa_engine.py": "123fb70ff4abeec1935558bd3fc5fabdbb2189828dda4fc5762ad1fa91e06e50",
+      "qa_metrics.py": "2350452e3324c42cec1fb7db08c0962ef3f5d4a15d66ef42e63b2f43bf6ee01f",
+      "qa_protocol.py": "aedd8f89003ebd7399dc518a59f6aaaade316bafadf82978248d4d4ac986e3b1",
+      "qa_search.py": "38991bf707580f5796bf0fd00d7ee92bbf53d3898b6094d3ec92e0d3f1ba6f07",
+      "qa_source.py": "e03ea777dc66fa14ecafe44c9dfe9a5e044a90e8b19a11656ab400d233809b3c",
+      "qa_study.py": "ec0e3f214e9703bd03f30f2d3af60d9dd265be1429c6c99e63f8ee643d02b30c",
+      "qa_worker.py": "96ec80898a5fc42ae5de29aa8a544728ec5711fcfa313f5c3c8403ba48015ce0",
+      "space.py": "2b118fbb8a50c32044ee2aaa12e803ff6c52e6e90909356e471dc718d5f25f6d",
+      "tpe.py": "2d338e848b3df763e21d64a3893709926b4f939b90cdb075e6c07132e2e6b50c",
+      "utils.py": "dc9307a7ae09df29c5548270d553e24e4d74b2a332f6f7466659d2f75f92c63b"
+    },
+    "platform": "macOS-13.4-arm64-arm-64bit",
+    "python": "3.12.16",
+    "version": "0.4.0",
+    "versions": {
+      "accelerate": "1.16.0",
+      "numpy": "2.5.5",
+      "peft": "0.22.0",
+      "scipy": "1.18.1",
+      "tokenizers": "0.22.2",
+      "torch": "2.6.0",
+      "transformers": "4.57.6"
+    }
+  },
+  "mask": "squad11/chat-prefix-through-eot-v1",
+  "optimizer": "AdamW constant LR, (0.9,0.999), eps=1e-8, decay ndim>=2, norm clip",
+  "pad": 2,
+  "prompt": "Passage:\n{context}\n\nQuestion: {question}\nAnswer with a short phrase copied from the passage. Give only the answer.",
+  "reference": "first through EOT for NLL, maximum over all references for EM and F1",
+  "selection": [
+    "max validation F1",
+    "max EM",
+    "min response NLL",
+    "min trial ID"
+  ],
+  "signature": "15882bade48155d67c17fc402e5c65852469b9b3e038bd25a4ecfa70e7a0bbd6",
+  "sources": {
+    "dataset": "SQuAD 1.1, Rajpurkar, Zhang, Lopyrev & Liang (2016)",
+    "dataset_license": "CC-BY-SA-4.0",
+    "files": {
+      "dev-v1.1.json": {
+        "sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+        "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json"
+      },
+      "model/README.md": {
+        "sha256": "4f97533ad95b1b2fea15fbc075c01b94578ebdd7c8138888fa43fa3abd530dc4",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md"
+      },
+      "model/config.json": {
+        "sha256": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/config.json"
+      },
+      "model/generation_config.json": {
+        "sha256": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/generation_config.json"
+      },
+      "model/model.safetensors": {
+        "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/model.safetensors"
+      },
+      "model/special_tokens_map.json": {
+        "sha256": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/special_tokens_map.json"
+      },
+      "model/tokenizer.json": {
+        "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer.json"
+      },
+      "model/tokenizer_config.json": {
+        "sha256": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+        "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer_config.json"
+      },
+      "train-v1.1.json": {
+        "sha256": "3527663986b8295af4f7fcdff1ba1ff3f72d07d61a20f487cb238a6ef92fd955",
+        "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v1.1.json"
+      }
+    },
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "model_license": "Apache-2.0",
+    "retrieved_or_verified_utc": "2026-12-20",
+    "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+  },
+  "template": "{% for message in messages %}{% if loop.first and messages[0]['role'] != 'system' %}{{ '<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n' }}{% endif %}{{'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}"
+}

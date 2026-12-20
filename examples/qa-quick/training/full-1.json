@@ -1,0 +1,53 @@
+{
+  "checkpoint_bytes": 538091412,
+  "effective_batch": 4,
+  "examples": 8,
+  "files": {
+    "config.json": "2f679c28417584f0b3a2d79542dd7da73f27cf927889434afa6b1731a091ef8e",
+    "generation_config.json": "4371a906cb4fb6ff3fdc71124a5e3566d034c7d074e7783be28e515e8a0dc954",
+    "model.safetensors": "904c022e1c2c7d42011b9f16f5dc7337dae7bdf52d0f6d1a6901cbafb73514cc"
+  },
+  "history": [
+    {
+      "grad_norm": 53.62999725341797,
+      "input_slots": 1036,
+      "input_tokens": 968,
+      "nll": 1.743871542123648,
+      "target_tokens": 26,
+      "train_seconds": 4.739425417006714,
+      "update": 1
+    },
+    {
+      "grad_norm": 33.28166961669922,
+      "input_slots": 918,
+      "input_tokens": 880,
+      "nll": 1.6664988199869792,
+      "target_tokens": 15,
+      "train_seconds": 3.8374358340079198,
+      "update": 2
+    }
+  ],
+  "input_slots": 1954,
+  "input_tokens": 1848,
+  "input_tokens_per_second": 215.46343655511316,
+  "load_seconds": 3.3053490829915972,
+  "lora_modules": 0,
+  "lr": 3e-05,
+  "memory": {
+    "process_peak_rss_bytes": 3600678912
+  },
+  "mode": "full",
+  "recovery_bytes": 1614499720,
+  "resume_seconds": 0.0,
+  "resumed_at": 0,
+  "seed": 23,
+  "serialization_seconds": 1.5165262920054374,
+  "signature": "15882bade48155d67c17fc402e5c65852469b9b3e038bd25a4ecfa70e7a0bbd6",
+  "target_tokens": 41,
+  "total_parameters": 134515008,
+  "train_seconds": 8.576861251014634,
+  "trainable": 134515008,
+  "trial_id": "full-1",
+  "updates": 2,
+  "warmup_seconds": 0.49829745799070224
+}

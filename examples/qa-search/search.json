@@ -1,0 +1,171 @@
+{
+  "random": [
+    {
+      "cumulative_seconds": 49.62473387399223,
+      "cumulative_updates": 8,
+      "f1": 26.977513227513228,
+      "incumbent": 26.977513227513228,
+      "lr": 0.0007258566382115488,
+      "mode": "lora",
+      "phase": "shared",
+      "proposal_seconds": 0.00018820799596142024,
+      "rank": 4,
+      "seed": 23,
+      "trial_id": "shared-0"
+    },
+    {
+      "cumulative_seconds": 108.1432533319894,
+      "cumulative_updates": 16,
+      "f1": 18.76570189070189,
+      "incumbent": 26.977513227513228,
+      "lr": 0.0002600036280233977,
+      "mode": "lora",
+      "phase": "shared",
+      "proposal_seconds": 0.0003357499954290688,
+      "rank": 4,
+      "seed": 23,
+      "trial_id": "shared-1"
+    },
+    {
+      "cumulative_seconds": 168.15660503998515,
+      "cumulative_updates": 24,
+      "f1": 11.685282310282311,
+      "incumbent": 26.977513227513228,
+      "lr": 0.0001212908642258063,
+      "mode": "lora",
+      "phase": "shared",
+      "proposal_seconds": 0.00042012499761767685,
+      "rank": 4,
+      "seed": 23,
+      "trial_id": "shared-2"
+    },
+    {
+      "cumulative_seconds": 214.9410643309966,
+      "cumulative_updates": 32,
+      "f1": 32.63888888888889,
+      "incumbent": 32.63888888888889,
+      "lr": 0.0012707710666467478,
+      "mode": "lora",
+      "phase": "shared",
+      "proposal_seconds": 0.0003431250079302117,
+      "rank": 8,
+      "seed": 23,
+      "trial_id": "shared-3"
+    },
+    {
+      "cumulative_seconds": 275.6289045809972,
+      "cumulative_updates": 40,
+      "f1": 18.76570189070189,
+      "incumbent": 32.63888888888889,
+      "lr": 0.0001472946312375208,
+      "mode": "lora",
+      "phase": "random",
+      "proposal_seconds": 0.0003454169927863404,
+      "rank": 8,
+      "seed": 23,
+      "trial_id": "random-4"
+    },
+    {
+      "cumulative_seconds": 333.1648418729892,
+      "cumulative_updates": 48,
+      "f1": 21.774961149961147,
+      "incumbent": 32.63888888888889,
+      "lr": 0.00023317430341834243,
+      "mode": "lora",
+      "phase": "random",
+      "proposal_seconds": 0.0008574579987907782,
+      "rank": 8,
+      "seed": 23,
+      "trial_id": "random-5"
+    }
+  ],
+  "tpe": [
+    {
+      "cumulative_seconds": 49.62473387399223,
+      "cumulative_updates": 8,
+      "f1": 26.977513227513228,
+      "incumbent": 26.977513227513228,
+      "lr": 0.0007258566382115488,
+      "mode": "lora",
+      "phase": "shared",
+      "proposal_seconds": 0.00018820799596142024,
+      "rank": 4,
+      "seed": 23,
+      "trial_id": "shared-0"
+    },
+    {
+      "cumulative_seconds": 108.1432533319894,
+      "cumulative_updates": 16,
+      "f1": 18.76570189070189,
+      "incumbent": 26.977513227513228,
+      "lr": 0.0002600036280233977,
+      "mode": "lora",
+      "phase": "shared",
+      "proposal_seconds": 0.0003357499954290688,
+      "rank": 4,
+      "seed": 23,
+      "trial_id": "shared-1"
+    },
+    {
+      "cumulative_seconds": 168.15660503998515,
+      "cumulative_updates": 24,
+      "f1": 11.685282310282311,
+      "incumbent": 26.977513227513228,
+      "lr": 0.0001212908642258063,
+      "mode": "lora",
+      "phase": "shared",
+      "proposal_seconds": 0.00042012499761767685,
+      "rank": 4,
+      "seed": 23,
+      "trial_id": "shared-2"
+    },
+    {
+      "cumulative_seconds": 214.9410643309966,
+      "cumulative_updates": 32,
+      "f1": 32.63888888888889,
+      "incumbent": 32.63888888888889,
+      "lr": 0.0012707710666467478,
+      "mode": "lora",
+      "phase": "shared",
+      "proposal_seconds": 0.0003431250079302117,
+      "rank": 8,
+      "seed": 23,
+      "trial_id": "shared-3"
+    },
+    {
+      "cumulative_seconds": 264.68356799798494,
+      "cumulative_updates": 40,
+      "f1": 36.80555555555556,
+      "good_ids": [
+        "shared-3"
+      ],
+      "incumbent": 36.80555555555556,
+      "log_ratio": 2.3784975149984056,
+      "lr": 0.001603656448666157,
+      "mode": "lora",
+      "phase": "adaptive",
+      "proposal_seconds": 0.018642166993231513,
+      "rank": 8,
+      "seed": 23,
+      "trial_id": "adaptive-4"
+    },
+    {
+      "cumulative_seconds": 304.84809074796794,
+      "cumulative_updates": 48,
+      "f1": 36.80555555555556,
+      "good_ids": [
+        "adaptive-4",
+        "shared-3"
+      ],
+      "incumbent": 36.80555555555556,
+      "log_ratio": 3.451509578046432,
+      "lr": 0.0016627623635246845,
+      "mode": "lora",
+      "phase": "adaptive",
+      "proposal_seconds": 0.016904624993912876,
+      "rank": 8,
+      "seed": 23,
+      "trial_id": "adaptive-5"
+    }
+  ]
+}

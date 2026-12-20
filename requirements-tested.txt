@@ -1,4 +1,4 @@
-# Measured environment, macOS 13.4 arm64 / CPython 3.12.16, 2026-12-05.
+# Measured environment, macOS 13.4 arm64 / CPython 3.12.16, 2026-12-20.
 # For portable installation use the extras in pyproject.toml.
 Jinja2==3.1.6
 Mako==1.4.3

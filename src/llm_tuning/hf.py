@@ -15,6 +15,7 @@ import time
 import torch
 from torch.nn import functional as F
 
+from .legacy import implementation_digest
 from .data import Corpus, IGNORE
 from .search import budgets, run_search
 from .space import SearchSpace
@@ -198,7 +199,7 @@ def run_hf(config: HFConfig, output, *, finalize=False):
     model_hashes = {str(p.relative_to(base)): file_sha256(p) for p in sorted(base.rglob("*")) if p.is_file()}
     env = environment()
     spec = {"config": asdict(config), "corpus": corpus.digest, "model": model_hashes,
-            "implementation": fingerprint({p.name: file_sha256(p) for p in Path(__file__).parent.glob("*.py")}),
+            "implementation": implementation_digest(output),
             "versions": {k: env["packages"].get(k) for k in ("torch", "numpy", "scipy", "transformers", "peft",
                                                              "tokenizers", "accelerate", "optuna")}}
     signature = fingerprint(spec)

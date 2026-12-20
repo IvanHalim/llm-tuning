@@ -1,0 +1,1792 @@
+{
+  "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+  "lr": 3e-05,
+  "metrics": {
+    "articles": 30,
+    "contexts": 62,
+    "count": 64,
+    "em": 50.0,
+    "empty_outputs": 0,
+    "f1": 62.012761544011546,
+    "nll": 0.7478155197776916,
+    "perplexity": 2.1123805193829277,
+    "slices": {
+      "answer_gt_3": {
+        "count": 37,
+        "em": 51.351351351351354,
+        "f1": 66.01692601692602,
+        "nll": 0.5694833052180269,
+        "perplexity": 1.767353633074696,
+        "target_tokens": 272
+      },
+      "answer_le_3": {
+        "count": 27,
+        "em": 48.148148148148145,
+        "f1": 56.525573192239854,
+        "nll": 1.2928308271959927,
+        "perplexity": 3.6430849162943892,
+        "target_tokens": 89
+      },
+      "input_gt_192": {
+        "count": 46,
+        "em": 54.34782608695652,
+        "f1": 64.6947738252086,
+        "nll": 0.7479081478714943,
+        "perplexity": 2.112576194226178,
+        "target_tokens": 250
+      },
+      "input_le_192": {
+        "count": 18,
+        "em": 38.888888888888886,
+        "f1": 55.15873015873016,
+        "nll": 0.7476068979448026,
+        "perplexity": 2.1119398766526603,
+        "target_tokens": 111
+      }
+    },
+    "target_tokens": 361,
+    "terminations": {
+      "eos": 58,
+      "length": 6
+    }
+  },
+  "mode": "full",
+  "records": [
+    {
+      "answers": [
+        "1887",
+        "1887",
+        "1887"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "59c7995a1713e4fd228fe6faeacffa47711bd4faf0f91030fb70fa8840c17867",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56e0d9e0231d4119001ac43c",
+      "input_tokens": 193,
+      "nll_sum": 0.7387065887451172,
+      "prediction": "1887",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        33,
+        40,
+        40,
+        39,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "after a year",
+        "a year",
+        "a year"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "8b0d23c1ce20c735da8aa1a22394d63f70846c4eafa77b83b6e237de95744970",
+      "em": 0.0,
+      "f1": 66.66666666666667,
+      "id": "56e775ec00c9c71400d77160",
+      "input_tokens": 177,
+      "nll_sum": 3.966299295425415,
+      "prediction": "one year",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Teacher",
+      "token_ids": [
+        537,
+        713,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "exercised by the government",
+        "government",
+        "government."
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "c2fca2ef5ebc30575a967b5b9123403ad2dd8e4a45e7b9f572d4612668a1312e",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572909ebaf94a219006a9fc7",
+      "input_tokens": 159,
+      "nll_sum": 9.669024467468262,
+      "prediction": "Executive power",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Kenya",
+      "token_ids": [
+        19149,
+        5942,
+        1149,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Middle Rhine",
+        "Middle Rhine",
+        "Middle Rhine"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "a2f5213dd48d9e8ee5e518268d40aaa333b8910d4cf3d82855b14c2545ceef02",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572f6a0ba23a5019007fc5eb",
+      "input_tokens": 181,
+      "nll_sum": 4.960058689117432,
+      "prediction": "the Middle Rhine",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Rhine",
+      "token_ids": [
+        1195,
+        5550,
+        33900,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Virgin Media",
+        "Virgin Media",
+        "Virgin Media"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "a345512b0255d8f4f30f3becb4874a250e610ccab66922abf0e45f256584ab3d",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57097141200fba1400367ffa",
+      "input_tokens": 243,
+      "nll_sum": 6.056023597717285,
+      "prediction": "Telewest",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Sky_(United_Kingdom)",
+      "token_ids": [
+        30800,
+        5924,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Tomingaj",
+        "Tomingaj",
+        "Tomingaj"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "d2468a0cd240860e47db3a704361362cf4fc264fb122cfabf0e2a34509164b9a",
+      "em": 0.0,
+      "f1": 50.0,
+      "id": "56dfa3394a1a83140091ebfc",
+      "input_tokens": 157,
+      "nll_sum": 1.9154309034347534,
+      "prediction": "Tomingaj, near Gra\u010dac",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        68,
+        3484,
+        1346,
+        28,
+        2141,
+        4924,
+        30033,
+        387,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "primary school",
+        "primary",
+        "primary",
+        "primary school"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "cadf5c06c4459e48b0bde2e64d82332f1b62a526b0d5d3e3304933c4e1597e3e",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56e7550700c9c71400d76fc9",
+      "input_tokens": 170,
+      "nll_sum": 0.26182231307029724,
+      "prediction": "primary school",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Teacher",
+      "token_ids": [
+        23779,
+        1125,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "(p \u2212 1)! + 1",
+        "(p \u2212 1)! + 1",
+        "(p \u2212 1)! + 1",
+        "(p \u2212 1)! + 1",
+        "(p \u2212 1)! + 1"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "5bd495c5ce861e491ccfb46af3b438aeb7e9918632c6dd09cc4686e432670226",
+      "em": 0.0,
+      "f1": 57.142857142857146,
+      "id": "572995d46aef051400154fea",
+      "input_tokens": 246,
+      "nll_sum": 5.997047424316406,
+      "prediction": "(n \u2212 1)!",
+      "target_tokens": 10,
+      "termination": "eos",
+      "title": "Prime_number",
+      "token_ids": [
+        24,
+        94,
+        20826,
+        216,
+        33,
+        31050,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "to hide the fact that he dropped out of school",
+        "hide the fact that he dropped out of school",
+        "to hide the fact that he dropped out of school"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "3bcba72f54f0df835d239ac74dc172d53efd426411199f0d4becd9e1aebc9d70",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56dfa7887aa994140058dfaa",
+      "input_tokens": 188,
+      "nll_sum": 2.5175745487213135,
+      "prediction": "to hide the fact that he dropped out of school.",
+      "target_tokens": 11,
+      "termination": "eos",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        1141,
+        11161,
+        260,
+        1027,
+        338,
+        384,
+        10370,
+        578,
+        282,
+        1125,
+        30,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "1996",
+        "1996",
+        "1996"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "dea8ed12dc9e5e30a928bfdeaf73122aea3925f5fbeb4456075a6da31f7fa7e0",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5726a5525951b619008f78e0",
+      "input_tokens": 230,
+      "nll_sum": 3.474426507949829,
+      "prediction": "10 years",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "European_Union_law",
+      "token_ids": [
+        33,
+        32,
+        929,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Extra pay",
+        "Extra pay",
+        "Extra pay"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "6cab8573e2ce8431ecd2868e17c8b920d1032d9a8a6336bbf67b49655f12cea5",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56e7714a00c9c71400d77137",
+      "input_tokens": 195,
+      "nll_sum": 7.186400413513184,
+      "prediction": "more than \u20ac90,000",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Teacher",
+      "token_ids": [
+        3143,
+        670,
+        24927,
+        41,
+        32,
+        28,
+        32,
+        32,
+        32,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Liquid oxygen",
+        "liquid oxygen",
+        "liquid oxygen",
+        "oxygen",
+        "liquid oxygen"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "ec9510ffa0df49915a5bf24a16e8a152f92111f14c6dac08134a784157678a20",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "571cc3dedd7acb1400e4c147",
+      "input_tokens": 171,
+      "nll_sum": 5.463143825531006,
+      "prediction": "liquid oxygen",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Oxygen",
+      "token_ids": [
+        40950,
+        4983,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Rhine-Ruhr",
+        "Rhine-Ruhr",
+        "Rhine-Ruhr region"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "8fad36c6a546c175c7584335fcd7528aa3e6540294666a2e8ff4296cf979b91c",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572ff430a23a5019007fcbaa",
+      "input_tokens": 273,
+      "nll_sum": 4.034564971923828,
+      "prediction": "the Rhine-Ruhr region",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Rhine",
+      "token_ids": [
+        1195,
+        33900,
+        29,
+        66,
+        48448,
+        2695,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "political parties",
+        "political parties",
+        "political parties"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "0421d3b11436ae6fc4fc7f494bdd74870428f95cef23989611d5fd10d836673f",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572fc5a1947a6a140053cc8b",
+      "input_tokens": 236,
+      "nll_sum": 2.8910746574401855,
+      "prediction": "party members",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Scottish_Parliament",
+      "token_ids": [
+        16068,
+        2249,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Unemployment",
+        "Unemployment",
+        "Unemployment"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "25c968667afc1c7d43758625678be40eb311ae6c49dc8d55457dde2477bbe17e",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572a05eb3f37b31900478656",
+      "input_tokens": 194,
+      "nll_sum": 6.749759197235107,
+      "prediction": "unemployment",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Economic_inequality",
+      "token_ids": [
+        419,
+        32474,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "backing for the uprising",
+        "backing",
+        "backing"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "c9ad0f16db324b569320abe0288d64cc7eff2bf5cf9682c107c3ea94e628b788",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56f851b1a6d7ea1400e1755d",
+      "input_tokens": 157,
+      "nll_sum": 7.123889923095703,
+      "prediction": "Become a Protestant",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Martin_Luther",
+      "token_ids": [
+        50,
+        1159,
+        465,
+        253,
+        15349,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "from the tooth sockets in human skeletons",
+        "mass graves in northern, central and southern Europe",
+        "tooth sockets in human skeletons"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "87862b7410ac6571a9a9e35d5e0c646048bd4333abab080c8a3f96e4ec012a66",
+      "em": 0.0,
+      "f1": 63.63636363636363,
+      "id": "57264e2f708984140094c1e4",
+      "input_tokens": 240,
+      "nll_sum": 4.644067764282227,
+      "prediction": "from the tooth sockets in human skeletons from mass graves in northern, central and southern",
+      "target_tokens": 8,
+      "termination": "length",
+      "title": "Black_Death",
+      "token_ids": [
+        1455,
+        260,
+        5429,
+        40198,
+        281,
+        1205,
+        31779,
+        429,
+        2389,
+        23163,
+        281,
+        5761,
+        28,
+        3466,
+        284,
+        5677
+      ]
+    },
+    {
+      "answers": [
+        "less willing to travel or relocate",
+        "women not taking jobs due to marriage or pregnancy",
+        "not taking jobs due to marriage or pregnancy"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "4b5a37c219cc9b7f75a8547499b8cc3299c631bb7f9cf7f2616afff2326c9622",
+      "em": 0.0,
+      "f1": 54.54545454545455,
+      "id": "5727fd123acd2414000df187",
+      "input_tokens": 220,
+      "nll_sum": 8.116251945495605,
+      "prediction": "marriage or pregnancy",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Economic_inequality",
+      "token_ids": [
+        48084,
+        355,
+        6304,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Nearly 3,000",
+        "Nearly 3,000",
+        "Nearly 3,000"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "a427adc6887c3fee838e03c59d54ca90171c3482d6b82b765d47957fe8a8f458",
+      "em": 0.0,
+      "f1": 66.66666666666667,
+      "id": "57111428b654c5140001fb01",
+      "input_tokens": 287,
+      "nll_sum": 4.161468029022217,
+      "prediction": "3,000",
+      "target_tokens": 8,
+      "termination": "eos",
+      "title": "Huguenot",
+      "token_ids": [
+        35,
+        28,
+        32,
+        32,
+        32,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "to complete the construction of Wardenclyffe.",
+        "to complete the construction of Wardenclyffe",
+        "to complete the construction of Wardenclyffe"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "81c9171f91a574bf63535799be1f8d7214f093eb8ea5dd7a4dd6aad7a3cd7ba2",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56e10296cd28a01900c67424",
+      "input_tokens": 250,
+      "nll_sum": 2.8363213539123535,
+      "prediction": "to complete the construction of Wardenclyffe",
+      "target_tokens": 11,
+      "termination": "eos",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        1141,
+        2994,
+        260,
+        3901,
+        282,
+        20202,
+        2308,
+        318,
+        11112,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Gamal Abdul Nasser",
+        "Gamal Abdul Nasser",
+        "Gamal Abdul Nasser"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "c3aaae2804772c918230544a5b4f921b2141ca561e8561ab76e87bb20e0ad27a",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5730040f947a6a140053cf50",
+      "input_tokens": 168,
+      "nll_sum": 1.2618211507797241,
+      "prediction": "Gamal Abdul Nasser",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Islamism",
+      "token_ids": [
+        55,
+        332,
+        272,
+        36055,
+        442,
+        31297,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "The Standard Industrial Classification and the newer North American Industry Classification System",
+        "Standard Industrial Classification",
+        "The Standard Industrial Classification and the newer North American Industry Classification System"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "fb1e38d0d552082cf4da5a4f0216893301bfa4f3ea93b8c81903c3d9d8b7b191",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57273f27dd62a815002e9a0c",
+      "input_tokens": 162,
+      "nll_sum": 9.665543556213379,
+      "prediction": "construction construction",
+      "target_tokens": 13,
+      "termination": "eos",
+      "title": "Construction",
+      "token_ids": [
+        17695,
+        3901,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "WZZM and WOTV",
+        "WZZM and WOTV",
+        "WZZM and WOTV"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "8e7345d66f776be65a3664d7d378d3ec626dfa5d0bd3aefec698129b86bd52fa",
+      "em": 0.0,
+      "f1": 66.66666666666667,
+      "id": "57277de9dd62a815002e9ea6",
+      "input_tokens": 295,
+      "nll_sum": 3.2046992778778076,
+      "prediction": "WZM and WOTV",
+      "target_tokens": 8,
+      "termination": "eos",
+      "title": "American_Broadcasting_Company",
+      "token_ids": [
+        71,
+        74,
+        61,
+        284,
+        408,
+        4515,
+        70,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Denver Broncos",
+        "Denver Broncos",
+        "Denver Broncos"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "0f244e179ace03023ca4d289c2af67273c5425ae3364460fe58f842775832581",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56d20362e7d4791d009025eb",
+      "input_tokens": 238,
+      "nll_sum": 1.1517083644866943,
+      "prediction": "Denver Broncos",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Super_Bowl_50",
+      "token_ids": [
+        30199,
+        331,
+        16903,
+        12374,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "May 21, 2013",
+        "May 21, 2013",
+        "May 21, 2013,"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "d280136d4557d0f8a34c5121a52ef14b8c0cf46a9e66225939f6c046f966970a",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56be5523acb8001400a5032c",
+      "input_tokens": 164,
+      "nll_sum": 1.7617594003677368,
+      "prediction": "2014",
+      "target_tokens": 11,
+      "termination": "eos",
+      "title": "Super_Bowl_50",
+      "token_ids": [
+        34,
+        32,
+        33,
+        36,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "889b10732218d4c6afeb2017a744ae94d817a87a07dcfc7ea2aef1216bc5ecae",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572fadcbb2c2fd140056832b",
+      "input_tokens": 214,
+      "nll_sum": 1.3561995029449463,
+      "prediction": "failed",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "Scottish_Parliament",
+      "token_ids": [
+        30364,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "beneficial",
+        "beneficial",
+        "beneficial"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "091f339792f2b44dff222d6e1b5a3a8440696fe99c552ec1c57c017f61504c6e",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56e764e200c9c71400d7708f",
+      "input_tokens": 203,
+      "nll_sum": 5.8851094245910645,
+      "prediction": "positive interactions",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Teacher",
+      "token_ids": [
+        16185,
+        5759,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "over 37 million",
+        "over 37 million",
+        "over 37 million passengers"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "11d2ae7349b6016313d3de3a3eb14cc39d09ebaa687b82dcc9ac195e20f426b9",
+      "em": 0.0,
+      "f1": 80.0,
+      "id": "57268a8fdd62a815002e88d2",
+      "input_tokens": 288,
+      "nll_sum": 2.906895637512207,
+      "prediction": "37 million",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Newcastle_upon_Tyne",
+      "token_ids": [
+        35,
+        39,
+        2215,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "\u221211.7 \u00b0C",
+        "\u221211.7 \u00b0C",
+        "\u221211.7 \u00b0C (10.9 \u00b0F)"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "303efd6037d5369145645ae91f1692b7424d39e696f81c34d10c6459684b819a",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "570d391fb3d812140066d579",
+      "input_tokens": 201,
+      "nll_sum": 3.6913018226623535,
+      "prediction": "\u221211.7 \u00b0C (10.9 \u00b0F)",
+      "target_tokens": 8,
+      "termination": "eos",
+      "title": "Victoria_(Australia)",
+      "token_ids": [
+        14022,
+        33,
+        33,
+        30,
+        39,
+        13518,
+        51,
+        365,
+        33,
+        32,
+        30,
+        41,
+        13518,
+        54,
+        25,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "America",
+        "America",
+        "America",
+        "America"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "e44f160a42b14098bfd183fc02da147193b4ff413680c7b746b8137fc5289b9b",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5726487b5951b619008f6ede",
+      "input_tokens": 204,
+      "nll_sum": 3.591599225997925,
+      "prediction": "the Arabs and the Israelis",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "1973_oil_crisis",
+      "token_ids": [
+        1195,
+        22134,
+        284,
+        260,
+        41913,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "parallel to the canalized Rhine",
+        "the canalized Rhine",
+        "parallel to the canalized Rhine into the lake.",
+        "into the lake"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "23ae0ecc6a73a6d0acbd0ed488d96a9a56aa36cf88edf252985d5f5c135327d3",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572f5875947a6a140053c89d",
+      "input_tokens": 197,
+      "nll_sum": 4.549166679382324,
+      "prediction": "parallel to the canalized Rhine into the lake",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Rhine",
+      "token_ids": [
+        29769,
+        288,
+        260,
+        12169,
+        1005,
+        33900,
+        618,
+        260,
+        8690,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "2015",
+        "2016",
+        "2016"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "0f244e179ace03023ca4d289c2af67273c5425ae3364460fe58f842775832581",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56d20362e7d4791d009025e8",
+      "input_tokens": 239,
+      "nll_sum": 3.817572593688965,
+      "prediction": "2016",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Super_Bowl_50",
+      "token_ids": [
+        34,
+        32,
+        33,
+        38,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "1999",
+        "1999",
+        "1999",
+        "1999",
+        "1999"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "f58c39d17fafda5df44e848bd551d574ec0306c7ae65a9d77009548ead135249",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "57309564069b5314008321a6",
+      "input_tokens": 240,
+      "nll_sum": 0.45350712537765503,
+      "prediction": "1999",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Imperialism",
+      "token_ids": [
+        33,
+        41,
+        41,
+        41,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "only the single number 1",
+        "1",
+        "only the single number 1",
+        "eliminate all multiples of 1",
+        "eliminate all multiples of 1 (that is, all other numbers) and produce as output only the single number 1."
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "421e1926772a527813d300ed92ac3325b068ed4aa1cdb357de9544a529edb023",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "57297781af94a219006aa4a7",
+      "input_tokens": 278,
+      "nll_sum": 4.336756706237793,
+      "prediction": "1",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Prime_number",
+      "token_ids": [
+        33,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Manors",
+        "Manors",
+        "Manors"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "3794717c7248974e37ac9a15e528697b683fb9ae9ad0b29c73f7538e47d61228",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572689385951b619008f761f",
+      "input_tokens": 235,
+      "nll_sum": 0.38892269134521484,
+      "prediction": "Manors",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Newcastle_upon_Tyne",
+      "token_ids": [
+        7764,
+        579,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "early 1970s",
+        "1970s",
+        "1970s"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "9105b577e20b4b2473b1209cbe0bb8cd2771b52200ec5d6e8e9586607bc95f7b",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572743fb708984140094db93",
+      "input_tokens": 174,
+      "nll_sum": 1.8767950534820557,
+      "prediction": "1970s",
+      "target_tokens": 8,
+      "termination": "eos",
+      "title": "American_Broadcasting_Company",
+      "token_ids": [
+        33,
+        41,
+        39,
+        32,
+        99,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "emissions per person",
+        "this multiplier",
+        "environmental degradation",
+        "environmental degradation"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "240e869c87d08e803f3a2274be31ddc55e5a8942b4dc41a3d66b562660b496ac",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572a1f086aef0514001552c1",
+      "input_tokens": 303,
+      "nll_sum": 12.9074125289917,
+      "prediction": "lower",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Economic_inequality",
+      "token_ids": [
+        8266,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Prince Frederick III",
+        "Prince Frederick III",
+        "Elector of Saxony"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "ef97775488178e8961e1f978b2328523899f05f4953a587ba6348fa982347679",
+      "em": 0.0,
+      "f1": 42.857142857142854,
+      "id": "56f8225ea6d7ea1400e173f5",
+      "input_tokens": 183,
+      "nll_sum": 3.5439510345458984,
+      "prediction": "Prince Frederick III, Elector of Saxony, obtained a safe conduct for Luther",
+      "target_tokens": 4,
+      "termination": "length",
+      "title": "Martin_Luther",
+      "token_ids": [
+        44205,
+        16782,
+        8140,
+        28,
+        6072,
+        270,
+        282,
+        27082,
+        3793,
+        28,
+        6238,
+        253,
+        2991,
+        2662,
+        327,
+        11833
+      ]
+    },
+    {
+      "answers": [
+        "Lindau",
+        "Lindau",
+        "Lindau"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "2eae6c1d4a8247fe3437ebfface262c1a426d2a352b00094d93652510f771a2f",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572f59b4a23a5019007fc589",
+      "input_tokens": 258,
+      "nll_sum": 1.634413242340088,
+      "prediction": "Lindau",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Rhine",
+      "token_ids": [
+        60,
+        526,
+        603,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Dallas",
+        "Dallas",
+        "Dallas",
+        "Dallas",
+        "Dallas"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "4cbc4d1817dcc62860bea1b074764ba6016b8e2c538850f64346af2fd5a6799e",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "573093598ab72b1400f9c5b0",
+      "input_tokens": 270,
+      "nll_sum": 0.860377311706543,
+      "prediction": "Dallas",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Imperialism",
+      "token_ids": [
+        52,
+        22741,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Great Fire of London",
+        "Great Fire of London",
+        "Great Fire of London"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "2a703bc265d55ec47a260c4b1f33771a55d1ead3368d0d432fc3be4d86baee0f",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5726ba83dd62a815002e8e6b",
+      "input_tokens": 264,
+      "nll_sum": 3.29575252532959,
+      "prediction": "the Great Fire of London",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Victoria_and_Albert_Museum",
+      "token_ids": [
+        1195,
+        3756,
+        9163,
+        282,
+        4528,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "2014",
+        "2014",
+        "2014"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "5f670656b11da9d0723e17113035826c96872fdc261e1be35abac217bc0fc380",
+      "em": 0.0,
+      "f1": 66.66666666666667,
+      "id": "57092322efce8f15003a7db2",
+      "input_tokens": 178,
+      "nll_sum": 3.7523365020751953,
+      "prediction": "November 2014",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Sky_(United_Kingdom)",
+      "token_ids": [
+        19861,
+        216,
+        34,
+        32,
+        33,
+        36,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "September 30, 1960",
+        "September 30, 1960",
+        "September 30, 1960"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "e0b4a764336a99a00e7b42c354fffec415d8da0969b334b1f1b15c3c034f4c19",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5726efdbdd62a815002e95c6",
+      "input_tokens": 231,
+      "nll_sum": 0.49390333890914917,
+      "prediction": "September 30, 1960",
+      "target_tokens": 11,
+      "termination": "eos",
+      "title": "American_Broadcasting_Company",
+      "token_ids": [
+        18564,
+        216,
+        35,
+        32,
+        28,
+        216,
+        33,
+        41,
+        38,
+        32,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Ben Johnston",
+        "Ben Johnston",
+        "Ben Johnston"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "3b3026d6cb98f83ebc9a972569ccfb00def1de45c6a50ae5348548c4e4cd1ca2",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56e125b6e3433e1400422c6e",
+      "input_tokens": 123,
+      "nll_sum": 3.8080692291259766,
+      "prediction": "David Hatcher Childress",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        21070,
+        23965,
+        6373,
+        3776,
+        560,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "meritocracy",
+        "meritocracy",
+        "meritocracy"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "3f3c17a27619f15b746b9eea615f843ed2e869e16a0a68549c9e777f76e61d98",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572736bff1498d1400e8f4b6",
+      "input_tokens": 197,
+      "nll_sum": 2.3744149208068848,
+      "prediction": "meritocracy",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Genghis_Khan",
+      "token_ids": [
+        763,
+        269,
+        6730,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "more expensive",
+        "more expensive",
+        "more expensive"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "65d240d68cc76b53685388bb00c03c929c73456e59ae1730e5a04023127e0735",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "5727490bdd62a815002e9a84",
+      "input_tokens": 210,
+      "nll_sum": 3.1337084770202637,
+      "prediction": "public",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Private_school",
+      "token_ids": [
+        11903,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Cultural imperialism",
+        "Cultural imperialism",
+        "Cultural imperialism",
+        "Cultural imperialism",
+        "Cultural imperialism"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "4cbc4d1817dcc62860bea1b074764ba6016b8e2c538850f64346af2fd5a6799e",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "573093598ab72b1400f9c5ae",
+      "input_tokens": 270,
+      "nll_sum": 2.6217849254608154,
+      "prediction": "cultural imperialism",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Imperialism",
+      "token_ids": [
+        11875,
+        24513,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "William Maclure",
+        "William Maclure",
+        "William Maclure"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "7b1db8c52b1f5d93f7ae891fc4c0b462d05468e24a96356c99fcbe3e9e137494",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "572686ac5951b619008f75a9",
+      "input_tokens": 221,
+      "nll_sum": 0.22443166375160217,
+      "prediction": "William Maclure",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Geology",
+      "token_ids": [
+        20949,
+        5733,
+        92,
+        424,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "C. J. Anderson",
+        "C. J. Anderson",
+        "Anderson"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "3d8385bd8834d14c6f414b65edd7aa88c2d6f76b103af73886790df325f6a68a",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56d9c5e7dc89441400fdb7da",
+      "input_tokens": 242,
+      "nll_sum": 3.6931040287017822,
+      "prediction": "Anderson",
+      "target_tokens": 6,
+      "termination": "eos",
+      "title": "Super_Bowl_50",
+      "token_ids": [
+        47132,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "the phycobilin phycoerytherin",
+        "phycobilin phycoerytherin",
+        "phycobilin phycoerytherin"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "b9e781d29cbc0acc8500216a8c9252c749c084b79e68c84ac6c87a7082006be3",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57295a116aef051400154d46",
+      "input_tokens": 257,
+      "nll_sum": 9.020561218261719,
+      "prediction": "chlorophyll a and phycobilins for photosynthesis",
+      "target_tokens": 11,
+      "termination": "eos",
+      "title": "Chloroplast",
+      "token_ids": [
+        22228,
+        21146,
+        253,
+        284,
+        19517,
+        83,
+        29169,
+        927,
+        327,
+        19173,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Monday",
+        "February 1, 2016",
+        "Monday"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "9c3cc4ea16e38fe761a9cbd80c9979e502fc25d3c226118d1651131eecec033e",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "56bebde53aeaaa14008c9335",
+      "input_tokens": 147,
+      "nll_sum": 2.5887908935546875,
+      "prediction": "February 1, 2016",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "Super_Bowl_50",
+      "token_ids": [
+        20251,
+        216,
+        33,
+        28,
+        216,
+        34,
+        32,
+        33,
+        38,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "11.1",
+        "11.1%",
+        "11.1"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "62f107daaf37608c582c3aefee53076497d2df4f3725d5db4b7e0ffeedc596c2",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "57274a1edd62a815002e9a9d",
+      "input_tokens": 225,
+      "nll_sum": 1.5419169664382935,
+      "prediction": "11.1",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Private_school",
+      "token_ids": [
+        33,
+        33,
+        30,
+        33,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "does not faithfully summarize the full WGI report",
+        "understates the uncertainty associated with climate models",
+        "does not faithfully summarize the full WGI report"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "2e59193786c4b06ca26de6b8a13cfc1b15c1605333069b1ce149ec89388ffd0c",
+      "em": 0.0,
+      "f1": 44.44444444444444,
+      "id": "57293f353f37b3190047819c",
+      "input_tokens": 196,
+      "nll_sum": 3.8097667694091797,
+      "prediction": "the SPM understates the uncertainty",
+      "target_tokens": 10,
+      "termination": "eos",
+      "title": "Intergovernmental_Panel_on_Climate_Change",
+      "token_ids": [
+        1195,
+        11186,
+        61,
+        656,
+        14547,
+        260,
+        10443,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "staying with the same group of peers for all classes",
+        "staying with the same group of peers for all classes",
+        "by staying with the same group of peers for all classes"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "8b6ce8e0e4285edd6151a85032b9814e292d3a8e839b201bcc2d5a9153fd85fa",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "56e7560937bdd419002c3e8d",
+      "input_tokens": 179,
+      "nll_sum": 9.30821418762207,
+      "prediction": "teachers who specialize in one subject and who tend to be more knowledgeable in that one",
+      "target_tokens": 12,
+      "termination": "length",
+      "title": "Teacher",
+      "token_ids": [
+        46986,
+        617,
+        22625,
+        281,
+        582,
+        2138,
+        284,
+        617,
+        3264,
+        288,
+        325,
+        540,
+        22477,
+        281,
+        338,
+        582
+      ]
+    },
+    {
+      "answers": [
+        "a number of qualifications",
+        "a number of qualifications",
+        "qualifications"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "e0ad87226eb50fdac3ca67d6385697081e326402c46eec0b1dda0337254c7c99",
+      "em": 0.0,
+      "f1": 42.857142857142854,
+      "id": "572fdb17b2c2fd140056851d",
+      "input_tokens": 248,
+      "nll_sum": 5.113816738128662,
+      "prediction": "a number of qualifications, such as being over the age of 18 and",
+      "target_tokens": 5,
+      "termination": "length",
+      "title": "Scottish_Parliament",
+      "token_ids": [
+        81,
+        1230,
+        282,
+        20705,
+        28,
+        715,
+        347,
+        1036,
+        690,
+        260,
+        1850,
+        282,
+        216,
+        33,
+        40,
+        284
+      ]
+    },
+    {
+      "answers": [
+        "tenggis",
+        "tenggis",
+        "tenggis"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "ca85548da97041c0879cfcbbb8fd0549fcd6d0ab85ed57918bb409c4ff82c882",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5727580bf1498d1400e8f69a",
+      "input_tokens": 237,
+      "nll_sum": 1.7164376974105835,
+      "prediction": "tenggis",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Genghis_Khan",
+      "token_ids": [
+        813,
+        1057,
+        271,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "1961",
+        "1961",
+        "1961"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "39c1f6038e0a5f3968e07631b5c8e71fb08abd83b8ea810ea4f1d1ea0231faaa",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5726f0865951b619008f82e7",
+      "input_tokens": 287,
+      "nll_sum": 0.7442480325698853,
+      "prediction": "1961",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "American_Broadcasting_Company",
+      "token_ids": [
+        33,
+        41,
+        38,
+        33,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Oligocene",
+        "Oligocene",
+        "Oligocene"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "7c1dfb1807da246741e2481a6aebd39be50738b7628a65375c362d54c67bd799",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "57283adcff5b5019007d9f97",
+      "input_tokens": 208,
+      "nll_sum": 1.9504625797271729,
+      "prediction": "Oligocene",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Amazon_rainforest",
+      "token_ids": [
+        63,
+        5320,
+        16861,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "incorrectly",
+        "incorrectly",
+        "incorrectly",
+        "incorrectly",
+        "incorrectly"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "9e1d45d5dcd5f924d1be06d4590bc7fc70421e416ae78cdb58a4939d2b5f8da7",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "571a4ead10f8ca1400304fe0",
+      "input_tokens": 195,
+      "nll_sum": 20.968997955322266,
+      "prediction": "converted into the classical element fire and thus were able to escape through pores in",
+      "target_tokens": 4,
+      "termination": "length",
+      "title": "Oxygen",
+      "token_ids": [
+        607,
+        21351,
+        618,
+        260,
+        8766,
+        4047,
+        2892,
+        284,
+        3310,
+        592,
+        1730,
+        288,
+        8080,
+        738,
+        26134,
+        281
+      ]
+    },
+    {
+      "answers": [
+        "growing anti-communist fervor",
+        "anti-communist fervor",
+        "growing anti-communist fervor"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "9b8004e369a3631895808fac37f60cc52d288e4aee353016ccdac698d44c5ea9",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "573330444776f41900660759",
+      "input_tokens": 195,
+      "nll_sum": 8.812673568725586,
+      "prediction": "renew the face of the land",
+      "target_tokens": 8,
+      "termination": "eos",
+      "title": "Warsaw",
+      "token_ids": [
+        31866,
+        260,
+        2715,
+        282,
+        260,
+        1666,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "1994",
+        "1994",
+        "1994"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "f7bd5b0a3acf718286a6c2386fe6af6b8fff66badc88e2321d2a30889471d1d6",
+      "em": 100.0,
+      "f1": 100.0,
+      "id": "5726e06df1498d1400e8ee52",
+      "input_tokens": 268,
+      "nll_sum": 0.190450057387352,
+      "prediction": "1994",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Victoria_and_Albert_Museum",
+      "token_ids": [
+        33,
+        41,
+        41,
+        36,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "ten",
+        "ten-horsepower",
+        "ten-horsepower",
+        "ten"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "0c73cffd321796c933c13172fec3e0047c4e9252816fbeab0566ca6536b9f022",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57113be3a58dae1900cd6d2a",
+      "input_tokens": 204,
+      "nll_sum": 4.771793365478516,
+      "prediction": "10,000",
+      "target_tokens": 2,
+      "termination": "eos",
+      "title": "Steam_engine",
+      "token_ids": [
+        33,
+        32,
+        28,
+        32,
+        32,
+        32,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "demolished",
+        "demolished",
+        "demolished"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "8f3146fc3f06d7c418101cd9e7778e6c5a0f93ea3f64fe2ddc909d2ff1a25f2f",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572fb059947a6a140053cb82",
+      "input_tokens": 199,
+      "nll_sum": 4.8770575523376465,
+      "prediction": "the MSP's offices",
+      "target_tokens": 4,
+      "termination": "eos",
+      "title": "Scottish_Parliament",
+      "token_ids": [
+        1195,
+        372,
+        7149,
+        506,
+        11595,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "to attend school",
+        "to attend school",
+        "attend school at the Higher Real Gymnasium"
+      ],
+      "checkpoint": "921b6dbdb48ee25cee9fb3e74865f209e1dac9d75d4171a3ea8b3aabb2096993",
+      "context_id": "06d78e250527b2ae71e0bc02b4a7ec55ce2714ec9e2a3cb4a2e9cfc354c4c0ed",
+      "em": 0.0,
+      "f1": 66.66666666666667,
+      "id": "56e0c1617aa994140058e6d6",
+      "input_tokens": 168,
+      "nll_sum": 9.539840698242188,
+      "prediction": "to attend school at the Higher Real Gymnasium, where he was profoundly influenced",
+      "target_tokens": 4,
+      "termination": "length",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        1141,
+        6143,
+        1125,
+        418,
+        260,
+        16379,
+        7988,
+        40855,
+        17137,
+        1460,
+        28,
+        837,
+        384,
+        436,
+        24231,
+        7220
+      ]
+    }
+  ],
+  "resources": {
+    "device": "cpu",
+    "generated_tokens": 419,
+    "generated_tokens_per_second": 8.502360480876572,
+    "generation_seconds": 49.280432291998295,
+    "load_seconds": 0.571639874993707,
+    "memory": {
+      "process_peak_rss_bytes": 1830240256
+    },
+    "nll_seconds": 20.712094125003205,
+    "total_parameters": 134515008,
+    "trainable": 0,
+    "warmup_seconds": 0.4768212500057416
+  },
+  "seed": 101,
+  "signature": "04db7d32aefee68351406d27306931a261ec49af8814c5bd010f5ea54c23bf8b",
+  "trial_id": "full-101",
+  "worker_seconds": 74.18837854199228
+}

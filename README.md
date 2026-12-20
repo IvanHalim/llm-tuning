@@ -1,17 +1,62 @@
 # LLM tuning laboratory
 
-Train a small causal decoder, tune it against held-out validation data, and inspect the arithmetic behind each decision. The default lab runs on one CPU thread using two bundled synthetic corpora. The optional Hugging Face lab starts with a locally pretrained GPT-2 and uses the same search policies.
+How much does a supervised update change the answer a language model actually generates? Version 0.4 follows one externally pretrained model, **SmolLM2-135M-Instruct**, from its native chat template through full tuning and LoRA to a fixed SQuAD 1.1 assessment. The original one-thread synthetic experiments, six educational optimizers, search studies and local GPT-2 exercise remain available offline.
 
-Version 0.3 fixes cross-stage evaluation leakage, connects conditional TPE to real training, and adds paired comparisons with a locked final evaluation. The original seven notebooks, six educational weight optimizers, GP/EI, population-based training and inference examples are included. [Improvement report](IMPROVEMENT_REPORT.md)
+[Measured findings](docs/qa_findings.md) · [Frozen protocol](docs/qa_protocol.md) · [Model](docs/qa_model.md) · [Data and attribution](docs/qa_data.md) · [Scoring](docs/qa_scoring.md) · [v0.3 report](IMPROVEMENT_REPORT.md)
 
-## Install and run a first study
+On the 64 held-out questions, unchanged F1 was **17.39**. Full tuning and LoRA reached **51.88** and **49.68** at seed 23. At seed 101 they reached **62.01** and **63.77**. Both fits improved short answers. Their ordering changed with the seed, while LoRA used less training memory in both runs.
 
-Use Python 3.11 or later. Run commands from the unpacked project root. Model and dataset paths in JSON resolve from the working directory.
+## Inspect the real-model evidence offline
+
+Use Python 3.11 or later from the project root. Create a virtual environment and install the core package. With dependencies installed, the last command recomputes answer scores from saved continuations and aggregates the saved per-example token losses. It needs neither a model download nor the HF extra.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 # Windows PowerShell uses .venv\Scripts\Activate.ps1
+python -m pip install -e .
+llm-tuning qa-rescore --study examples/qa
+```
+
+Read the [locked settings](examples/qa/selection.json), [all final answers](examples/qa/final) and [paired results](examples/qa/summary.json). The final questions are a project-held-out subset of public SQuAD development data. Downstream separation cannot rule out earlier exposure. The [compact evidence](examples/README.md) includes a separate quick smoke test and a validation-only LoRA search.
+
+## Run the pretrained comparison
+
+Only `qa-acquire` contacts the model and dataset hosts. It downloads roughly 306 MB, verifies SHA-256 and saves a source manifest under `runs/qa-source`. Existing downloads stay untouched. Training and evaluation each verify those local files. For reproducibility, see [tested versions](requirements-tested.txt) and the [validation log](VALIDATION.md).
+
+```bash
+python -m pip install -e ".[hf]"
+llm-tuning doctor
+llm-tuning qa-acquire
+export HF_HUB_OFFLINE=1
+llm-tuning qa-prepare --config configs/qa-primary.json --output runs/qa-primary
+llm-tuning qa-pilot --study runs/qa-primary
+llm-tuning qa-train --study runs/qa-primary
+llm-tuning qa-evaluate --study runs/qa-primary
+llm-tuning qa-rescore --study runs/qa-primary
+```
+
+The optional pilot uses three training updates per mode, with no validation. If it changes your planned budget, prepare a new study directory before comparison. Training selects on validation, locks one winner per mode and runs any predeclared confirmation seeds. Evaluation verifies their validation predictions on reload and then generates final answers. Repeating a command reuses completed work. Paths are relative to the working directory. Pass the same `--source` directory when moving the verified inputs. Change profiles by pairing a different config with a fresh output directory.
+
+| Configuration | Train / validation / final | Updates per trial | Use |
+| --- | ---: | ---: | --- |
+| [Quick](configs/qa-quick.json) | 8 / 4 / 6 | 2 | Complete workflow smoke test |
+| [Primary](configs/qa-primary.json) | 128 / 40 / 64 | 32 | Two learning rates per mode, one more seed per selected setting |
+| [Full](configs/qa-full.json) | 768 / 160 / 256 | 192 | Larger opt-in run with two repeat seeds |
+| [Search](configs/qa-search.json) | 32 / 24 / unused | 8 | Random and teaching TPE with shared startup |
+
+The QA profiles set their own thread counts and default to CPU FP32. Use `"device": "mps", "eval_device": "cpu"` for Metal training with CPU decoding on supported Apple systems. Native cached MPS decoding failed on the validation Mac. CUDA support is unmeasured. Allow about 6 GB of working disk for the primary study beyond dependencies. [Storage and recovery](docs/qa_model.md)
+
+```bash
+llm-tuning qa-prepare --config configs/qa-search.json --output runs/qa-search
+llm-tuning qa-search --study runs/qa-search
+```
+
+The separate search fits the teaching TPE densities to **negative validation F1**. The legacy studies below still minimize token NLL. The larger profile overlaps already exposed public questions. Use a new held-out protocol for subsequent redesign.
+
+## Run a first tiny study
+
+```bash
 python -m pip install -e ".[learn,dev,optuna]"
 llm-tuning doctor
 llm-tuning study --config configs/cpu-tpe-scratch-adamw.json --output runs/tpe
@@ -77,8 +122,10 @@ The first script creates a byte tokenizer and a 23,104-parameter GPT-2 and pretr
 | [02 · Train and compare](notebooks/02_training_and_search.ipynb) | Token-level training, native budgets, paired trials, trajectories and final confirmation |
 | [03 · Fine-tuning](notebooks/03_finetuning_and_lora.ipynb) | Masked responses, LoRA gradients, transfer control, full-split greedy accuracy |
 | [04 · Decoding and cost](notebooks/04_decoding_and_performance.ipynb) | Entropy, top-k/nucleus filtering, sampled responses and measured eager throughput |
+| [08 · Supervised update](notebooks/08_supervised_update.ipynb) | Chat serialization, full passage masking, token-weighted LoRA gradients and measured SmolLM2 learning curves |
+| [09 · Quality and cost](notebooks/09_qa_quality_and_cost.ipynb) | Score continuations, check selection, compare both seeds and reconstruct adaptive TPE decisions |
 
-Each notebook starts its own experiments. The embedded algorithm definitions are checked against the package by syntax tree. `scripts/build_deep_notebooks.py` regenerates lessons 05–07 after source edits. [Learning guide](docs/learning_guide.md)
+Lessons 01–07 start their own experiments. Install `.[learn,hf,optuna]` to execute all nine offline. Lesson 08 trains a temporary tiny fixture and replays measured curves. Lesson 09 uses saved predictions. The embedded algorithm definitions are checked against the package by syntax tree. `scripts/build_deep_notebooks.py` regenerates lessons 05–07 after source edits. [Learning guide](docs/learning_guide.md)
 
 ## Use the measured checkpoints
 
@@ -102,4 +149,4 @@ python scripts/package_project.py
 
 The notebook runner clears execution state and starts a new Python process or Jupyter kernel per notebook. It writes trial artifacts beneath a fresh `notebook_output/` directory. Use one writer per study directory. Older checkpoints remain readable for inference. For protocol v2 adaptation, retrain the base so its split provenance can be verified. [Validation record](VALIDATION.md)
 
-The measurements cover a tiny synthetic task on CPU. GPU training, external checkpoint quality and large-model scaling require separate experiments. MIT license.
+Code is [MIT licensed](LICENSE). SQuAD derivatives, including saved short answers and identifiers, are [CC BY-SA 4.0](docs/qa_data.md). The downloaded checkpoint is [Apache 2.0](docs/qa_model.md) and stays local.

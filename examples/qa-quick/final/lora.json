@@ -1,0 +1,278 @@
+{
+  "checkpoint": "08a103c7812d92e19fbb2d4abcde08eb41cc31c8d90798c929d765edeaf75947",
+  "lr": 0.001,
+  "metrics": {
+    "articles": 5,
+    "contexts": 6,
+    "count": 6,
+    "em": 0.0,
+    "empty_outputs": 0,
+    "f1": 20.317460317460316,
+    "nll": 2.3442735305199256,
+    "perplexity": 10.425696025789573,
+    "slices": {
+      "answer_gt_3": {
+        "count": 2,
+        "em": 0.0,
+        "f1": 14.285714285714286,
+        "nll": 1.639160434405009,
+        "perplexity": 5.150843225630679,
+        "target_tokens": 12
+      },
+      "answer_le_3": {
+        "count": 4,
+        "em": 0.0,
+        "f1": 23.333333333333332,
+        "nll": 2.9486561843327115,
+        "perplexity": 19.08029609170127,
+        "target_tokens": 14
+      },
+      "input_gt_192": {
+        "count": 2,
+        "em": 0.0,
+        "f1": 14.285714285714286,
+        "nll": 2.0905012488365173,
+        "perplexity": 8.0889687344633,
+        "target_tokens": 8
+      },
+      "input_le_192": {
+        "count": 4,
+        "em": 0.0,
+        "f1": 23.333333333333332,
+        "nll": 2.457061211268107,
+        "perplexity": 11.670464066422458,
+        "target_tokens": 18
+      }
+    },
+    "target_tokens": 26,
+    "terminations": {
+      "eos": 3,
+      "length": 3
+    }
+  },
+  "mode": "lora",
+  "records": [
+    {
+      "answers": [
+        "1887",
+        "1887",
+        "1887"
+      ],
+      "checkpoint": "08a103c7812d92e19fbb2d4abcde08eb41cc31c8d90798c929d765edeaf75947",
+      "context_id": "59c7995a1713e4fd228fe6faeacffa47711bd4faf0f91030fb70fa8840c17867",
+      "em": 0.0,
+      "f1": 28.571428571428573,
+      "id": "56e0d9e0231d4119001ac43c",
+      "input_tokens": 193,
+      "nll_sum": 4.841647624969482,
+      "prediction": "Tesla made the induction motor in 1887.",
+      "target_tokens": 5,
+      "termination": "eos",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        68,
+        266,
+        5825,
+        1135,
+        260,
+        19934,
+        5267,
+        281,
+        216,
+        33,
+        40,
+        40,
+        39,
+        30,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "after a year",
+        "a year",
+        "a year"
+      ],
+      "checkpoint": "08a103c7812d92e19fbb2d4abcde08eb41cc31c8d90798c929d765edeaf75947",
+      "context_id": "8b0d23c1ce20c735da8aa1a22394d63f70846c4eafa77b83b6e237de95744970",
+      "em": 0.0,
+      "f1": 26.666666666666668,
+      "id": "56e775ec00c9c71400d77160",
+      "input_tokens": 177,
+      "nll_sum": 12.186982154846191,
+      "prediction": "The Provisional Registration is upgraded after a year if there is sufficient evidence to show",
+      "target_tokens": 4,
+      "termination": "length",
+      "title": "Teacher",
+      "token_ids": [
+        504,
+        1053,
+        47458,
+        32780,
+        314,
+        34194,
+        990,
+        253,
+        713,
+        585,
+        665,
+        314,
+        5499,
+        2364,
+        288,
+        1138
+      ]
+    },
+    {
+      "answers": [
+        "exercised by the government",
+        "government",
+        "government."
+      ],
+      "checkpoint": "08a103c7812d92e19fbb2d4abcde08eb41cc31c8d90798c929d765edeaf75947",
+      "context_id": "c2fca2ef5ebc30575a967b5b9123403ad2dd8e4a45e7b9f572d4612668a1312e",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "572909ebaf94a219006a9fc7",
+      "input_tokens": 159,
+      "nll_sum": 14.828277587890625,
+      "prediction": "The executive power is vested in the President.",
+      "target_tokens": 7,
+      "termination": "eos",
+      "title": "Kenya",
+      "token_ids": [
+        504,
+        9518,
+        1149,
+        314,
+        34390,
+        281,
+        260,
+        4267,
+        30,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Middle Rhine",
+        "Middle Rhine",
+        "Middle Rhine"
+      ],
+      "checkpoint": "08a103c7812d92e19fbb2d4abcde08eb41cc31c8d90798c929d765edeaf75947",
+      "context_id": "a2f5213dd48d9e8ee5e518268d40aaa333b8910d4cf3d82855b14c2545ceef02",
+      "em": 0.0,
+      "f1": 44.44444444444444,
+      "id": "572f6a0ba23a5019007fc5eb",
+      "input_tokens": 181,
+      "nll_sum": 5.002830982208252,
+      "prediction": "The Middle Rhine flows between Bingen and Bonn.",
+      "target_tokens": 3,
+      "termination": "eos",
+      "title": "Rhine",
+      "token_ids": [
+        504,
+        5550,
+        33900,
+        8634,
+        826,
+        42095,
+        264,
+        284,
+        43542,
+        30,
+        2
+      ]
+    },
+    {
+      "answers": [
+        "Virgin Media",
+        "Virgin Media",
+        "Virgin Media"
+      ],
+      "checkpoint": "08a103c7812d92e19fbb2d4abcde08eb41cc31c8d90798c929d765edeaf75947",
+      "context_id": "a345512b0255d8f4f30f3becb4874a250e610ccab66922abf0e45f256584ab3d",
+      "em": 0.0,
+      "f1": 0.0,
+      "id": "57097141200fba1400367ffa",
+      "input_tokens": 243,
+      "nll_sum": 11.882362365722656,
+      "prediction": "NTL Telewest re-branded to NTL Telewest in 2",
+      "target_tokens": 3,
+      "termination": "length",
+      "title": "Sky_(United_Kingdom)",
+      "token_ids": [
+        21364,
+        60,
+        14308,
+        5924,
+        298,
+        29,
+        24279,
+        277,
+        288,
+        23234,
+        60,
+        14308,
+        5924,
+        281,
+        216,
+        34
+      ]
+    },
+    {
+      "answers": [
+        "Tomingaj",
+        "Tomingaj",
+        "Tomingaj"
+      ],
+      "checkpoint": "08a103c7812d92e19fbb2d4abcde08eb41cc31c8d90798c929d765edeaf75947",
+      "context_id": "d2468a0cd240860e47db3a704361362cf4fc264fb122cfabf0e2a34509164b9a",
+      "em": 0.0,
+      "f1": 22.22222222222222,
+      "id": "56dfa3394a1a83140091ebfc",
+      "input_tokens": 157,
+      "nll_sum": 12.20901107788086,
+      "prediction": "Tesla ran to Tomingaj, near Gra\u010dac, to avoid",
+      "target_tokens": 4,
+      "termination": "length",
+      "title": "Nikola_Tesla",
+      "token_ids": [
+        68,
+        266,
+        5825,
+        7674,
+        288,
+        312,
+        3484,
+        1346,
+        28,
+        2141,
+        4924,
+        30033,
+        387,
+        28,
+        288,
+        2482
+      ]
+    }
+  ],
+  "resources": {
+    "device": "cpu",
+    "generated_tokens": 84,
+    "generated_tokens_per_second": 20.183271719168967,
+    "generation_seconds": 4.161862416003714,
+    "load_seconds": 1.0381245840108022,
+    "memory": {
+      "process_peak_rss_bytes": 1153581056
+    },
+    "nll_seconds": 1.5470987089938717,
+    "total_parameters": 134975808,
+    "trainable": 0,
+    "warmup_seconds": 0.4710602499981178
+  },
+  "seed": 23,
+  "signature": "15882bade48155d67c17fc402e5c65852469b9b3e038bd25a4ecfa70e7a0bbd6",
+  "trial_id": "lora-1",
+  "worker_seconds": 9.986242250000942
+}

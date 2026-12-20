@@ -5,3 +5,7 @@ recursive-include notebooks *.ipynb
 recursive-include scripts *.py
 recursive-include tests *.py
 recursive-include src/llm_tuning/resources *.json
+include examples/README.md
+recursive-include examples/qa *.json
+recursive-include examples/qa-quick *.json
+recursive-include examples/qa-search *.json

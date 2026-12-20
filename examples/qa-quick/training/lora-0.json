@@ -1,0 +1,53 @@
+{
+  "checkpoint_bytes": 1865091,
+  "effective_batch": 4,
+  "examples": 8,
+  "files": {
+    "README.md": "7052274cc668133c9eda546a935098fee6efe90f8973a74bf1e259ea3fe8ed66",
+    "adapter_config.json": "8fdf53cf4503a99d9d910fdf9cdc1efdcda3ddd9707468220d8b451e4504be1d",
+    "adapter_model.safetensors": "15604c2d32e50df10c17bd17a4029989239d1e8f212d66c39be253f483704056"
+  },
+  "history": [
+    {
+      "grad_norm": 4.252132415771484,
+      "input_slots": 1036,
+      "input_tokens": 968,
+      "nll": 1.743871542123648,
+      "target_tokens": 26,
+      "train_seconds": 4.151662832999136,
+      "update": 1
+    },
+    {
+      "grad_norm": 5.166743278503418,
+      "input_slots": 918,
+      "input_tokens": 880,
+      "nll": 3.0465724945068358,
+      "target_tokens": 15,
+      "train_seconds": 2.8864075419987785,
+      "update": 2
+    }
+  ],
+  "input_slots": 1954,
+  "input_tokens": 1848,
+  "input_tokens_per_second": 262.5719695223348,
+  "load_seconds": 3.6112501659954432,
+  "lora_modules": 60,
+  "lr": 0.0003,
+  "memory": {
+    "process_peak_rss_bytes": 1954234368
+  },
+  "mode": "lora",
+  "recovery_bytes": 5679918,
+  "resume_seconds": 0.0,
+  "resumed_at": 0,
+  "seed": 23,
+  "serialization_seconds": 0.07855620799819008,
+  "signature": "15882bade48155d67c17fc402e5c65852469b9b3e038bd25a4ecfa70e7a0bbd6",
+  "target_tokens": 41,
+  "total_parameters": 134975808,
+  "train_seconds": 7.038070374997915,
+  "trainable": 460800,
+  "trial_id": "lora-0",
+  "updates": 2,
+  "warmup_seconds": 0.28329345799284056
+}
